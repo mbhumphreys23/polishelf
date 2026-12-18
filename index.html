@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swatchbook</title>
+<title>Varnish Vault</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 56%22%3E%3Crect x=%2213%22 y=%222%22 width=%2214%22 height=%2221%22 rx=%224%22 fill=%22%2333112f%22/%3E%3Crect x=%229%22 y=%2219%22 width=%2222%22 height=%226%22 rx=%223%22 fill=%22%2333112f%22/%3E%3Crect x=%223%22 y=%2223%22 width=%2234%22 height=%2231%22 rx=%2211%22 fill=%22%23ff5c9d%22/%3E%3Crect x=%229%22 y=%2229%22 width=%224.5%22 height=%2216%22 rx=%222.25%22 fill=%22%23ffd45c%22/%3E%3C/svg%3E">
-<meta name="claude:search" content="Swatchbook, a cute nail polish collection app: a shelf of polish bottles on a blush pink background, browsable by brand, finish or color palette, with search, a glossy rainbow swatch stroke of every shade, and a bubblegum pink nail polish bottle logo. Tapping a bottle fades its close-up in from above while the shelf sinks back; it shows details, dates you wore it, and shades from your collection that pair with it. Adding a polish opens big brand buttons, then that brand's whole shop list with bottle photos, collections and sets that add every shade at once; retired shades stay listed. You can add polishes, change palettes and replace photos, with Claude reading the color from the new photo. Playful chunky display lettering, like a cosmetics shop or swatch diary.">
+<meta name="claude:search" content="Varnish Vault, a cute nail polish collection app: a shelf of polish bottles on a blush pink background, browsable by brand, finish or color palette, with search, a glossy rainbow swatch stroke of every shade, and a bubblegum pink nail polish bottle logo. Tapping a bottle fades its close-up in from above while the shelf sinks back; it shows details, dates you wore it, and shades from your collection that pair with it. Adding a polish opens big brand buttons, then that brand's whole shop list with bottle photos, collections and sets that add every shade at once; retired shades stay listed. You can add polishes, change palettes and replace photos, with Claude reading the color from the new photo. Playful chunky display lettering, like a cosmetics shop or swatch diary.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f2fb">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -905,9 +905,9 @@ const photosReady=(async()=>{try{for(const k of await IDB.keys()){const b=await 
 const asData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
 async function backup(){try{const ph={};for(const k of await IDB.keys()){const b=await IDB.get(k);if(b)ph[k]=await asData(b)}
   const blob=new Blob([JSON.stringify({app:'polishelf',v:1,saved:new Date().toISOString(),polishes:LocalDB.all(),photos:ph})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='swatchbook-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='varnish-vault-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();
   toast('Backup saved. Keep the file somewhere safe, like Google Drive.')}catch(e){toast('Could not make a backup: '+(e?.message||e))}}
-async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='polishelf'||!j.polishes)throw new Error('that file is not a Swatchbook backup');
+async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='polishelf'||!j.polishes)throw new Error('that file is not a Varnish Vault backup');
   for(const[k,u]of Object.entries(j.photos||{})){const b=await(await fetch(u)).blob();await IDB.put(k,b);PH[k]=URL.createObjectURL(b)}
   LocalDB.replace(j.polishes);toast(`Restored ${Object.keys(j.polishes).length} polishes from the backup.`)}catch(e){toast('Could not restore: '+(e?.message||e))}}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
