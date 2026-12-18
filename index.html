@@ -24,6 +24,49 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .pri{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
 .pri:hover{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v32: every photo fits inside its box */
+img{object-fit:contain!important}
+:is(#hero,#shHero){cursor:default}
+:is(#hero,#shHero) .hcap{opacity:0!important;pointer-events:none}
+:is(#hero,#shHero).busy .hcap{opacity:1!important}
+/* v32: color check */
+#cpick{position:fixed;inset:0;z-index:24;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top)) var(--gut,18px) calc(96px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:cpIn .32s var(--ease,ease) both}
+#cpick[hidden]{display:none}
+@keyframes cpIn{from{opacity:0;transform:translateY(-14px)}}
+.cpTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:640px;width:100%;margin:0 auto}
+.cpTop h3{font-size:22px;margin:0}
+.cpTop button{justify-self:start;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.cpHint{margin:0 auto;max-width:640px;color:var(--soft);font-size:14px;text-align:center}
+.cpBox{position:relative;flex:1;min-height:0;width:100%;max-width:640px;margin:0 auto;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--stage),var(--well));touch-action:none;cursor:crosshair}
+.cpBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cpDot{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(36,22,64,.55),0 8px 18px rgba(36,22,64,.3);pointer-events:none}
+.cpDot::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(36,22,64,.6)}
+.cpBar{display:flex;align-items:center;gap:12px;max-width:640px;width:100%;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 12px}
+.cpSw{display:flex;flex:none}
+.cpSw i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.cpSw i+i{margin-left:-8px}
+.cpTx{flex:1;min-width:0;display:flex;flex-direction:column}
+.cpTx b{font-size:16px}.cpTx small{color:var(--soft);font-size:13px}
+#cpUse{white-space:nowrap}
+#cpUse:disabled{opacity:.45}
+/* v32: collection carousel */
+#grid.cf{display:block;padding:6px 0 130px;max-width:none;overflow:hidden}
+.cfStage{position:relative;height:calc(var(--cfw) * 1.08);margin:8px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;--cfw:clamp(150px,50vw,320px)}
+.cfStage:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:20px}
+.cfc{all:unset;position:absolute;left:50%;top:0;width:var(--cfw);aspect-ratio:1;margin-left:calc(var(--cfw) / -2);border-radius:26px;background:var(--card);box-shadow:0 22px 44px -22px rgba(36,22,64,.45),0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden;cursor:pointer;will-change:transform,opacity;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.cfc img,.cfc svg{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.cfc .fav{position:absolute;top:10px;right:12px;color:var(--acc);font-size:18px;text-shadow:0 1px 0 #fff}
+.cfc.hit{box-shadow:0 0 0 4px var(--acc),0 22px 44px -22px rgba(36,22,64,.45)}
+.cfCap{text-align:center;padding:16px var(--gut,18px) 0;min-height:76px}
+.cfCap .cn{justify-content:center;font-size:clamp(20px,5vw,26px);font-weight:700;display:flex;align-items:center;gap:8px}
+.cfCap .cn i{width:14px;height:14px;border-radius:50%;flex:none}
+.cfCap .cb{color:var(--soft);margin-top:4px;font-size:15px}
+.cfCap .cd{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--well);border-radius:999px;padding:4px 12px}
+.cfNav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.cfArr{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.cfArr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cfNum{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600;min-width:72px;text-align:center}
 </style>
 </head>
 <body>
@@ -127,6 +170,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <nav id="tabbar" aria-label="Main"><button data-t="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button><button data-t="coll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Collection</button><button data-t="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Add</button><button data-t="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z"/></svg>Explore</button><button data-t="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Wishlist</button></nav>
 <button id="topBtn" aria-label="Back to top">↑</button>
 <input type="file" id="heroFile" accept="image/*" hidden>
+<div id="cpick" hidden role="dialog" aria-modal="true" aria-labelledby="cpT">
+  <div class="cpTop"><button id="cpX" type="button">Cancel</button><h3 id="cpT">Check color</h3><span class="cpGap"></span></div>
+  <p class="cpHint">Tap the spot on the photo that shows the true polish color. Drag to fine-tune.</p>
+  <div class="cpBox" id="cpBox"><img id="cpImg" alt=""><span class="cpDot" id="cpDot" hidden></span></div>
+  <div class="cpBar"><span class="cpSw"><i id="cpWas" title="Current color"></i><i id="cpNew" title="Picked color"></i></span><div class="cpTx"><b id="cpHex">Tap the photo</b><small id="cpNow"></small></div><button class="pri" id="cpUse" type="button" disabled>Use this color</button></div>
+</div>
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU" hidden>Undo</button><button id="toastX" aria-label="Dismiss">×</button></div>
 
 
@@ -222,7 +271,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 <section id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dName">
   <div class="dtop"><button id="dBack">← My shelf</button><div><button id="dPrev" aria-label="Previous polish">‹</button><button id="dNext" aria-label="Next polish">›</button></div></div>
-  <div class="dwrap"><div id="hero" role="button" tabindex="0" aria-label="Change this polish's photo"></div><div class="info" id="info"></div></div>
+  <div class="dwrap"><div id="hero" aria-label="Polish photos"></div><div class="info" id="info"></div></div>
 </section>
 
 <style>
@@ -1014,7 +1063,8 @@ function hPopped(){if(!HIST)return;if(hFromPop){hFromPop=false;return}if(hDepth<
   if(++hPend===1)queueMicrotask(()=>{const n=hPend;hPend=0;hSkip++;history.go(-n)})}
 addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth=Math.max(0,hDepth-1);hFromPop=true;
   const g=$('dlg'),d=$('detail'),P=$('picker');
-  if(g.open&&!g.dataset.closing)closeDlg();
+  if(!$('cpick').hidden)cpClose(true);
+  else if(g.open&&!g.dataset.closing)closeDlg();
   else if(!$('menu').hidden)menuOpen(false);
   else if(!P.hidden&&!P.dataset.closing)pkPop();
   else if(!d.hidden&&!d.dataset.closing)closeDetail();
@@ -1083,7 +1133,7 @@ function render(){
   $('gwrap').hidden=!gs.length;
   $('groups').innerHTML=gs.length?`<button aria-pressed="${S.group==='All'}" data-g="All">All <b>${all.length}</b></button>`+gs.map(g=>`<button aria-pressed="${S.group===g.k}" data-g="${esc(g.k)}">${g.c?`<i style="background:${g.c}"></i>`:''}${esc(g.l)} <b>${g.n}</b></button>`).join(''):'';
   $('q').value=S.q;
-  shown=list();
+  shown=list();if(S.view==='drawers')shown=drawerSort(shown);
   const bottles=all.reduce((s,p)=>s+(p.qty||1),0);
   $('count').textContent=!all.length?$('count').textContent:`${(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1]}${S.group!=='All'?': '+((groups().find(g=>g.k===S.group)||{}).l||S.group):''}, ${fixedSort()?(S.view==='used'?'last used first':'newest first'):'sorted by '+SORTS.find(x=>x[0]===S.sort)[1].toLowerCase()}.`+(shown.length!==all.length?` Showing ${num(shown.length)} of ${num(all.length)}.`:'');
   if(CUT===null){CUT=undefined;fetch('cut.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CUT=j;render()})}
@@ -1099,9 +1149,7 @@ function render(){
   let h='';
   const head=S.group==='All'&&S.sort==='brand'&&S.view==='brands';
   let last=null;
-  if(S.view==='drawers')h=shown.length?drawersHTML(shown):'';
-  else shown.forEach((p,i)=>{if(head&&p.brand!==last){last=p.brand;h+=`<h2>${esc(p.brand)}<small>${all.filter(x=>x.brand===p.brand).length} shades</small></h2>`}h+=card(p,i)});
-  $('grid').innerHTML=h;
+  cfDraw();
   $('status').hidden=!!shown.length||!all.length;
   requestAnimationFrame(arrows);
   if(all.length&&!shown.length)$('status').textContent=S.view==='used'?'Nothing marked as used yet. Open a polish and tap “Used it today”.':S.view==='favorites'?'No favorites yet. Open a polish and tap the heart.':S.view==='unworn'?'You have worn every polish at least once.':S.view==='queue'?'Nothing up next. Open a polish and tap + Up next.':'Nothing matches that.';
@@ -1622,8 +1670,8 @@ function galAdd(el,ex){const s=el.querySelector('.hstrip');if(!s||!ex.length)ret
 function galStep(el,d){const s=el.querySelector('.hstrip');if(!s||!s.clientWidth)return;galFix(s);const i=Math.round(s.scrollLeft/s.clientWidth);s.scrollTo({left:(i+d)*s.clientWidth,behavior:reduce?'auto':'smooth'})}
 const galDots=el=>{const s=el.querySelector('.hstrip'),dd=el.querySelector('.hdots');if(!s||!dd)return;const i=galCur(el);[...dd.children].forEach((q,j)=>q.classList.toggle('on',j===i))};
 ['hero','shHero'].forEach(id=>{const el=$(id),fix=e=>{const s=e.target.closest?.('.hstrip');if(s)galFix(s)};el.addEventListener('scroll',e=>{galDots(el);const s=e.target.closest?.('.hstrip');if(s){clearTimeout(s._ft);s._ft=setTimeout(()=>galFix(s),140)}},{capture:true,passive:true});el.addEventListener('scrollend',fix,{capture:true,passive:true})});
-$('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();galStep($('hero'),a.classList.contains('l')?-1:1);return}if($('hero').classList.contains('busy'))return;$('heroFile').value='';$('heroFile').click()});
-$('hero').addEventListener('keydown',e=>{if(e.target.closest('.hsw'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hero').click()}});
+$('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();galStep($('hero'),a.classList.contains('l')?-1:1)}});
+
 $('heroFile').onchange=e=>newPhoto(e.target.files[0]);
 const pairsHTML=(p,c,tag)=>{const gs=pairs(p);return gs.length?`<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<${tag} class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+tag[0]+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></${tag}>`).join('')}</div></div>`).join('')}</div>`:''};
 function fillDetail(p){
@@ -1634,7 +1682,7 @@ function fillDetail(p){
   $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
 <div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
-<div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aQueue" class="${p.queue?'on':''}" aria-pressed="${!!p.queue}">${p.queue?'✓ Up next':'+ Up next'}</button><button id="aEdit">Edit</button><button id="aPhoto">${p.photo?'Change photo':'Add my photo'}</button></div>
+<div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aQueue" class="${p.queue?'on':''}" aria-pressed="${!!p.queue}">${p.queue?'✓ Up next':'+ Up next'}</button><button id="aEdit">Edit</button><button id="aPhoto">Change photo</button><button id="aCheck"${hasPic(p)?'':' hidden'}>Check color</button></div>
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
 ${detailExtras(p)}${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
@@ -1646,7 +1694,8 @@ $('info').addEventListener('click',async e=>{
   const s=e.target.closest('.sug');if(s){swap(s.dataset.id);return}
   const p=byId[cur];if(!p)return;
   if(e.target.closest('#aEdit'))openForm(p);
-  if(e.target.closest('#aPal')){openForm(p);$('famBox').scrollIntoView({block:'center'})}
+  if(e.target.closest('#aPal'))openForm(p);
+  if(e.target.closest('#aCheck'))cpOpen(p);
   const setW=async w=>{if(!db)return;const nw=[...new Set(w)].sort();try{await db.doc('polishes/'+p.id).update({worn:nw,...(p.queue&&nw.includes(today())?{queue:null}:{})})}catch(err){console.log(err)}};
   if(e.target.closest('#aWorn'))setW([...worn(p),today()]);
   if(e.target.closest('#aWornD')){const v=$('wDate').value;if(/^\d{4}-\d\d-\d\d$/.test(v)&&v<=today())setW([...worn(p),v])}
@@ -1687,8 +1736,8 @@ function closeDetail(){
   const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
   if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto','unworn','queue'].includes(S.view))S.view='all';keep();render()}
   document.body.style.overflow='';
-  const target=!COLL?null:$('grid').querySelector(`.card[data-id="${CSS.escape(cur)}"]`);
-  if(target){const r=target.getBoundingClientRect();scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'});target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
+  const target=!COLL?null:cfShow(cur);
+  if(target){target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
   appFront();
   d.style.transformOrigin='50% '+(d.scrollTop+innerHeight*.45)+'px';
   const an=d.animate(UP_AWAY,{duration:reduce?1:DUR*.9,easing:EASE,fill:'forwards'});
@@ -1916,6 +1965,97 @@ function preview(){const p={name:$('fName').value||'New',brand:$('fBrand').value
   const sr=false;
   $('prevArt').innerHTML=pendingPhoto?`<img src="${pendingURL}" alt="">`:sr?`<img data-pk="${esc(sr.join('|'))}" alt="">`:art(p,'pv');
   if(sr)fillPic($('prevArt').querySelector('img'));$('hex').textContent=$('fColor').value}
+
+// ---- v32: collection carousel. Cards sit on a loop; the middle one is in front, neighbours fade the farther they are ----
+var CFK='swatchbook-cf',CFM={},CF={pos:0,key:'',id:null,list:[],nodes:new Map(),raf:0,R:2};
+try{CFM=JSON.parse(sessionStorage.getItem(CFK)||'{}')}catch{}
+function drawerSort(l){const prim=p=>fams(p)[0]||famOf(p.color),o=Object.fromEntries(FAM.map(([k],i)=>[k,i]));return[...l].sort((a,b)=>(o[prim(a)]??99)-(o[prim(b)]??99)||hsl(pcol(b))[2]-hsl(pcol(a))[2])}
+const cfKey=()=>[S.view,S.group,S.q.trim().toLowerCase(),S.sort].join('|');
+const cfMod=(k,n)=>((k%n)+n)%n;
+const cfLerp=(t,a)=>{const i=Math.min(a.length-2,Math.floor(t)),f=Math.min(1,t-i);return a[i]+(a[i+1]-a[i])*f};
+function cfW(){const st=$('grid').querySelector('.cfStage');return st?parseFloat(getComputedStyle(st).getPropertyValue('--cfw'))||st.querySelector('.cfc')?.offsetWidth||240:240}
+function cfDraw(){
+  const g=$('grid'),n=shown.length;CF.list=shown;
+  if(!n){g.innerHTML='';g.classList.remove('cf');CF.nodes.clear();return}
+  if(!g.querySelector('.cfStage')){g.innerHTML=`<div class="cfStage" tabindex="0" aria-roledescription="carousel" aria-label="Polishes. Use the arrow keys to move, Enter to open."></div><div class="cfCap" aria-live="polite"></div><div class="cfNav"><button class="cfArr" type="button" data-d="-1" aria-label="Previous polish">‹</button><span class="cfNum"></span><button class="cfArr" type="button" data-d="1" aria-label="Next polish">›</button></div>`;cfBind()}
+  g.classList.add('cf');cancelAnimationFrame(CF.raf);CF.raf=0;
+  const key=cfKey(),want=CF.key===key&&CF.id?CF.id:CFM[key],i=want?shown.findIndex(p=>p.id===want):-1;
+  CF.key=key;CF.pos=i<0?0:i;CF.R=n>=5?2:n>=3?1:0;
+  CF.nodes.forEach(el=>el.remove());CF.nodes.clear();cfLayout(true);
+}
+function cfNode(k){const n=CF.list.length,p=CF.list[cfMod(k,n)],el=document.createElement('button');el.type='button';el.className='cfc';el.dataset.k=k;el.dataset.id=p.id;el.style.setProperty('--sw',pcol(p));
+  el.setAttribute('aria-label',p.name+', '+p.brand);el.tabIndex=-1;el.innerHTML=art(p,'cf'+k).replace(' loading="lazy"','')+(p.fav?'<span class="fav" aria-hidden="true">♥</span>':'');return el}
+function cfLayout(cap){
+  const st=$('grid').querySelector('.cfStage');if(!st)return;const n=CF.list.length,R=CF.R,W=cfW(),pos=CF.pos,keep=new Set();
+  const lo=Math.ceil(pos-R-1+1e-6),hi=Math.floor(pos+R+1-1e-6);
+  for(let k=lo;k<=hi;k++){if(n<=2&&R===0&&Math.abs(k-pos)>=1)continue;keep.add(k);
+    let el=CF.nodes.get(k);if(!el){el=cfNode(k);CF.nodes.set(k,el);st.appendChild(el)}
+    const o=k-pos,a=Math.abs(o),sg=Math.sign(o);
+    const x=sg*W*cfLerp(a,[0,.54,.9,1.2]),sc=cfLerp(a,[1,.8,.63,.52]);
+    let op=cfLerp(a,[1,.55,.25,0]);op*=Math.max(0,Math.min(1,R+1-a));
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${(W*(1-sc)*.12).toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+    el.style.opacity=op.toFixed(3);el.style.zIndex=String(100-Math.round(a*10));el.style.pointerEvents=op<.05?'none':'';
+  }
+  CF.nodes.forEach((el,k)=>{if(!keep.has(k)){el.remove();CF.nodes.delete(k)}});
+  const ci=cfMod(Math.round(pos),n),p=CF.list[ci];
+  if(cap||CF.id!==p.id||CF._ci!==ci){CF._ci=ci;CF.id=p.id;const g=$('grid');
+    g.querySelector('.cfCap').innerHTML=`<div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(p.name)}${(p.qty||1)>1?` <em>×${p.qty|0}</em>`:''}</span></div><div class="cb">${esc(p.brand)} · ${S.view==='used'&&worn(p)[0]?'Used '+esc(fmtD(worn(p)[0])):esc(FINL[fins(p)[0]]||fins(p)[0]||'')}</div>${S.view==='drawers'?`<span class="cd">${esc(((FAM.find(f=>f[0]===(fams(p)[0]||famOf(p.color)))||[,''])[1]).replace(/ &.*/,''))} drawer</span>`:''}`;
+    g.querySelector('.cfNum').textContent=`${ci+1} of ${n}`;g.querySelectorAll('.cfArr').forEach(b=>b.hidden=n<2);
+    CFM[CF.key]=p.id;try{sessionStorage.setItem(CFK,JSON.stringify(CFM))}catch{}}
+}
+function cfGo(t,ms){cancelAnimationFrame(CF.raf);const n=CF.list.length;if(n<2){CF.pos=0;cfLayout();return}
+  const a=CF.pos,d=t-a;if(Math.abs(d)<1e-3||reduce){CF.pos=t;cfLayout();cfNorm();return}
+  const dur=ms||Math.min(620,300+Math.abs(d)*80),t0=performance.now();
+  const step=now=>{const u=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-u,3);CF.pos=a+d*e;cfLayout();if(u<1)CF.raf=requestAnimationFrame(step);else{CF.raf=0;cfNorm()}};CF.raf=requestAnimationFrame(step)}
+// keep the number small after many laps; same picture, so nothing moves
+function cfNorm(){const n=CF.list.length;if(!n)return;const r=Math.round(CF.pos);if(Math.abs(r)<n*4)return;const m=cfMod(r,n)-r;CF.pos+=m;const nn=new Map();CF.nodes.forEach((el,k)=>{el.dataset.k=k+m;nn.set(k+m,el)});CF.nodes=nn;cfLayout()}
+function cfShow(id){const n=CF.list.length,i=CF.list.findIndex(p=>p.id===id);if(i<0)return null;const r=Math.round(CF.pos),k=r+((i-cfMod(r,n))%n+n)%n,k2=k-n,kk=Math.abs(k2-r)<Math.abs(k-r)?k2:k;
+  cancelAnimationFrame(CF.raf);CF.raf=0;CF.pos=kk;cfLayout(true);return CF.nodes.get(kk)||null}
+function cfOpen(){const el=CF.nodes.get(Math.round(CF.pos));if(el)openDetail(el.dataset.id,el)}
+function cfBind(){const g=$('grid'),st=g.querySelector('.cfStage');let dr=null,wt=0;
+  st.addEventListener('pointerdown',e=>{if(e.button>0||CF.list.length<1)return;cancelAnimationFrame(CF.raf);CF.raf=0;dr={id:e.pointerId,x:e.clientX,y:e.clientY,p:CF.pos,mv:0,lock:0,hist:[[performance.now(),e.clientX]],el:e.target.closest('.cfc')}});
+  st.addEventListener('pointermove',e=>{if(!dr||dr.id!==e.pointerId)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+    if(!dr.lock){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;dr.lock=Math.abs(dx)>=Math.abs(dy)?1:2;if(dr.lock===1)try{st.setPointerCapture(e.pointerId)}catch{}}
+    if(dr.lock!==1)return;dr.mv=1;const sp=cfW()*.62;CF.pos=dr.p-dx/sp;cfLayout();dr.hist.push([performance.now(),e.clientX]);if(dr.hist.length>6)dr.hist.shift()});
+  const up=e=>{if(!dr||dr.id!==e.pointerId)return;const d=dr;dr=null;
+    if(!d.mv){if(d.lock===2||e.type==='pointercancel')return cfGo(Math.round(CF.pos));const el=d.el;if(!el)return cfGo(Math.round(CF.pos));const k=+el.dataset.k;if(k===Math.round(CF.pos)&&Math.abs(CF.pos-k)<.2){CF.pos=k;cfLayout();openDetail(el.dataset.id,el)}else cfGo(k);return}
+    const h=d.hist,a=h[0],b=h[h.length-1],dt=Math.max(16,b[0]-a[0]),v=(b[1]-a[1])/dt,sp=cfW()*.62;
+    let t=Math.round(CF.pos-v*180/sp);t=Math.max(Math.round(CF.pos)-6,Math.min(Math.round(CF.pos)+6,t));cfGo(t)};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('click',e=>e.preventDefault());
+  st.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();cancelAnimationFrame(CF.raf);CF.raf=0;
+    CF.pos+=d/(e.deltaMode===1?3:cfW()*.9);cfLayout();clearTimeout(wt);wt=setTimeout(()=>cfGo(Math.round(CF.pos)),130)},{passive:false});
+  st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cfGo(Math.round(CF.pos)+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();cfOpen()}});
+  g.querySelector('.cfNav').addEventListener('click',e=>{const b=e.target.closest('.cfArr');if(b)cfGo(Math.round(CF.pos)+(+b.dataset.d))});
+}
+addEventListener('resize',()=>{if($('grid').classList.contains('cf'))cfLayout()});
+
+// ---- v32: color check on the polish screen: tap the photo where the polish shows its true color ----
+var CP={p:null,c:null,cv:null,ctx:null,iw:0,ih:0};
+function cpOpen(p){const s=$('hero').querySelector('.hstrip'),sl=s?galReal(s)[galCur($('hero'))]:null,im=sl?.querySelector('img')||$('hero').querySelector('img');
+  if(!im||!im.src){toast('This polish has no photo to check.');return}
+  CP={p,c:null,cv:null,ctx:null,iw:0,ih:0};$('cpWas').style.background=pcol(p);$('cpNew').style.background='transparent';$('cpNew').style.boxShadow='0 0 0 2px var(--card),0 0 0 3px var(--line) inset';
+  $('cpHex').textContent='Tap the photo';$('cpNow').textContent='Now '+okHex(p.color).toUpperCase();$('cpUse').disabled=true;$('cpDot').hidden=true;
+  const ci=$('cpImg');ci.alt=p.name;ci.onload=()=>{try{const M=900,k=Math.min(1,M/Math.max(ci.naturalWidth,ci.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(ci.naturalWidth*k));c.height=Math.max(1,Math.round(ci.naturalHeight*k));const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ci,0,0,c.width,c.height);x.getImageData(0,0,1,1);CP.cv=c;CP.ctx=x;CP.iw=ci.naturalWidth;CP.ih=ci.naturalHeight}catch{CP.ctx=null;toast("This photo can't be read for color.")}};ci.src=im.currentSrc||im.src;
+  $('cpick').hidden=false;hPush();setTimeout(()=>$('cpX').focus({preventScroll:true}),50)}
+function cpClose(fromPop){if($('cpick').hidden)return;$('cpick').hidden=true;$('cpImg').removeAttribute('src');if(!fromPop)hPopped();$('aCheck')?.focus({preventScroll:true})}
+function cpAt(cx,cy){if(!CP.ctx)return;const b=$('cpBox').getBoundingClientRect(),k=Math.min(b.width/CP.iw,b.height/CP.ih),w=CP.iw*k,h=CP.ih*k,ox=(b.width-w)/2,oy=(b.height-h)/2;
+  let x=cx-b.left,y=cy-b.top;x=Math.max(ox,Math.min(ox+w-1,x));y=Math.max(oy,Math.min(oy+h-1,y));
+  const u=(x-ox)/w,v=(y-oy)/h,C=CP.cv,px=Math.round(u*(C.width-1)),py=Math.round(v*(C.height-1)),r=Math.max(2,Math.round(Math.min(C.width,C.height)*.008));
+  const x0=Math.max(0,px-r),y0=Math.max(0,py-r),d=CP.ctx.getImageData(x0,y0,Math.min(C.width-x0,r*2+1),Math.min(C.height-y0,r*2+1)).data;let R=0,G=0,B=0,N=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;R+=d[i];G+=d[i+1];B+=d[i+2];N++}if(!N)return;
+  const c='#'+[R,G,B].map(t=>Math.round(t/N).toString(16).padStart(2,'0')).join('');CP.c=c;
+  const dot=$('cpDot');dot.hidden=false;dot.style.left=x+'px';dot.style.top=y+'px';dot.style.background=c;
+  $('cpNew').style.background=c;$('cpNew').style.boxShadow='';$('cpHex').textContent=c.toUpperCase();$('cpNow').textContent=(FAML[famOf(c)]?.[1]||famOf(c))+', now '+okHex(CP.p.color).toUpperCase();$('cpUse').disabled=false}
+(()=>{const bx=$('cpBox');let on=null;
+  bx.addEventListener('pointerdown',e=>{on=e.pointerId;try{bx.setPointerCapture(e.pointerId)}catch{}cpAt(e.clientX,e.clientY)});
+  bx.addEventListener('pointermove',e=>{if(on===e.pointerId)cpAt(e.clientX,e.clientY)});
+  const end=e=>{if(on===e.pointerId)on=null};bx.addEventListener('pointerup',end);bx.addEventListener('pointercancel',end);
+  $('cpX').onclick=()=>cpClose();
+  $('cpUse').onclick=async()=>{const p=CP.p,c=CP.c;if(!p||!c)return;cpClose();await upd(p.id,{color:c,families:[famOf(c)]});toast('Color updated.')};
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cpick').hidden){e.preventDefault();cpClose()}});
+})();
+
 function openForm(p,photo,draft){
   editing=p;drafted=p?null:draft||null;const src=p||drafted;pendingPhoto=null;$('err').hidden=true;$('confirm').classList.remove('on');$('fPhoto').value='';
   $('dTitle').textContent=p?'Edit polish':'Add polish';$('del').hidden=!p;
@@ -1927,8 +2067,9 @@ function openForm(p,photo,draft){
   $('photoNote').textContent=assets?(p?.photo?'Your own photo is attached; choose another to replace it.':src&&(okImg(src.img)||src.img2)?'Showing the brand photo; add your own to replace it.':''):'Photo upload is only available to the page owner or editors.';
   $('fPhoto').disabled=!assets;
   $('brandList').innerHTML=brandOrder.map(b=>`<option value="${esc(b)}">`).join('');
-  showBuy($('fBuy'),src,()=>true);preview();openDlg();
+  showBuy($('fBuy'),src,()=>true);preview();openDlg();formTop();requestAnimationFrame(formTop);
 }
+function formTop(){const g=$('dlg');[g,$('form'),...g.querySelectorAll('.body,.scroll,[class*=sheet]')].forEach(x=>{if(x)x.scrollTop=0})}
 ['fName','fBrand','fColor'].forEach(i=>$(i).addEventListener('input',preview));$('fins').addEventListener('change',preview);
 $('fPhoto').onchange=e=>{const f=e.target.files[0];if(pendingURL)URL.revokeObjectURL(pendingURL);pendingPhoto=f||null;pendingURL=f?URL.createObjectURL(f):'';preview()};
 $('cancel').onclick=()=>closeDlg();
