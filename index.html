@@ -70,6 +70,41 @@ img{object-fit:contain!important}
 .cfArr{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .cfArr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cfNum{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600;min-width:72px;text-align:center}
+
+/* v34: index list */
+#grid.ix{display:block;max-width:760px;padding:0 40px 130px var(--gut,16px);margin:0 auto}
+@media(min-width:760px){#grid.ix{padding-right:56px}}
+.ix .gh{position:sticky;top:var(--barH,64px);z-index:2;display:flex;align-items:center;gap:8px;font:700 14px Gabarito,system-ui,sans-serif;color:var(--soft);padding:14px 0 6px;background:var(--bg)}
+.ix .gh i{width:10px;height:10px;border-radius:50%}
+.ix .gh small{font-weight:600;margin-left:auto;opacity:.8}
+.lr{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px;transition:background .25s}
+.lr.hit{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.lr .lt{all:unset;cursor:zoom-in;width:60px;height:60px;border-radius:15px;background:#fff;position:relative;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line)}
+.lr .lt img,.lr .lt svg{position:absolute;inset:0;width:100%;height:100%}
+.lr .lt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lr .lx{flex:1;min-width:0}
+.lr .ln{all:unset;cursor:pointer;display:block;font-weight:700;font-size:16.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.lr .ln:hover{text-decoration:underline;text-underline-offset:3px}
+.lr .ln:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.lr .ln em{font-style:normal;color:var(--soft);font-weight:600;font-size:13px}
+.lr .lb{color:var(--soft);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .lb .fv{color:var(--acc)}
+.lr .ls{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+#ixRail{position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 3px;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+#ixRail[hidden]{display:none}
+#ixRail b{font:700 11px/1.35 Gabarito,system-ui,sans-serif;color:var(--acc);padding:0 4px;cursor:pointer}
+#ixRail i{width:11px;height:11px;border-radius:50%;margin:2.5px 0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+#ixRail.on{background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:0 0 0 1px var(--line)}
+body:not(.coll) #ixRail,body.scr #ixRail{display:none}
+@media(min-width:760px){#ixRail{right:calc(50% - 400px)}}
+#lbx{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:zoom-out;animation:cpIn .28s var(--ease,ease) both}
+#lbx[hidden]{display:none}
+#lbx figure{margin:0;width:min(100%,560px);height:100%;display:flex;flex-direction:column;gap:12px;min-height:0}
+#lbx .lbI{flex:1;min-height:0;position:relative}
+#lbx .lbI img,#lbx .lbI svg{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:24px;background:#fff;box-shadow:0 30px 60px -30px rgba(36,22,64,.55)}
+#lbx figcaption{text-align:center;font-weight:700;font-size:18px}
+#lbx figcaption small{display:block;color:var(--soft);font-weight:500;font-size:14px}
+#lbxX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:26px;line-height:1;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -173,6 +208,7 @@ img{object-fit:contain!important}
 <nav id="tabbar" aria-label="Main"><button data-t="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button><button data-t="coll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Collection</button><button data-t="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Add</button><button data-t="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z"/></svg>Explore</button><button data-t="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Wishlist</button></nav>
 <button id="topBtn" aria-label="Back to top">↑</button>
 <input type="file" id="heroFile" accept="image/*" hidden>
+<div id="lbx" hidden role="dialog" aria-modal="true" aria-label="Photo"><button id="lbxX" type="button" aria-label="Close photo">×</button><figure><div class="lbI" id="lbxI"></div><figcaption id="lbxC"></figcaption></figure></div>
 <div id="cpick" hidden role="dialog" aria-modal="true" aria-labelledby="cpT">
   <div class="cpTop"><button id="cpX" type="button">Cancel</button><h3 id="cpT">Check color</h3><span class="cpGap"></span></div>
   <p class="cpHint">Tap the spot on the photo that shows the true polish color. Drag to fine-tune.</p>
@@ -1066,7 +1102,8 @@ function hPopped(){if(!HIST)return;if(hFromPop){hFromPop=false;return}if(hDepth<
   if(++hPend===1)queueMicrotask(()=>{const n=hPend;hPend=0;hSkip++;history.go(-n)})}
 addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth=Math.max(0,hDepth-1);hFromPop=true;
   const g=$('dlg'),d=$('detail'),P=$('picker');
-  if(!$('cpick').hidden)cpClose(true);
+  if(!$('lbx').hidden)lbxClose(true);
+  else if(!$('cpick').hidden)cpClose(true);
   else if(g.open&&!g.dataset.closing)closeDlg();
   else if(!$('menu').hidden)menuOpen(false);
   else if(!P.hidden&&!P.dataset.closing)pkPop();
@@ -1152,7 +1189,7 @@ function render(){
   let h='';
   const head=S.group==='All'&&S.sort==='brand'&&S.view==='brands';
   let last=null;
-  cfDraw();
+  listDraw();
   $('status').hidden=!!shown.length||!all.length;
   requestAnimationFrame(arrows);
   if(all.length&&!shown.length)$('status').textContent=S.view==='used'?'Nothing marked as used yet. Open a polish and tap “Used it today”.':S.view==='favorites'?'No favorites yet. Open a polish and tap the heart.':S.view==='unworn'?'You have worn every polish at least once.':S.view==='queue'?'Nothing up next. Open a polish and tap + Up next.':'Nothing matches that.';
@@ -1739,8 +1776,8 @@ function closeDetail(){
   const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
   if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto','unworn','queue'].includes(S.view))S.view='all';keep();render()}
   document.body.style.overflow='';
-  const target=!COLL?null:cfShow(cur);
-  if(target){target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
+  const target=!COLL?null:$('grid').querySelector(`.lr[data-id="${CSS.escape(cur)}"]`);
+  if(target){const r=target.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'});target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
   appFront();
   d.style.transformOrigin='50% '+(d.scrollTop+innerHeight*.45)+'px';
   const an=d.animate(UP_AWAY,{duration:reduce?1:DUR*.9,easing:EASE,fill:'forwards'});
@@ -2058,6 +2095,43 @@ function cpAt(cx,cy){if(!CP.ctx)return;const b=$('cpBox').getBoundingClientRect(
   $('cpUse').onclick=async()=>{const p=CP.p,c=CP.c;if(!p||!c)return;cpClose();await upd(p.id,{color:c,families:[famOf(c)]});toast('Color updated.')};
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cpick').hidden){e.preventDefault();cpClose()}});
 })();
+
+var FAMC=Object.fromEntries(FAM.map(f=>[f[0],f[2]]));
+// ---- v34: index list. Groups follow the sort: letters (Name), brands (Brand), palettes (Color, Drawers); none for date sorts ----
+function ixMode(){const so=S.view==='recent'?'new':S.view==='used'?'used':S.view==='queue'?'queue':S.sort;return S.view==='drawers'||so==='color'?'fam':so==='az'?'az':so==='brand'?'brand':null}
+function ixKey(p,m){if(m==='az'){const c=(p.name||'#').normalize('NFKD')[0].toUpperCase();return/[A-Z]/.test(c)?c:'#'}if(m==='brand')return p.brand;return fams(p)[0]||famOf(p.color)}
+function listDraw(){
+  const g=$('grid');g.classList.remove('cf');g.classList.add('ix');CF.nodes?.clear?.();
+  const bar=document.querySelector('.bar');if(bar)g.style.setProperty('--barH',bar.offsetHeight+'px');
+  const m=ixMode();let h='',last=null,keys=[];const cnt={};if(m)shown.forEach(p=>{const k=ixKey(p,m);cnt[k]=(cnt[k]||0)+1});
+  shown.forEach((p,i)=>{if(m){const k=ixKey(p,m);if(k!==last){last=k;keys.push(k);const fl=m==='fam'?(FAML[k]?.[1]||k).replace(/ &.*/,''):k;
+      h+=`<div class="gh" id="ixg-${i}" data-k="${esc(k)}">${m==='fam'?`<i style="background:${FAMC?.[k]||pcol(p)}"></i>`:''}${esc(fl)}<small>${cnt[k]}</small></div>`}}
+    const c=pcol(p),f=FINL[fins(p)[0]]||fins(p)[0]||'',sub=S.view==='used'&&worn(p)[0]?'Used '+fmtD(worn(p)[0]):f;
+    h+=`<div class="lr" data-id="${esc(p.id)}"><button class="lt" type="button" aria-label="See the photo of ${esc(p.name)}">${art(p,'ix'+i)}</button><div class="lx"><button class="ln" type="button">${esc(p.name)}${(p.qty||1)>1?` <em>×${p.qty|0}</em>`:''}</button><div class="lb">${p.fav?'<span class="fv" aria-label="Favorite">♥</span> ':''}${esc(p.brand)}${sub?' · '+esc(sub):''}</div></div><span class="ls" style="background:${c}" aria-hidden="true"></span></div>`});
+  g.innerHTML=h;
+  // the side rail: jump to a letter or a color
+  let r=$('ixRail');if(!r){r=document.createElement('nav');r.id='ixRail';r.setAttribute('aria-label','Jump to');document.body.appendChild(r);ixRailBind(r)}
+  const show=(m==='az'||m==='fam')&&keys.length>3;r.hidden=!show;
+  if(show)r.innerHTML=m==='az'?[...'#ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(c=>c!=='#'||keys.includes('#')).map(c=>`<b data-k="${c}"${keys.includes(c)?'':' style="opacity:.3"'}>${c}</b>`).join('')
+    :keys.map(k=>`<i data-k="${esc(k)}" title="${esc((FAML[k]?.[1]||k).replace(/ &.*/,''))}" style="background:${FAMC?.[k]||'#999'}"></i>`).join('');
+}
+function ixJump(k){const g=$('grid'),hs=[...g.querySelectorAll('.gh')];let t=hs.find(x=>x.dataset.k===k);
+  if(!t&&/^[A-Z#]$/.test(k))t=hs.find(x=>x.dataset.k>=k)||hs[hs.length-1];if(!t)return;
+  const bh=parseFloat(g.style.getPropertyValue('--barH'))||64;scrollTo({top:scrollY+t.getBoundingClientRect().top-bh+1,behavior:'instant'})}
+function ixRailBind(r){let on=false;const at=e=>{const el=document.elementFromPoint(r.getBoundingClientRect().left+r.offsetWidth/2,e.clientY);const k=el?.closest?.('[data-k]')?.dataset.k;if(k)ixJump(k)};
+  r.addEventListener('pointerdown',e=>{on=true;r.classList.add('on');try{r.setPointerCapture(e.pointerId)}catch{}at(e)});
+  r.addEventListener('pointermove',e=>{if(on)at(e)});
+  const end=()=>{on=false;r.classList.remove('on')};r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end)}
+$('grid').addEventListener('click',e=>{const row=e.target.closest('.lr');if(!row)return;e.stopPropagation();
+  if(e.target.closest('.lt')){lbxOpen(row.dataset.id,e.target.closest('.lt'));return}
+  openDetail(row.dataset.id,row.querySelector('.lt'))},true);
+// tap a photo: just that polish's main photo, big
+let lbxFrom=null;
+function lbxOpen(id,from){const p=byId[id];if(!p)return;lbxFrom=from;$('lbxI').innerHTML=art(p,'lbx').replace(' loading="lazy"','');$('lbxI').querySelectorAll('img[data-pk]').forEach(fillPic);
+  $('lbxC').innerHTML=`${esc(p.name)}<small>${esc(p.brand)}</small>`;$('lbx').hidden=false;hPush();setTimeout(()=>$('lbxX').focus({preventScroll:true}),40)}
+function lbxClose(fromPop){if($('lbx').hidden)return;$('lbx').hidden=true;$('lbxI').innerHTML='';if(!fromPop)hPopped();lbxFrom?.focus?.({preventScroll:true})}
+$('lbx').addEventListener('click',()=>lbxClose());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbx').hidden){e.preventDefault();lbxClose()}});
 
 function openForm(p,photo,draft){
   editing=p;drafted=p?null:draft||null;const src=p||drafted;pendingPhoto=null;$('err').hidden=true;$('confirm').classList.remove('on');$('fPhoto').value='';
