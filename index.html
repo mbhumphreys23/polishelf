@@ -1151,7 +1151,7 @@ const bott=(p,uid)=>CUT?.[p.id]?{cut:1,h:`<img src="${CUT[p.id]}" alt="" loading
 const tintBg=p=>`color-mix(in srgb,${pcol(p)} 24%,var(--card))`;
 const lastWorn=p=>worn(p)[0]||'';
 const daysSince=s=>{const[y,m,d]=s.split('-').map(Number),t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(y,m-1,d))/864e5)};
-const railItem=(p,sub,uid)=>{const b=bott(p,uid);return`<button class="ri" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${esc(sub)}"><div class="ph${b.cut?'':' full'}" style="background:${tintBg(p)}">${b.h}</div><b>${esc(p.name)}</b><small>${esc(sub)}</small></button>`};
+const railItem=(p,sub,uid,main)=>{const b=main?{cut:0,h:art(p,uid)}:bott(p,uid);return`<button class="ri" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${esc(sub)}"><div class="ph${b.cut?'':' full'}" style="background:${tintBg(p)}">${b.h}</div><b>${esc(p.name)}</b><small>${esc(sub)}</small></button>`};
 function greet(){const h=new Date().getHours();return h<5?'Up late?':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 // new shop shades for the home rail, loaded once per visit
 let NEWS=null,newsBusy=false;
@@ -1192,7 +1192,7 @@ function drawHome(){
   if(favs.length)h+=rail('rFav','Favorites','<button data-go="favorites">See all</button>',favs.slice(0,20).map((p,i)=>railItem(p,p.brand,'rf'+i)).join(''));
   // never worn first, then the longest since last worn; shuffled a little each day so it stays fresh
   const r=seed(today()),dust=all.map(p=>[lastWorn(p)?daysSince(lastWorn(p)):1e5,r(),p]).filter(a=>a[0]>=45).sort((a,b)=>(b[0]>=1e5)-(a[0]>=1e5)||a[1]-b[1]).map(a=>a[2]);
-  h+=rail('rDust','Gathering dust',`<button disabled style="cursor:default;color:var(--soft);font-weight:500">${num(dust.length)} waiting</button>`,dust.slice(0,14).map((p,i)=>railItem(p,lastWorn(p)?'Since '+fmtD(lastWorn(p)):'Never worn','rd'+i)).join('')||'<p class="empty">You have worn everything lately. Nice.</p>');
+  h+=rail('rDust','Gathering dust',`<button disabled style="cursor:default;color:var(--soft);font-weight:500">${num(dust.length)} waiting</button>`,dust.slice(0,14).map((p,i)=>railItem(p,lastWorn(p)?'Since '+fmtD(lastWorn(p)):'Never worn','rd'+i,1)).join('')||'<p class="empty">You have worn everything lately. Nice.</p>');
   let nh='';
   if(NEWS)nh=NEWS.slice(0,14).map(({k,brand,x,kinds},i)=>{const t=shopTile(k,brand,x,'rn'+i);return`<button class="ri" data-k="${esc(k)}" data-i="${esc(x.id)}" aria-label="${esc(tc(x.n))}, ${esc(brand)}"><div class="ph full" style="background:var(--well)">${t.h}<span class="ukind k-${kinds[0]}">${esc(UPL[kinds[0]])}</span></div><b>${esc(tc(x.n))}</b><small>${t.own?'On your shelf':esc(brand)}</small></button>`}).join('')||'<p class="empty">No changes in the shops lately. Shop lists are checked every Monday.</p>';
   else{nh='<p class="empty">Checking the shops…</p>';loadNews()}
