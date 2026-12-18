@@ -1,6 +1,7 @@
 """Holo Taco: bottle-only shot as the main photo and the in-hand shot as a second photo (img2)."""
 import json,re,os,io,urllib.request,concurrent.futures as cf
 from PIL import Image
+from sq import padsq
 import imgs  # colour()
 raw={p['handle']:p for p in json.load(open('raw/holotaco.json'))}
 fn=lambda i:i['src'].split('/')[-1].split('?')[0].lower()
@@ -20,8 +21,8 @@ def pick(p):
 def get(u,path):
   u=u+('&' if '?' in u else '?')+'width=560'
   r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read()
-  im=Image.open(io.BytesIO(r)).convert('RGB');w,h=im.size;s=min(w,h)
-  im=im.crop(((w-s)//2,(h-s)//2,(w-s)//2+s,(h-s)//2+s)).resize((320,320),Image.LANCZOS)
+  im=Image.open(io.BytesIO(r)).convert('RGB')
+  im=padsq(im).resize((320,320),Image.LANCZOS)
   im.save(path,'WEBP',quality=78,method=6);return im
 cat=json.load(open('out/catalog/holotaco.json'))
 def job(it):

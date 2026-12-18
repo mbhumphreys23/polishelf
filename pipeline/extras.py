@@ -3,6 +3,7 @@ Photos used by several products (banners, group shots) are skipped. Run after ht
 import json, os, io, re, sys, hashlib, urllib.request, collections
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
+from sq import padsq
 MAX = 3
 def base(u):
     u = u.split('?')[0].rsplit('/', 1)[-1].lower()
@@ -24,9 +25,8 @@ def job(a):
     u, path = a
     if os.path.exists(path): return path
     try:
-        im = Image.open(io.BytesIO(fetch(u))).convert('RGB'); w, h = im.size; s = min(w, h)
-        top = (h - s) // 2 + (round((h - s) * .08) if h > w else 0)
-        im.crop(((w - s) // 2, top, (w - s) // 2 + s, top + s)).resize((480, 480), Image.LANCZOS).save(path, 'WEBP', quality=72, method=6)
+        im = Image.open(io.BytesIO(fetch(u))).convert('RGB')
+        padsq(im).resize((480, 480), Image.LANCZOS).save(path, 'WEBP', quality=72, method=6)
         return path
     except Exception as e:
         print('fail', u, e, file=sys.stderr); return None

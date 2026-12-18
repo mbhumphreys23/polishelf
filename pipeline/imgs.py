@@ -3,6 +3,7 @@ import hashlib
 import json, os, io, re, sys, urllib.request, colorsys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
+from sq import padsq
 
 os.makedirs('out/img', exist_ok=True)
 
@@ -43,11 +44,8 @@ def job(args):
     try:
         if not os.path.exists(path):
             im = Image.open(io.BytesIO(fetch(it['src']))).convert('RGB')
-            w, h = im.size
-            s = min(w, h)
-            # portrait shots: the bottle sits in the middle, a little low; keep a centred square
-            top = (h - s) // 2 + (round((h - s) * .08) if h > w else 0)
-            im = im.crop(((w - s) // 2, top, (w - s) // 2 + s, top + s)).resize((320, 320), Image.LANCZOS)
+            # keep the whole photo: pad it to a square instead of cutting the cap or base off
+            im = padsq(im).resize((320, 320), Image.LANCZOS)
             im.save(path, 'WEBP', quality=78, method=6)
         else:
             im = Image.open(path).convert('RGB')

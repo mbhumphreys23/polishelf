@@ -5,6 +5,7 @@ Shades without a pick use the shop's first photo and get no hand photo. Extra sh
 Run after xdedupe.py, before addurl.py. REPO env var = repo root (to read the picks)."""
 import json,os,io,sys,urllib.request,concurrent.futures as cf
 from PIL import Image
+from sq import padsq
 import imgs
 REPO=os.environ.get('REPO') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PK=json.load(open(os.path.join(REPO,'pipeline/state/maniology-picks.json')))
@@ -14,7 +15,7 @@ def get(u,path,size=320):
   u=u+('&' if '?' in u else '?')+'width=640'
   r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
   im=Image.open(io.BytesIO(r)).convert('RGBA');bg=Image.new('RGBA',im.size,(255,255,255,255));bg.alpha_composite(im);im=bg.convert('RGB')
-  w,h=im.size;s=min(w,h);im=im.crop(((w-s)//2,(h-s)//2,(w-s)//2+s,(h-s)//2+s)).resize((size,size),Image.LANCZOS)
+  im=padsq(im).resize((size,size),Image.LANCZOS)
   im.save(path,'WEBP',quality=80,method=6);return im
 def swatch(im):
   """colour of the top swatch circle (right half), else the usual pick"""
