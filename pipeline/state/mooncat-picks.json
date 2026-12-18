@@ -3,18 +3,21 @@
 "bottle": "mooncat_pdp_CYBERPUNK_404Soulnotfound_Bottle.jpg",
 "c": "#0a0b11",
 "hand": "mooncat_pdp_CYBERPUNK_404Soulnotfound_20.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_404Soulnotfound_23.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_404Soulnotfound_13.jpg"
 },
 "a-doll-s-house": {
 "bottle": "mooncat_pdp_Adollshouse_bottle.jpg",
 "c": "#cc8fad",
 "hand": "mooncat_pdp_Adollshouse_9_shade.jpg",
+"hd": "mooncat_pdp_Adollshouse_7.jpg",
 "nail": "mooncat_pdp_Adollshouse_3.jpg"
 },
 "a-midsummer-s-dream": {
 "bottle": "mooncat_pdp_fairytale_midsummer_bottle.jpg",
 "c": "#aa5b74",
 "hand": "IMG_7911.jpg",
+"hd": "mooncat_pdp_evergreen_2024_Amidsummersdream2.jpg",
 "nail": "IMG_5032.jpg"
 },
 "a-most-destructive-melody": {
@@ -27,18 +30,22 @@
 "bottle": "mc_pdp-solos_abandoned-boardwalks.jpg",
 "c": "#34adc4",
 "hand": "mooncat_pdp_evergreen_abandonedboardwalks_2_1.jpg",
+"hd": "mooncat_pdp_evergreen_abandonedboardwalks_3_1.jpg",
 "nail": null
 },
 "abominable": {
 "bottle": "mc_RAREMADE_PDP_abominable_bottle.jpg",
 "c": "#2e2f50",
 "hand": "mooncat_pdp_RAREMADES_ABOMINABLE_4.jpg",
+"hl": "mooncat_pdp_RAREMADES_ABOMINABLE_3_Labeled.jpg",
 "nail": "mooncat_pdp_RAREMADES_ABOMINABLE_2_Labeled_1e532c19-6c3a-4336-81a2-c9db31f1d1cb.jpg"
 },
 "access-denied": {
 "bottle": "mooncat_accessdenied_bottle_V2.jpg",
 "c": "#0e332a",
 "hand": "mooncat_pdp_evergreen_2024_AccessDenied.jpg",
+"hd": "mooncat_pdp_accessdenied_ade.jpg",
+"hl": "accessdenied.jpg",
 "nail": null
 },
 "acidic": {
@@ -51,30 +58,35 @@
 "bottle": "mooncat_pdp_KH_acidwashed_bottle.jpg",
 "c": "#097788",
 "hand": "mooncat_pdp_KH_acidwashed_6copy.jpg",
+"hl": "ezgif.com-gif-maker_22.gif",
 "nail": "mooncat_pdp_KH_acidwashed_5.jpg"
 },
 "after-the-rain": {
 "bottle": "mooncat_pdp_FALLEN_aftertherain_bottle.jpg",
 "c": "#90669c",
 "hand": "mooncat_pdp_FALLEN_aftertherain_9.jpg",
+"hd": "mooncat_pdp_FALLEN_aftertherain_7.jpg",
 "nail": "mooncat_pdp_FALLEN_aftertherain_3.jpg"
 },
 "alien-invasion": {
 "bottle": "alien_invasion.jpg",
 "c": "#315034",
 "hand": "mooncat_pdp_AlienInvasion.jpg",
+"hd": "mooncat_attack-of-the-cosmos-alien-invasion_010-Edit.jpg",
 "nail": "mooncat_pdp_alieninvasion_1.jpg"
 },
 "all-bark": {
 "bottle": "mc_cremes_pdp_Bottles_ALLBARK.jpg",
 "c": "#4c3230",
 "hand": "mc_cremes_pdp_AllBark_10.jpg",
+"hd": "mc_cremes_pdp_AllBark_5.png",
 "nail": null
 },
 "am-i-everything-you-fear": {
 "bottle": "mooncat_pdp_SIRENS_Everythingyoufear_bottle.jpg",
 "c": "#d169b1",
 "hand": "mooncat_pdp_SIRENS_Everythingyoufear_16.jpg",
+"hd": "COPY_mooncat_pdp_SIRENS_Everythingyoufear_4copy.jpg",
 "nail": "mooncat_pdp_SIRENS_Everythingyoufear_1.jpg"
 },
 "antifragile": {
@@ -87,12 +99,14 @@
 "bottle": "mooncat_pdp_medusa_antivenom_bottle.jpg",
 "c": "#b2b2ad",
 "hand": "mooncat_pdp_medusa_antivenom_1.jpg",
+"hd": "mooncat_pdp_evergreen_2024_antivenom.jpg",
 "nail": "mooncat_pdp_medusa_antivenom_7.jpg"
 },
 "aphrodisiac": {
 "bottle": "mooncat_pdp_APHRODISIAC_Bottle.jpg",
 "c": "#ef98f2",
 "hand": "mc_pdp_goddess_APHRODISIAC_Tamm1_edit_7.jpg",
+"hl": "mooncat_pdp_GODDESSCOMPARISONS_aphrodisiac.jpg",
 "nail": "mooncat_pdp_APHRODISIAC_3.jpg"
 },
 "apollo": {
@@ -105,18 +119,21 @@
 "bottle": "mooncat_pdp_rotf_bottles_apparition.jpg",
 "c": "#302b30",
 "hand": "mooncat_pdp_rotf_apparition1.jpg",
+"hd": "mooncat_pdp_rotf_apparition7.jpg",
 "nail": "mooncat_pdp_rotf_apparition9.jpg"
 },
 "artemis-deathkiss": {
 "bottle": "mooncat_pdp_ARTEMIS_DEATHKISS_Bottle_1.jpg",
 "c": "#8a75b3",
 "hand": "mooncat_pdp_ARTEMIS_DEATHKISS_12.jpg",
+"hd": "mc_pdp_goddess_ARTEMIS_Tamm1_edit_6_1.jpg",
 "nail": "mooncat_pdp_ARTEMIS_DEATHKISS_1.jpg"
 },
 "atomica": {
 "bottle": "mooncat_pdp_MISFITS2_ATOMICA_BOTTLE.jpg",
 "c": "#757867",
 "hand": "BLANK_mc_MISFITS_PDP_ATOMICA_2COATS_8.jpg",
+"hl": "LABELED_mc_MISFITS_PDP_ATOMICA_2_COATS_10.jpg",
 "nail": null
 },
 "aura": {
@@ -135,42 +152,50 @@
 "bottle": "mc_rococo-romance_pdp-solo_banquet-of-breadcrumbs-new.jpg",
 "c": "#4b340b",
 "hand": "mooncat_pdp_BANQUETOFBREADCRUMBS_7.jpg",
+"hd": "mooncat_pdp_BANQUETOFBREADCRUMBS_9.jpg",
 "nail": "mooncat_pdp_BANQUETOFBREADCRUMBS_11.jpg"
 },
 "beowulf": {
 "bottle": "mooncat_pdp_beowulf_bottle.jpg",
 "c": "#042719",
 "hand": "mooncat_pdp_beowulf_1.jpg",
+"hl": "mooncat_pdp_beowulf_Comp.jpg",
 "nail": "mooncat_pdp_beowulf_4.jpg"
 },
 "bermuda-triangle": {
 "bottle": "mooncat_pdp_BERMUDATriangle_Bottle.jpg",
 "c": "#765496",
 "hand": "mooncat_pdp_BERMUDATriangle_6.jpg",
+"hd": "mooncat_pdp_BERMUDATriangle_4.jpg",
 "nail": "mooncat_pdp_BERMUDATriangle_9.jpg"
 },
 "best-bud": {
 "bottle": "mooncat_pdp_KH_bestbud_bottle.jpg",
 "c": "#527003",
 "hand": "mooncat_pdp_KH_bestbud_michelle1.jpg",
+"hd": "mooncat_pdp_KH_bestbud_8_1.jpg",
 "nail": "mooncat_pdp_KH_bestbud_5.jpg"
 },
 "beware-the-kraken": {
 "bottle": "mooncat-treasure-hunt-pdp-solos-revised-51.jpg",
 "c": "#2c0f2b",
 "hand": "IMG_4723.jpg",
+"hd": "mooncat_pdp_atlantis_kraken_2copy.jpg",
+"hl": "bewarethekrakenfinal.jpg",
 "nail": "mooncat_pdp_bewarethekraken_lola_2.jpg"
 },
 "black-widow": {
 "bottle": "mooncat_pdp_DEADLYBYNATURE_blackwidowbottle.jpg",
 "c": "#110605",
 "hand": "mc_DeadlyByNature_PDP_BlackWidow-1_1.png",
+"hd": "LABELED_mc_DeadlyByNature_PDP_BlackWidow-14.jpg",
 "nail": null
 },
 "blame-my-star-sign": {
 "bottle": "blamemystarsign_1.jpg",
 "c": "#73696c",
 "hand": "mooncat_pdp_bmss_sun.jpg",
+"hd": "mooncatblamemystarsign.jpg",
 "nail": null
 },
 "blood-moon": {
@@ -183,18 +208,22 @@
 "bottle": "mc_pdp_AVATAR_bloodbender_bottle_81a35307-3b37-4f8e-b6c9-d0c6547a767e.jpg",
 "c": "#170c11",
 "hand": "LABELED_mc_pdp_AVATAR_bloodbender_6_c7222c12-b344-4fb5-8849-da9009a91886.jpg",
+"hd": "LABELED_mc_pdp_AVATAR_bloodbender_7_1ef8af97-bf9c-4bcd-bf1d-27a0411598c6.jpg",
+"hl": "LABELED_mc_pdp_AVATAR_bloodbender_1_c4793c5b-7051-4ff3-9893-d1e121c156f4.jpg",
 "nail": "LABELED_mc_pdp_AVATAR_bloodbender_14.jpg"
 },
 "bloodhound": {
 "bottle": "mc_cremes_pdp_Bloodhound_bottle.jpg",
 "c": "#4a0d18",
 "hand": "mc_cremes_pdp_BLOODHOUND_8.jpg",
+"hd": "mc_cremes_pdp_BLOODHOUND_5.png",
 "nail": null
 },
 "blueberry-s-jam": {
 "bottle": "mc_Nyarr_pdp_BlueberrysJam_Bottle.jpg",
 "c": "#122f4e",
 "hand": "mc_Nyarr_pdp_BlueberrysJam-Michelle3.jpg",
+"hd": "mc_Nyarr_pdp_BlueberrysJam3-2crop8_Labeled.png",
 "nail": "mc_Nyarr_pdp_BlueberrysJam13_Labeled.png"
 },
 "boa-constrictor": {
@@ -207,54 +236,64 @@
 "bottle": "mooncat_pdp_MR_Bootlegger_bottle.jpg",
 "c": "#922d06",
 "hand": "mooncat_pdp_evergreen_2024_Bootlegger.jpg",
+"hl": "mooncat_pdp_MR_Bootlegger_10.jpg",
 "nail": "mooncat_pdp_MR_Bootlegger_14.jpg"
 },
 "bottled-rage": {
 "bottle": "mooncat_pdp_innerapocalypse_bottledrage_Bottle.jpg",
 "c": "#301114",
 "hand": "mooncat_pdp_innerapocalypse_bottledrage_11_NEW_1.jpg",
+"hl": "mooncat_pdp_innerapocalypse_bottledrage_15.jpg",
 "nail": "mooncat_pdp_innerapocalypse_bottledrage_17_1.jpg"
 },
 "breath-of-wind": {
 "bottle": "mc_pdp_AVATAR_breathofwind_Bottle.jpg",
 "c": "#738dad",
 "hand": "LABELED_mc_pdp_AVATAR_breathofwind_5.jpg",
+"hl": "LABELED_mc_pdp_AVATAR_breathofwind_1.jpg",
 "nail": null
 },
 "butterfly-nebula": {
 "bottle": "mc_lunar-sale-new-shades_pdp-solo_Lavender-Magnetic.jpg",
 "c": "#cdcdec",
 "hand": "MC_PDP_BUTTERFLY_18.jpg",
+"hd": "MC_PDP_ButterflyNebula_12.png",
 "nail": "MC_PDP_ButterflyNebula_11.png"
 },
 "castle-of-cobwebs": {
 "bottle": "mc_rococo-romance_pdp-solo_castle-of-cobwebs-new-2.gif",
 "c": "#72768d",
 "hand": "mooncat_pdp_BAROQUEN_cobwebs_ea25b216-bf7a-4c7f-b244-b037e5228d0d.gif",
+"hl": "mooncat_pdp_CASTLEOFCOBWEBS_4.jpg",
 "nail": "mooncat_pdp_CASTLEOFCOBWEBS_1.jpg"
 },
 "catfished": {
 "bottle": "mooncat_pdp_catfished_bottle.jpg",
 "c": "#358fae",
 "hand": "mooncat_pdp_catfished_15.jpg",
+"hd": "mooncat_pdp_catfished_4_1.jpg",
+"hl": "mooncat_pdp_catfished_16.jpg",
 "nail": "mooncat_pdp_catfished_12.jpg"
 },
 "clair-de-lune": {
 "bottle": "mooncat_pdp_DANSEMACABRE_Clairdelune_botle.jpg",
 "c": "#674a58",
 "hand": "SUN_mooncat_pdp_DANSEMACABRE_clairdelune_8_1.jpg",
+"hl": "SUN_velvet_mooncat_pdp_DANSEMACABRE_clairdelune_7.jpg",
 "nail": null
 },
 "cosmic-cowboy": {
 "bottle": "mooncat_pdp_KH_cosmiccowboy_bottle.jpg",
 "c": "#0549e5",
 "hand": "mooncat_pdp_KH_cosmiccowboy_michelle2.jpg",
+"hd": "mooncat_pdp_KH_cosmiccowboy_8.jpg",
 "nail": "mooncat_pdp_KH_cosmiccowboy_6.jpg"
 },
 "cruel-mirage": {
 "bottle": "Mooncat-cruel-mirage-focus-bottle.jpg",
 "c": "#544c4a",
 "hand": "mooncat_pdp_evergreen_2024_CruelMirage.jpg",
+"hl": "cruelmiragecropped.jpg",
 "nail": "mooncat_pdp_cruel_mirage.jpg"
 },
 "curiosity-s-prey": {
@@ -267,30 +306,35 @@
 "bottle": "mooncat_pdp_PANDORA_curiosity_s-trap_bottle.jpg",
 "c": "#101950",
 "hand": "mooncat_pdp_PANDORA_curiosity_s-trap_EDIT.png",
+"hd": "mooncat_pdp_PANDORA_curiosity_s-trap_10.jpg",
 "nail": "mooncat_pdp_PANDORA_curiosity_s-trap_12.jpg"
 },
 "curse-of-calypso": {
 "bottle": "mooncat_pdp_CURSEOFCALYPSO_bottle.jpg",
 "c": "#a992af",
 "hand": "mc_pdp_goddess_CALYPSO_2Coats_Tamm3_edit_8.jpg",
+"hl": "mooncat_pdp_GODDESSCOMPARISONS_calypso.jpg",
 "nail": "mooncat_pdp_CURSEOFCALYPSO_3.jpg"
 },
 "cyborg-tears": {
 "bottle": "mooncat_pdp_CYBERPUNK_CYBORG_Bottle.jpg",
 "c": "#546874",
 "hand": "mooncat_pdp_CYBERPUNK_CYBORG_17.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_CYBORG_6.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_CYBORG_1.jpg"
 },
 "dark-horse": {
 "bottle": "mooncat_pdp_MR_DarkHorse_bottle.jpg",
 "c": "#2e1106",
 "hand": "mooncat_pdp_MR_DarkHorse_3_NEW.jpg",
+"hd": "mooncat_pdp_MR_DarkHorse_10.jpg",
 "nail": "mooncat_pdp_MR_DarkHorse_15.jpg"
 },
 "dark-night-of-the-soul": {
 "bottle": "mooncat_pdp_FALLEN_darknight_bottle.jpg",
 "c": "#0751ec",
 "hand": "mooncat_pdp_FALLEN_darknight_7_1.jpg",
+"hl": "mooncat_pdp_Darknightofthesoul_GRID_Coats.jpg",
 "nail": "mooncat_pdp_FALLEN_darknight_10_1.jpg"
 },
 "dark-omens": {
@@ -303,18 +347,21 @@
 "bottle": "mooncat_pdp_DEADLYBYNATURE_deadlynightshade_bottle.jpg",
 "c": "#4d304f",
 "hand": "DeadlyNightshade_1.png",
+"hd": "LABELED_BOTH_mc_DeadlyByNature_PDP_DeadlyNightshade-36.jpg",
 "nail": null
 },
 "death-s-trumpet": {
 "bottle": "mooncat_pdp_DEADLYBYNATURE_DeathsTrumpet_Bottle_2.jpg",
 "c": "#ae36c9",
 "hand": "deathstrumpet-gif-2a_1.gif",
+"hl": "11_49d4cb97-b033-43da-aebd-2782814c39be.jpg",
 "nail": null
 },
 "demeters-harvest": {
 "bottle": "mooncat_pdp_DEMETERHARVEST_Bottle.jpg",
 "c": "#926a11",
 "hand": "mooncat_pdp_DEMETERHARVEST_pc_10.jpg",
+"hd": "mooncat_pdp_DEMETERHARVEST_8.jpg",
 "nail": "mooncat_pdp_DEMETERHARVEST_2.jpg"
 },
 "devil-s-ivy": {
@@ -327,48 +374,56 @@
 "bottle": "mooncat_pdp_remedy_dewpearls_bottlewname_3.jpg",
 "c": "#70b3cd",
 "hand": "mooncat_pdp_remedy_dewpearls_5.jpg",
+"hl": "mooncat_pdp_remedy_dewpearls_2.jpg",
 "nail": "mooncat_pdp_remedy_dewpearls_12.jpg"
 },
 "dragon-scales": {
 "bottle": "mooncat_pdp_rotf_bottles_dragonscales.jpg",
 "c": "#2f0a0b",
 "hand": "mooncat_pdp_rotf_dragonscales2.jpg",
+"hd": "mooncat_pdp_rotf_dragonscales8.jpg",
 "nail": "mooncat_pdp_rotf_dragonscales10.jpg"
 },
 "dream-machine": {
 "bottle": "mc_RAREMADE_PDP_DreamMachine_bottle.jpg",
 "c": "#761127",
 "hand": "mooncat_pdp_RAREMADES_DreamMachine_3_Labeled.jpg",
+"hl": "mooncat_pdp_RAREMADES_DreamMachine_2_Labeled.jpg",
 "nail": "mooncat_pdp_RAREMADES_DreamMachine_5_Labeled_1.jpg"
 },
 "dream-within-a-dream": {
 "bottle": "Mooncat-Dream-Within-A-Dream-Bottle.jpg",
 "c": "#49346c",
 "hand": "dreamwithinadreamnew.jpg",
+"hd": "mooncat_pdp_dreamwithinadream_new3.jpg",
 "nail": null
 },
 "drown-my-demons": {
 "bottle": "mooncat_pdp_innerapocalypse_drownmydemons_Bottle.jpg",
 "c": "#080d15",
 "hand": "mooncat_pdp_innerapocalypse_drownmydemons_7_1.jpg",
+"hd": "mooncat_pdp_innerapocalypse_drownmydemons_18.jpg",
 "nail": "mooncat_pdp_innerapocalypse_drownmydemons_13.jpg"
 },
 "earth-to-gaia": {
 "bottle": "mooncat_pdp_EARTHTOGAIA_Bottle.jpg",
 "c": "#082c37",
 "hand": "EVERGREENUPDATES_MAYLUNARSALE_PDPLABELS.png",
+"hd": "mc_pdp_goddess_GAIA_tamm2_edit_7.jpg",
 "nail": "mooncat_pdp_EARTHTOGAIA_3.jpg"
 },
 "ego-stroker-9000": {
 "bottle": "mooncat_pdp_CYBERPUNK_EgoStroker9000_BOTTLE.jpg",
 "c": "#ad326b",
 "hand": "RND1_mooncat_pdp_CYBERPUNK_EgoStroker9000_8.jpg",
+"hl": "mooncat_pdp_CYBERPUNK_EgoStroker9000_1.jpg",
 "nail": null
 },
 "electromagnetic-furball": {
 "bottle": "mc_Nyarr_pdp_ElectromagneticFurball_bottle.jpg",
 "c": "#32182a",
 "hand": "mc_Nyarr_pdp_ElectromagneticFurball-Michelle3.jpg",
+"hd": "mc_Nyarr_pdp_ElectromagneticFurball16_Labeled.png",
 "nail": "mc_Nyarr_pdp_ElectromagneticFurball29_LABELED.png"
 },
 "emo-for-life": {
@@ -387,6 +442,7 @@
 "bottle": "mooncat_pdp_CYBERPUNK_Epilogue_Bottle.jpg",
 "c": "#7113f3",
 "hand": "mooncat_pdp_CYBERPUNK_Epilogue_20.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_Epilogue_22.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_Epilogue_12.jpg"
 },
 "eternal-sunshine": {
@@ -399,6 +455,7 @@
 "bottle": "mooncat_pdp_Crop_euphoric.jpg",
 "c": "#d687c9",
 "hand": "mooncat_pdp_euphoric2.jpg",
+"hl": "mooncat_pdp_Crop_euphoric_michelle_1.jpg",
 "nail": null
 },
 "extra-celestial": {
@@ -411,12 +468,14 @@
 "bottle": "mooncat_pdp_fakehalo_bottle_RESHOOT.jpg",
 "c": "#d4a59b",
 "hand": "MC_fakehalo2.0_Crop.jpg",
+"hd": "mooncat_pdp_Fakehalo2.jpg",
 "nail": "mooncat_pdp_fakehalo_5.jpg"
 },
 "fallen-angels": {
 "bottle": "Mooncat-fallen-angel-bottle.jpg",
 "c": "#696d95",
 "hand": "fallenangelssuncrop.jpg",
+"hd": "mooncat_pdp_evergreen_2024_fallenangels_1.jpg",
 "nail": "mooncat_pdp_fallenangels.jpg"
 },
 "fields-of-elysium": {
@@ -429,6 +488,8 @@
 "bottle": "mooncat_pdp_FALLEN_fieldsoflavender_bottle.jpg",
 "c": "#8c2935",
 "hand": "mooncat_pdp_FALLEN_fieldsoflavender_9.jpg",
+"hd": "mooncat_pdp_FALLEN_fieldsoflavender_7.jpg",
+"hl": "mooncat_pdp_FALLEN_comp_fieldsoflavender.jpg",
 "nail": "mooncat_pdp_FALLEN_fieldsoflavender_2.jpg"
 },
 "firewall": {
@@ -441,30 +502,37 @@
 "bottle": "mc_rococo-romance_pdp-solo_fleur-savage.jpg",
 "c": "#ce738b",
 "hand": "mooncat_pdp_BAROQUEN_FLEURSAUVAGE_7.jpg",
+"hl": "mooncat_pdp_BAROQUEN_FLEURSAUVAGE_17.jpg",
 "nail": "mooncat_pdp_BAROQUEN_FLEURSAUVAGE_1.jpg"
 },
 "flight-of-the-monarchs": {
 "bottle": "mooncat_pdp_FLIGHTOFTHEMONARCHS_Bottle.jpg",
 "c": "#520e09",
 "hand": "mooncat_pdp_FLIGHTOFTHEMONARCHS_12_1.jpg",
+"hd": "mooncat_pdp_FLIGHTOFTHEMONARCHS_10.jpg",
+"hl": "mooncat_pdp_FLIGHTOFTHEMONARCHS_14.jpg",
 "nail": "mooncat_pdp_FLIGHTOFTHEMONARCHS_2.jpg"
 },
 "flying-nimbus": {
 "bottle": "mooncat_pdp_remedy_flyingnimbus_bottlewname.jpg",
 "c": "#d5dae6",
 "hand": "mooncat_pdp_remedy_flyingnimbus_16.jpg",
+"hd": "mooncat_pdp_remedy_flyingnimbus_2.jpg",
 "nail": "mooncat_pdp_remedy_flyingnimbus_26.jpg"
 },
 "fool-s-gold-topper": {
 "bottle": "mooncat_pdp_MR_FoolsGold_Bottle.jpg",
 "c": "#925829",
 "hand": "mooncat_pdp_MR_FoolsGold_Label_Primer3.jpg",
+"hd": "mooncat_pdp_MR_FoolsGold_Label_DarkHorse.jpg",
+"hl": "mooncat_pdp_MR_FoolsGold_LabelSkittle_2.jpg",
 "nail": "mooncat_pdp_MR_FoolsGold_20.jpg"
 },
 "forbidden-cove": {
 "bottle": "Mooncat-forbidden-cove-bottle.jpg",
 "c": "#2b1414",
 "hand": "forbiddencovenew.jpg",
+"hd": "mooncat_pdp_forbiddencove_new2.jpg",
 "nail": "mooncat_pdp_forbiddencove.jpg"
 },
 "forbidden-fruit": {
@@ -477,18 +545,21 @@
 "bottle": "Copyoffolktalegrid_4x5in_3.png",
 "c": "#080b0c",
 "hand": "ImagefromiOS_73.jpg",
+"hl": "mooncat_pdp_foxfire3.jpg",
 "nail": "mooncat_pdp_foxfire2.jpg"
 },
 "freshly-bitten": {
 "bottle": "mooncat_pdp_persephone_FreshlyBitten_bottle.jpg",
 "c": "#2d0209",
 "hand": "mooncat_pdp_persephone_FreshlyBitten_12.jpg",
+"hd": "mooncat_pdp_persephone_FreshlyBitten_9.jpg",
 "nail": "mooncat_pdp_persephone_FreshlyBitten_5.jpg"
 },
 "freudian-slip": {
 "bottle": "mooncat_pdp_freudianslip_bottle.jpg",
 "c": "#38112a",
 "hand": "mooncat_pdp_freudianslip_2.jpg",
+"hl": "mooncat_pdp_freudianslip_Comp.jpg",
 "nail": "mooncat_pdp_freudianslip_3.jpg"
 },
 "from-the-ashes": {
@@ -501,12 +572,14 @@
 "bottle": "mooncat_pdp_innerapocalypse_fullscreamahead_Bottle.jpg",
 "c": "#559594",
 "hand": "mooncat_pdp_evergreen_2024_FullScreamAhead.jpg",
+"hl": "mooncat_pdp_innerapocalypse_fullscreamahead_20.jpg",
 "nail": "mooncat_pdp_innerapocalypse_fullscreamahead_21.jpg"
 },
 "game-over": {
 "bottle": "Mooncat-game-over-bottle.jpg",
 "c": "#8f2d3a",
 "hand": "mooncat_pdp_gameover_ade.jpg",
+"hl": "gameoverswatch_1.jpg",
 "nail": null
 },
 "garden-of-evil": {
@@ -519,6 +592,7 @@
 "bottle": "mooncat_pdp_UNDERWORLD_GATES_OF_HELL_Bottle.jpg",
 "c": "#2a0d19",
 "hand": "mooncat_pdp_UNDERWORLD_GATES_OF_HELL_11.jpg",
+"hd": "mooncat_pdp_UNDERWORLD_GATES_OF_HELL_4.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_GATES_OF_HELL_12.jpg"
 },
 "getting-even-nail-primer": {
@@ -537,30 +611,37 @@
 "bottle": "mooncat_pdp_GHOSTSOFHECATE_bottle.jpg",
 "c": "#9393b4",
 "hand": "mooncat_pdp_GHOSTSOFHECATE_sun_19.jpg",
+"hd": "mc_pdp_goddess_HECATE_tamm2_edit_8.jpg",
 "nail": "mooncat_pdp_GHOSTSOFHECATE_1.jpg"
 },
 "god-of-the-new-world": {
 "bottle": "mc_death-note_pdp-solo_god-of-the-new-world_r.jpg",
 "c": "#2a1316",
 "hand": "mc_DeathNote_pdp_GodOfTheNewWorld_7.jpg",
+"hl": "mc_DeathNote_pdp_GodOfTheNewWorld_5_labeled_5bc3eb2f-8a62-473f-a101-18f2ecc58d47.png",
 "nail": null
 },
 "gods-of-death-love-apples": {
 "bottle": "mc_death-note_pdp-solo_god-of-death-loves-apples_r.jpg",
 "c": "#6f0913",
 "hand": "mc_DeathNote_pdp_GodsOfDeathLoveApples_4.jpg",
+"hl": "mc_DeathNote_pdp_GodsOfDeathLoveApples_3_LABELED.png",
 "nail": null
 },
 "green-eyed-monster": {
 "bottle": "mooncat_pdp_PANDORA_green-eyed-monster_bottle.jpg",
 "c": "#bbb4b3",
 "hand": "mooncat_pdp_PANDORA_UNBOXED_GIF2_307a2e20-e67e-46df-b18c-bf3f02965fd8.gif",
+"hd": "mooncat_pdp_PANDORA_green-eyed-monster_10.jpg",
+"hl": "mooncat_pdp_PANDORA_green-eyed-monster_16.jpg",
 "nail": "mooncat_pdp_PANDORA_green-eyed-monster_11.jpg"
 },
 "hall-of-mirrors": {
 "bottle": "mc_rococo-romance_pdp-solo_hall-of-mirrors.jpg",
 "c": "#c8adae",
 "hand": "mooncat_pdp_BAROQUEN_HALLOFMIRRORS_2_labeled.jpg",
+"hd": "mooncat_pdp_BAROQUEN_HALLOFMIRRORS_3_labeled.jpg",
+"hl": "mooncat_pdp_BAROQUEN_HALLOFMIRRORS_12_labeled.jpg",
 "nail": "mooncat_pdp_BAROQUEN_HALLOFMIRRORS_1_Labeled.jpg"
 },
 "hardcore-base-coat": {
@@ -579,18 +660,21 @@
 "bottle": "mooncat_pdp_headintheclouds_bottle.jpg",
 "c": "#8e8c8c",
 "hand": "headinthecloudsannanew.jpg",
+"hl": "mooncat_pdp_headintheclouds_1.jpg",
 "nail": "mooncat_pdp_headintheclouds_3.jpg"
 },
 "heart-of-stone": {
 "bottle": "mooncat_pdp_medusa_heartofstone_bottle.jpg",
 "c": "#b48991",
 "hand": "MC_heartofstone2.0_Crop.jpg",
+"hd": "mooncat_pdp_medusa_heartofstone_11_1.jpg",
 "nail": "mooncat_pdp_medusa_heartofstone_6.jpg"
 },
 "heart-on-a-platter": {
 "bottle": "mooncat_pdp_DANSEMACABRE__heartonaplatter_bottle.jpg",
 "c": "#4e2b32",
 "hand": "Sun_mooncat_pdp_DANSEMACABRE_heartonaplatter_2_1.jpg",
+"hd": "Shade_mooncat_pdp_DANSEMACABRE_heartonaplatter_9.jpg",
 "nail": null
 },
 "heavenmetal": {
@@ -603,30 +687,36 @@
 "bottle": "mooncat_pdp_DANSEMACABRE__helisotherpeople_bottle.jpg",
 "c": "#331727",
 "hand": "Sun_mooncat_pdp_DANSEMACABRE_hellisotherpeople_1.jpg",
+"hd": "Sun_ONECOAT__mooncat_pdp_DANSEMACABRE_hellisotherpeople_6.jpg",
 "nail": null
 },
 "hermit-crab": {
 "bottle": "mooncat_pdp_HermitCrab_Bottle.jpg",
 "c": "#d83032",
 "hand": "mooncat_pdp_HermitCrab_8_1_1.jpg",
+"hd": "mooncat_pdp_HermitCrab_3.jpg",
 "nail": "mooncat_pdp_HermitCrab_9.jpg"
 },
 "high-fructose": {
 "bottle": "mooncat_highfructose_shimmer_bottle_1.jpg",
 "c": "#af8b96",
 "hand": "mooncat_highfructose_shimmer_10.jpg",
+"hd": "mooncat_highfructose_shimmer_02.jpg",
 "nail": "mooncat_highfructose_shimmer_01_1.jpg"
 },
 "highway-glow": {
 "bottle": "mc_pdp-solos_highway-glow.jpg",
 "c": "#b0d42e",
 "hand": "mooncat_pdp_highwayglow.jpg",
+"hd": "mooncat_cremes-highway-glow_057copy.jpg",
+"hl": "highwayglowcrop_1.jpg",
 "nail": null
 },
 "house-of-hades": {
 "bottle": "mooncat_pdp_UNDERWORLD_HOUSE_OF_HADES_Bottles.jpg",
 "c": "#0a044d",
 "hand": "mooncat_pdp_UNDERWORLD_HOUSE_OF_HADES_14_NEW.jpg",
+"hd": "mooncat_pdp_UNDERWORLD_HOUSE_OF_HADES_2.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_HOUSE_OF_HADES_10.jpg"
 },
 "i-m-a-mf-supernova": {
@@ -639,12 +729,14 @@
 "bottle": "mooncat_pdp_fairytale_frogshadwings_bottle.jpg",
 "c": "#144454",
 "hand": "iffrogshadwings.jpg",
+"hd": "mooncat_pdp_fairytale_frogshadwings_3.jpg",
 "nail": "IMG_4801.jpg"
 },
 "illusionist": {
 "bottle": "illusion_pdp_Crop_1_1.jpg",
 "c": "#2b0f13",
 "hand": "mooncat_pdp_illusionist.jpg",
+"hl": "illusionistnew.jpg",
 "nail": "mooncat_pdp_illusionist_2.jpg"
 },
 "insomniac": {
@@ -657,288 +749,342 @@
 "bottle": "mc_pdp_DarkArts101_IntotheAbyss_Bottle.jpg",
 "c": "#131b47",
 "hand": "mooncat_pdp_intotheabyss_new2.jpg",
+"hl": "mooncat_pdp_intotheabyss_new1.jpg",
 "nail": null
 },
 "into-the-wishing-well": {
 "bottle": "mooncat_pdp_intothewishingwell_bottle.jpg",
 "c": "#29124f",
 "hand": "mooncat_pdp_intothewishingwell_new3.jpg",
+"hd": "mooncat_pdp_intothewishingwell_3.jpg",
+"hl": "mooncat_pdp_intothewishingwell_1.jpg",
 "nail": "IMG_5097.jpg"
 },
 "jasmine-dragon": {
 "bottle": "mc_pdp_AVATAR_jasminedragon_bottle.jpg",
 "c": "#501106",
 "hand": "LABELED_mc_pdp_AVATAR_JasmineDragon_5.jpg",
+"hd": "LABELED_mc_pdp_AVATAR_JasmineDragon_11.jpg",
 "nail": "LABELED_mc_pdp_AVATAR_JasmineDragon_15.png"
 },
 "jewel-beetle": {
 "bottle": "mooncat_pdp_FALLEN_jewelbeetle_bottle.jpg",
 "c": "#6b3212",
 "hand": "mooncat_pdp_FALLEN_jewelbeetle_25_1.jpg",
+"hl": "mooncat_pdp_FALLEN_jewelbeetle_29.jpg",
 "nail": "mooncat_pdp_FALLEN_jewelbeetle_28_1.jpg"
 },
 "jump-jump-bug": {
 "bottle": "mooncat_pdp_remedy_jumpjumpbug_bottle.jpg",
 "c": "#d4eed5",
 "hand": "mooncat_pdp_remedy_jumpjumpbug_16.jpg",
+"hd": "mooncat_pdp_remedy_jumpjumpbug_7.jpg",
 "nail": "mooncat_pdp_remedy_jumpjumpbug_20.jpg"
 },
 "kafkaesque": {
 "bottle": "mooncat_pdp_kafkaesque_bottle.jpg",
 "c": "#150907",
 "hand": "mooncat_pdp_kafkaesque_9_shade_2.jpg",
+"hd": "mooncat_pdp_kafkaesque_1.jpg",
 "nail": "mooncat_pdp_kafkaesque_3.jpg"
 },
 "kattermanjaro": {
 "bottle": null,
 "c": "#f0409a",
 "hand": "PlanetNyarr-glow-Kattermanjaro-2.gif",
+"hl": "PlanetNyarr-glow-Kattermanjaro-1_1.gif",
 "nail": null
 },
 "kelp-kingdom": {
 "bottle": "mooncat-treasure-hunt-pdp-solos-revised-50.jpg",
 "c": "#4f4d35",
 "hand": "IMG_5108.jpg",
+"hd": "mooncat_pdp_atlantis_kelpkingdom_2copy.jpg",
+"hl": "mooncat_pdp_atlantis_nolablel_kelpkingdom_4.jpg",
 "nail": null
 },
 "koi-whiskers": {
 "bottle": "mooncat_pdp_remedy_koiwhiskers_bottlewname.jpg",
 "c": "#d4675a",
 "hand": "mooncat_pdp_remedy_koiwhiskers_19.jpg",
+"hd": "mooncat_pdp_remedy_koiwhiskers_16.jpg",
 "nail": "mooncat_pdp_remedy_koiwhiskers_20.jpg"
 },
 "la-petite-mort": {
 "bottle": "imagemc_rococo-romance_le-petit-mort-2.jpg",
 "c": "#2f2733",
 "hand": "mooncat_pdp_LAPETITEMORT_22.jpg",
+"hd": "mooncat_pdp_LAPETITEMORT_11.jpg",
 "nail": "mooncat_pdp_LAPETITEMORT_19.jpg"
 },
 "lava-lamp": {
 "bottle": "mooncat_pdp_KH_lavalamp_bottle.jpg",
 "c": "#034f32",
 "hand": "mooncat_pdp_KH_lavalamp_8.jpg",
+"hd": "mooncat_pdp_lavalamp_new1.jpg",
+"hl": "ezgif.com-gif-maker_15.gif",
 "nail": "mooncat_pdp_KH_lavalamp_6.jpg"
 },
 "light-of-your-ninth-life": {
 "bottle": null,
 "c": "#e0a060",
 "hand": "lightofyourninthlifegif-slesha.gif",
+"hd": "mc_Nyarr_pdp_LightofYourNinthLife13_labeled.jpg",
 "nail": null
 },
 "like-a-moth-to-a-flame": {
 "bottle": "mooncat_pdp_innerapocalypse_mothtoaflame_bottle.jpg",
 "c": "#371c23",
 "hand": "mooncat_pdp_innerapocalypse_mothtoaflame_10.jpg",
+"hd": "mooncat_pdp_innerapocalypse_mothtoaflame_25_NEW.jpg",
 "nail": "mooncat_pdp_innerapocalypse_mothtoaflame_19.jpg"
 },
 "litterbox": {
 "bottle": "mc_Nyarr_pdp_Litterbox_Bottle_2_1.jpg",
 "c": "#785367",
 "hand": "LITTERBOXPDPLABELS.jpg",
+"hd": "mc_Nyarr_pdp_Litterbox2_Labeled.jpg",
 "nail": null
 },
 "loch-ness": {
 "bottle": "Mooncat-Larkspur-bottle.jpg",
 "c": "#2b506b",
 "hand": "mooncat_pdp_lochness.jpg",
+"hl": "lochnessnew.jpg",
 "nail": null
 },
 "lost-polaroids": {
 "bottle": "mc_pdp-solos_lost-polaroids.jpg",
 "c": "#ce53cf",
 "hand": "mooncat_pdp_lostpolaroids.jpg",
+"hd": "mooncat_pdp_LostPolaroids_3new.jpg",
+"hl": "desiderium-LOST-POLAROIDS_1.jpg",
 "nail": null
 },
 "love-s-labyrinth": {
 "bottle": "imagemc_romance-rococo_pdp-solo_loves-labyrinth-1.jpg",
 "c": "#518c8b",
 "hand": "mooncat_pdp_LOVE_SLABYRINTH_15.jpg",
+"hd": "mooncat_pdp_LOVE_SLABYRINTH_7.jpg",
 "nail": "mooncat_pdp_LOVE_SLABYRINTH_1.jpg"
 },
 "lovebomb": {
 "bottle": "mooncat_pdp_persephone_lovebomb_bottle.jpg",
 "c": "#b14b6a",
 "hand": "mooncat_pdp_persephone_lovebomb_3_1.jpg",
+"hd": "mooncat_pdp_persephone_lovebomb_12.jpg",
 "nail": "mooncat_pdp_persephone_lovebomb_7.jpg"
 },
 "lucid-dream": {
 "bottle": "mooncat_pdp_Crop_luciddream.jpg",
 "c": "#ef8977",
 "hand": "mooncat_pdp_Crop_luciddream_michelle_2.jpg",
+"hd": "mooncat_pdp_luciddream2.jpg",
 "nail": null
 },
 "lust-for-vengeance": {
 "bottle": "mooncat_pdp_PANDORA_lust-for-vengeance_bottle.jpg",
 "c": "#8f4e6e",
 "hand": "mooncat_pdp_PANDORA_lust-for-vengeance_EDIT.png",
+"hd": "mooncat_pdp_PANDORA_lust-for-vengeance_3_8f37861e-2c0d-4960-b45c-b6fb42514ac0.jpg",
 "nail": "mooncat_pdp_PANDORA_lust-for-vengeance_13.jpg"
 },
 "maelstrom": {
 "bottle": "mooncat_pdp_SIRENS_Maelstrom_Bottle.jpg",
 "c": "#0b3050",
 "hand": "mooncat_pdp_SIRENS_Maelstrom_9.jpg",
+"hd": "mooncat_pdp_Maelstrom_update_1.png",
 "nail": null
 },
 "malevolent": {
 "bottle": "mooncat_pdp_rotf_bottles_malevolent_1.jpg",
 "c": "#532a6e",
 "hand": "mooncat_pdp_rotf_malevolent_7.jpg",
+"hd": "mooncat_pdp_rotf_malevolent_6.jpg",
+"hl": "mooncat_pdp_rotf_malevolent3_1.jpg",
 "nail": "mooncat_pdp_malevolent_lola_1.jpg"
 },
 "manchineel-tree": {
 "bottle": "mooncat_pdp_DEADLYBYNATURE_manchineeltree_bottle.jpg",
 "c": "#b47a0a",
 "hand": "slesha_machineel_tree-gif-v3.gif",
+"hd": "LABELED_mc_DeadlyByNature_PDP_Manchineel-29.jpg",
 "nail": null
 },
 "martian-frost": {
 "bottle": "MC_PDP_MARTIANFROST_BOTTLE.jpg",
 "c": "#738db1",
 "hand": "MC_PDP_MARTIANFROST_7.jpg",
+"hd": "MC_PDP_MARTIANFROST_6.png",
 "nail": "MC_PDP_MARTIANFROST_7.png"
 },
 "matte-made-in-hell": {
 "bottle": "mooncat_pdp_mc_essentials-matte-made-in-hell-edit.jpg",
 "c": "#c8c7d0",
 "hand": "PearlClutcher_MatteMadeinHell.jpg",
+"hl": "freudian_slip_comparisons_PDP.jpg",
 "nail": "fools_gold_with_matte_top_coat.jpg"
 },
 "melonberry": {
 "bottle": "mooncat_pdp_remedy_MELONBERRY_bottle.jpg",
 "c": "#ec8ccf",
 "hand": "mooncat_pdp_remedy_MELONBERRY_13.jpg",
+"hd": "mooncat_pdp_remedy_MELONBERRY_9.jpg",
 "nail": "mooncat_pdp_remedy_MELONBERRY_17.jpg"
 },
 "memento-mori": {
 "bottle": "mooncat_pdp_FALLEN_mementomori_bottle.jpg",
 "c": "#ae9395",
 "hand": "mooncat_pdp_FALLEN_mementomori_8_1.jpg",
+"hl": "mooncat_pdp_FALLEN_mementomori_9.jpg",
 "nail": "mooncat_pdp_FALLEN_mementomori_3.jpg"
 },
 "meowtek-industries": {
 "bottle": "mooncat_pdp_CYBERPUNK_Meowtek_Bottle.jpg",
 "c": "#066a59",
 "hand": "mooncat_pdp_CYBERPUNK_Meowtek_2.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_Meowtek_12.jpg",
 "nail": null
 },
 "mercury-in-retrograde": {
 "bottle": "mooncat_pdp_mercuryinretrograde_bottle.jpg",
 "c": "#d0afca",
 "hand": "mooncat_pdp_mercuryinretrograde_1.jpg",
+"hd": "mooncat_pdp_mercuryinretrograde_8_1.jpg",
+"hl": "mooncat_pdp_mercuryinretrograde_5_V2_EDIT.jpg",
 "nail": "mooncat_pdp_mercuryinretrograde_4.jpg"
 },
 "mercury-s-tears": {
 "bottle": "Mooncat-mercurys-tears-bottle.jpg",
 "c": "#6c50b5",
 "hand": "mooncat_pdp_MercurysTears_1_1.jpg",
+"hd": "mooncat_pdp_mercury_stears_update_1.png",
 "nail": "Mercury_sTears4.jpg"
 },
 "merkitten": {
 "bottle": "mooncat_pdp_Merkitten_bottle.jpg",
 "c": "#d32eae",
 "hand": "mooncat_pdp_Merkitten_14.jpg",
+"hd": "mooncat_pdp_Merkitten_5.jpg",
 "nail": "mooncat_pdp_Merkitten_11.jpg"
 },
 "mermaid-bait": {
 "bottle": "mooncat_mermaidbait_shimmer_bottle.jpg",
 "c": "#ae92af",
 "hand": "mooncat_mermaidbait_shimmer_11.jpg",
+"hd": "mooncat_mermaidbait_shimmer_09.jpg",
 "nail": "mooncat_mermaidbait_shimmer_01.jpg"
 },
 "midnight-drive": {
 "bottle": "mc_pdp-solos_midnight-drive.jpg",
 "c": "#4e2ab6",
 "hand": "mooncatmidnightdrivesuncrop.jpg",
+"hd": "mooncat_pdp_evergreen_midnightDrive_1.5.jpg",
 "nail": null
 },
 "midnight-rider": {
 "bottle": "mooncat_pdp_MR_MidnightRider_Bottle.jpg",
 "c": "#160d90",
 "hand": "mooncat_pdp_MR_MidnightRider_3_NEWCROP.jpg",
+"hd": "mooncat_pdp_MR_MidnightRider_11.jpg",
 "nail": "mooncat_pdp_MR_MidnightRider_13.jpg"
 },
 "millennia": {
 "bottle": "mooncat_pdp_MILLENNIA_Bottle_Update.jpg",
 "c": "#181211",
 "hand": "millenniawithflash.jpg",
+"hd": "mooncat_pdp_MILLENNIA_2.jpg",
 "nail": "mooncat_pdp_milennia_3.jpg"
 },
 "misa-misa": {
 "bottle": "mc_death-note_pdp-solo_misa-misa_r.jpg",
 "c": "#140f10",
 "hand": "mc_DeathNote_pdp_MisaMisa_13.jpg",
+"hd": "mc_DeathNote_pdp_MisaMisa_2_LABELED_ed5f32a7-fd7b-479e-8929-724f895db7cc.png",
 "nail": "mc_DeathNote_pdp_MisaMisa_4_LABELED_2_e1c8d618-1845-48c7-a37a-dc563a6613e1.png"
 },
 "misery-is-my-favorite-color": {
 "bottle": "mooncat_pdp_innerapocalypse_miseryismy_bottle.jpg",
 "c": "#17266f",
 "hand": "mooncat_pdp_innerapocalypse_miseryismy_22_NEW.jpg",
+"hd": "mooncat_pdp_innerapocalypse_miseryismy_24_NEW.jpg",
 "nail": "mooncat_pdp_innerapocalypse_miseryismy_19.jpg"
 },
 "molten-lava": {
 "bottle": "mooncat_pdp_Prehistoric_moltenlava_bottle.jpg",
 "c": "#cf5138",
 "hand": "mooncat_pdp_moltenlava_shade.jpg",
+"hd": "mooncat_pdp_Prehistoric_moltenlava_2.jpg",
 "nail": "mooncat_pdp_moltenlava_lola.jpg"
 },
 "momo-yuyake": {
 "bottle": "mooncat_pdp_remedy_MOMOYUYAKE_Bottle.jpg",
 "c": "#e45495",
 "hand": "mooncat_pdp_remedy_MOMOYUYAKE_11.jpg",
+"hd": "mooncat_pdp_remedy_MOMOYUYAKE_2.jpg",
 "nail": "mooncat_pdp_remedy_MOMOYUYAKE_22.jpg"
 },
 "monster-under-your-head": {
 "bottle": "mooncat_pdp_innerapocalypse_monsterunder_Bottle.jpg",
 "c": "#2d3930",
 "hand": "mooncat_pdp_innerapocalypse_monsterunder_9_EDIT.jpg",
+"hd": "mooncat_pdp_innerapocalypse_monsterunder_10.jpg",
 "nail": "mooncat_pdp_innerapocalypse_monsterunder_18.jpg"
 },
 "mood-ring": {
 "bottle": "mooncat_pdp_KH_moodring_bottle.jpg",
 "c": "#930474",
 "hand": "mooncat_pdp_KH_moodring_6.jpg",
+"hl": "mooncat_pdp_KH_moodring_michelle1.jpg",
 "nail": "IMG_8546-Edit.jpg"
 },
 "moondust": {
 "bottle": "mooncat_pdp_moondust_bottleNew.jpg",
 "c": "#c9cad0",
 "hand": "mooncat_pdp_insomniac_sweetnightmare_moondust_ombre_michelle.jpg",
+"hl": "intotheabyssandmoondust.jpg",
 "nail": "mooncat_pdp_moondust_lola_2.jpg"
 },
 "moonfairy": {
 "bottle": "mooncat_pdp_moonfairy_Bottle.jpg",
 "c": "#663a53",
 "hand": "mooncat_pdp_moonfairy_2.jpg",
+"hd": "mooncat_pdp_moonfairy_1.jpg",
 "nail": "IMG_4832.jpg"
 },
 "moonflower": {
 "bottle": "Mooncat-moonflower-bottle.jpg",
 "c": "#b1a8ac",
 "hand": "mooncat_pdp_evergreen_2024_moonflower_1.jpg",
+"hd": "ImagefromiOS_69.jpg",
 "nail": "mooncat_pdp_moonflower3.jpg"
 },
 "moonicorn": {
 "bottle": "mooncat_pdp_MISFITS_Moonicorn_Bottle.jpg",
 "c": "#d0abcd",
 "hand": "mooncat_pdp_MISFITS_Moonicorn5.jpg",
+"hd": "mooncat_pdp_MISFITS_Moonicorn13_1.jpg",
 "nail": "mooncat_pdp_MISFITS_Moonicorn15.jpg"
 },
 "moonjelly": {
 "bottle": "mooncat_pdp_moonjelly_bottle.jpg",
 "c": "#aa95b0",
 "hand": "mooncat_pdp_moonjelly_4.jpg",
+"hl": "mooncat_pdp_moonjelly_2.jpg",
 "nail": "mooncat_pdp_moonjelly_10.jpg"
 },
 "moonlight-lullaby": {
 "bottle": null,
 "c": "#c8d8e8",
 "hand": "mc_pdp_moonlightlullaby_gif.gif",
+"hl": "mc_pdp_moonlightlullaby_12.png",
 "nail": null
 },
 "moonrise": {
 "bottle": "mooncat_pdp_MR_Moonrise_Bottle.jpg",
 "c": "#b590cd",
 "hand": "mooncat_pdp_MR_Moonrise_5.jpg",
+"hl": "mooncat_pdp_MR_Moonrise_9.jpg",
 "nail": "mooncat_pdp_MR_Moonrise_15.jpg"
 },
 "moonwalk": {
@@ -951,6 +1097,7 @@
 "bottle": "mooncat_pdp_CYBERPUNK_MoralDecay_Bottle.jpg",
 "c": "#187291",
 "hand": "mooncat_pdp_CYBERPUNK_MoralDecay_19.jpg",
+"hl": "mooncat_pdp_cyberpunk_comparison_moraldecay_kelsea_1.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_MoralDecay_1.jpg"
 },
 "mortals-be-warned": {
@@ -963,24 +1110,29 @@
 "bottle": "mc_death-note_pdp-solo_mourning-rain_r.jpg",
 "c": "#365549",
 "hand": "mc_DeathNote_pdp_MourningRain_18.jpg",
+"hd": "mc_DeathNote_pdp_MourningRain_3_LABELED.png",
 "nail": null
 },
 "murraya-s-melody": {
 "bottle": "mooncat_pdp_remedy_MURRAYA_SMELODY_bottle_wname_3.jpg",
 "c": "#b8b470",
 "hand": "mooncat_pdp_remedy_MURRAYA_SMELODY_2.jpg",
+"hl": "mooncat_pdp_remedy_MURRAYA_SMELODY_6.jpg",
 "nail": "mooncat_pdp_remedy_MURRAYA_SMELODY_16.jpg"
 },
 "mutiny": {
 "bottle": "mooncat_pdp_CYBERPUNK_MUTINY_Bottle.jpg",
 "c": "#6fedd0",
 "hand": "mooncat_pdp_CYBERPUNK_MUTINY_15.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_MUTINYvDrownMyDemons_RND2.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_MUTINY_1.jpg"
 },
 "my-cabbages": {
 "bottle": "mc_pdp_AVATAR_mycabbages_bottle_e8f3f4bb-a4aa-4af4-8548-db0a3859a66d.jpg",
 "c": "#085211",
 "hand": "sleshamycabbages-91_1.jpg",
+"hd": "LABELED_mc_pdp_AVATAR_mycabbages_6.jpg",
+"hl": "LABELED_mc_pdp_AVATAR_mycabbages_4.jpg",
 "nail": "LABELED_mc_pdp_AVATAR_mycabbages_12.png"
 },
 "nail-elixir": {
@@ -993,36 +1145,43 @@
 "bottle": "mooncat_pdp_neptunessand_bottle_RESHOOT.jpg",
 "c": "#ac6652",
 "hand": "mooncat_pdp_neptunes_sand1.jpg",
+"hl": "mooncat_pdp_NeptunesSand_Michelle.jpg",
 "nail": null
 },
 "neverland": {
 "bottle": "mooncat_pdp_Crop_neverland_1.jpg",
 "c": "#88c37a",
 "hand": "mooncat_pdp_Crop_neverland_NEWUSETHIS.jpg",
+"hd": "unnamed_5.jpg",
 "nail": null
 },
 "nightbreak": {
 "bottle": "mooncat_pdp_MISFITS2_NIGHTBREAK_BOTTLE.jpg",
 "c": "#8f728d",
 "hand": "mc_MISFITS_PDP_NIGHTBREAK_SET_OP2_blank.jpg",
+"hd": "LABELED_mc_MISFITS_PDP_NIGHTBREAK_1_COAT_1.jpg",
+"hl": "LABELED_mc_MISFITS_PDP_NIGHTBREAK_5.jpg",
 "nail": null
 },
 "nightcrawler": {
 "bottle": "mooncat_pdp_innerapocalypse_nightcrawler_Bottle.jpg",
 "c": "#4a1851",
 "hand": "mooncat_pdp_innerapocalypse_nightcrawler_3.jpg",
+"hd": "mooncat_pdp_innerapocalypse_nightcrawler_10.jpg",
 "nail": "mooncat_pdp_innerapocalypse_nightcrawler_16.jpg"
 },
 "nightmode": {
 "bottle": "mooncat_pdp_CYBERPUNK_NIGHTMODE_BOTTLE_6b97913a-b3be-4cb4-941d-9f6e1a0f779f.jpg",
 "c": "#313172",
 "hand": "mooncat_pdp_CYBERPUNK_NIGHTMODE_11.jpg",
+"hd": "mooncat_pdp_cyberpunk_comparison_nightmode_jordan.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_NIGHTMODE_1_1.jpg"
 },
 "nirvana-pro-x": {
 "bottle": "mooncat_pdp_CYBERPUNK_nirvanaprox_bottle.jpg",
 "c": "#51304b",
 "hand": "mooncat_pdp_CYBERPUNK_nirvanaprox_1.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_nirvanaprox_17.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_nirvanaprox_19.jpg"
 },
 "nocturne": {
@@ -1035,42 +1194,49 @@
 "bottle": "mc_cremes_pdp_Bottles_noseboop.jpg",
 "c": "#a491b1",
 "hand": "mc_cremes_pdp_NOSEBOOP_7.jpg",
+"hl": "mc_cremes_pdp_NOSEBOOP_8.png",
 "nail": null
 },
 "not-today-satan": {
 "bottle": "mooncat_pdp_NotTodaySatan_Bottle_New.jpg",
 "c": "#d093af",
 "hand": "mooncat_pdp_nottodaysatan_athira.jpg",
+"hd": "mooncat_pdp_nottodaysatan_new1.jpg",
 "nail": null
 },
 "nyarrian-nights": {
 "bottle": "mc_Nyarr_pdp_NyarrianNights_Bottle.jpg",
 "c": "#29154f",
 "hand": "mc_Nyarr_pdp_NyarrianNights-Michelle3.jpg",
+"hd": "mc_Nyarr_pdp_NyarrianNights4_LABELED.png",
 "nail": "mc_Nyarr_pdp_NyarrianNights15_LABELED_35b5401c-dfb8-48f9-bb23-002df26e15f4.png"
 },
 "outlaw-country": {
 "bottle": "mooncat_pdp_MR_OutlawCountry_bottle.jpg",
 "c": "#4f4f52",
 "hand": "mooncat_pdp_MR_OutlawCountry_18.jpg",
+"hd": "mooncat_pdp_MR_OutlawCountry_13.jpg",
 "nail": "mooncat_pdp_MR_OutlawCountry_15.jpg"
 },
 "pandemonium": {
 "bottle": "mooncat_pdp_UNDERWORLD_Pandemonium_Bottle.jpg",
 "c": "#d10709",
 "hand": "mooncat_pdp_evergreen_2024_PANDEMONIUM.jpg",
+"hl": "mooncat_pdp_UNDERWORLD_Pandemonium_1.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_Pandemonium_3.jpg"
 },
 "pandora-s-box": {
 "bottle": "mooncat_pdp_PANDORA_pandora_s-box_bottle.jpg",
 "c": "#531017",
 "hand": "mooncat_PANDORA_pandora_s-box_12.jpg",
+"hd": "mooncat_pdp_PANDORA_pandora_s-box_3.jpg",
 "nail": "mooncat_pdp_PANDORA_pandora_s-box_10.jpg"
 },
 "pangea": {
 "bottle": "mooncat_pdp_Prehistoric_pangea_bottle.jpg",
 "c": "#334778",
 "hand": "mooncat_pdp_Prehistoric_pangea_sun.jpg",
+"hd": "mooncat_pdp_pangea_tamm_shade.jpg",
 "nail": "mooncat_pdp_Prehistoric_pangea_lola.jpg"
 },
 "paradise-found": {
@@ -1083,60 +1249,72 @@
 "bottle": "ALLUREBADGE_pearlclutcher_7_3e81b980-5986-4395-bb4c-dc940c601cb6.jpg",
 "c": "#aa9395",
 "hand": "ALLUREBADGE_pearlclutcher_8.jpg",
+"hd": "Shade_MATTE_mooncat_pdp_DANSEMACABRE_pearlclutcher_7.jpg",
+"hl": "Sun_mooncat_pdp_DANSEMACABRE_pearlclutcher_12.jpg",
 "nail": null
 },
 "petals-for-a-narcissist": {
 "bottle": "mooncat_pdp_persephone_petalsfornarcissist_bottle.jpg",
 "c": "#c8afb6",
 "hand": "mooncat_pdp_persephone_petalsfornarcissist_4.jpg",
+"hd": "mooncat_pdp_persephone_petalsfornarcissist_12.jpg",
 "nail": "mooncat_pdp_persephone_petalsfornarcissist_7.jpg"
 },
 "pixiestick": {
 "bottle": "mooncat_pdp_PIXIESTICK_Bottle.jpg",
 "c": "#8e9092",
 "hand": "mooncat_pdp_PIXIESTICK_5_crop2_1_1.jpg",
+"hd": "mooncat_pdp_PIXIESTICK_7.jpg",
 "nail": "mooncat_pdp_PIXIESTICK_4.jpg"
 },
 "plankton": {
 "bottle": "mooncat_pdp_Plankton_Bottle.jpg",
 "c": "#129037",
 "hand": "mooncat_pdp_Plankton_5.jpg",
+"hl": "mooncat_pdp_Plankton_1.jpg",
 "nail": "mooncat_pdp_Plankton_9.jpg"
 },
 "poems-for-a-harvest-moon": {
 "bottle": "mooncat_pdp_FALLEN_poemsfor_bottle.jpg",
 "c": "#e7312e",
 "hand": "mooncat_pdp_FALLEN_poemsfor_7.jpg",
+"hd": "mooncat_pdp_FALLEN_poemsfor_2.jpg",
+"hl": "mooncat_pdp_FALLEN_poemsfor_11.jpg",
 "nail": "mooncat_pdp_FALLEN_poemsfor_3.jpg"
 },
 "poison-ivy": {
 "bottle": "mc_pdp_DarkArts101_PoisonIvy_Bottle.jpg",
 "c": "#133032",
 "hand": "MC_PoisonIvy2.0_Crop_2.jpg",
+"hd": "mooncat_pdp_poisonivy_new2.jpg",
 "nail": null
 },
 "poisonberry": {
 "bottle": "mooncat_pdp_POISONBERRY_Bottle.jpg",
 "c": "#a86dcd",
 "hand": "mooncat_pdp_POISONBERRY_6.jpg",
+"hl": "mooncat_pdp_POISONBERRY_7.jpg",
 "nail": "mooncat_pdp_POISONBERRY_4.jpg"
 },
 "pomegranate-seeds": {
 "bottle": "mooncat_pdp_UNDERWORLD_POMEGRANATE_SEEDS_Bottle.jpg",
 "c": "#4d13ae",
 "hand": "mooncat_pdp_UNDERWORLD_POMEGRANATE_SEEDS_4.jpg",
+"hd": "mooncat_pdp_UNDERWORLD_POMEGRANATE_SEEDS_2.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_POMEGRANATE_SEEDS_9.jpg"
 },
 "port-6666": {
 "bottle": "mooncat_pdp_CYBERPUNK_Port6666_Bottle.jpg",
 "c": "#0d0710",
 "hand": "mooncat_pdp_CYBERPUNK_Port6666_13.jpg",
+"hd": "mooncat_pdp_CYBERPUNK_Port6666_11.jpg",
 "nail": "mooncat_pdp_CYBERPUNK_Port6666_9_1.jpg"
 },
 "poseidon-s-prize": {
 "bottle": "mooncat-treasure-hunt-pdp-solos-revised-52.jpg",
 "c": "#2f4e6c",
 "hand": "poseidonsprizefinal.jpg",
+"hd": "mooncat_pdp_atlantis_poseidon_2.jpg",
 "nail": null
 },
 "prickly-pear": {
@@ -1149,54 +1327,66 @@
 "bottle": "mc_cremes_pdp_Bottles_PUPPYBREATH.jpg",
 "c": "#6c8e89",
 "hand": "mc_cremes_pdp_PUPPYBREATH_3.5.jpg",
+"hd": "mc_cremes_pdp_PUPPYBREATH_5.png",
 "nail": null
 },
 "queen-of-chaos": {
 "bottle": "mc_pdp_DarkArts101_QueenofChaos_Bottle.jpg",
 "c": "#110817",
 "hand": "mooncat_pdp_queenofchaos_new3.jpg",
+"hl": "mooncat_pdp_queenofchaos_new4.jpg",
 "nail": null
 },
 "queen-of-the-dead": {
 "bottle": "mooncat_pdp_persephone_queenofthedead_bottle.jpg",
 "c": "#af0339",
 "hand": "mooncat_pdp_persephone_queenofthedead_marieclaire-1.jpg",
+"hd": "mooncat_pdp_persephone_queenofthedead_12.jpg",
 "nail": "mooncat_pdp_persephone_queenofthedead_15.jpg"
 },
 "quicksand-s-embrace": {
 "bottle": "mooncat_pdp_SIRENS_QuicksandsEmbrace_Bottle.jpg",
 "c": "#aa6f72",
 "hand": "mooncat_pdp_SIRENS_QuicksandsEmbrace_3.5.jpg",
+"hd": "mooncat_pdp_SIRENS_QuicksandsEmbrace_2.5.jpg",
+"hl": "mooncat_pdp_SIRENS_QuicksandsEmbrace_1.jpg",
 "nail": "mooncat_pdp_SIRENS_QuicksandsEmbrace_10_1.jpg"
 },
 "raaawr": {
 "bottle": null,
 "c": "#a070e0",
 "hand": "pdp_tamrawrrrrsun_1.jpg",
+"hl": "pdp_rawrrr.jpg",
 "nail": null
 },
 "rag-doll": {
 "bottle": "mooncat_pdp_NB4XMAS_ragdoll_bottle_2.gif",
 "c": "#6ea5d2",
 "hand": "mooncat_pdp_NB4XMAS_ragdoll_GLOW.gif",
+"hd": "mooncat_pdp_NB4XMAS_ragdoll_GRID_2_1.jpg",
+"hl": "mooncat_pdp_NB4XMAS_ragdoll_11.jpg",
 "nail": "mooncat_pdp_NB4XMAS_ragdoll_17_1.jpg"
 },
 "raven": {
 "bottle": "mooncat_pdp_raven_bottle.jpg",
 "c": "#25182e",
 "hand": "mooncat_pdp_raven_new2.jpg",
+"hd": "Raven_Glossy_PDP.jpg",
+"hl": "mooncat_pdp_raven_new1.jpg",
 "nail": null
 },
 "raven-ii": {
 "bottle": "mooncat_pdp_RAVENII_Bottle.jpg",
 "c": "#705788",
 "hand": "MC_PDP_RAVEN_II_15_1.jpg",
+"hd": "MC_PDP_RAVEN_II_8.png",
 "nail": "MC_PDP_RAVEN_II_9.png"
 },
 "rem-s-requiem": {
 "bottle": "mc_death-note_pdp-solo_rem_s-requiem_r.jpg",
 "c": "#504b4f",
 "hand": "mc_DeathNote_pdp_RemsRequiem_3_LABELED.png",
+"hl": "mc_DeathNote_pdp_RemsRequiem_8_LABELED.png",
 "nail": "mc_DeathNote_pdp_RemsRequiem_14.jpg"
 },
 "requiem-for-a-swan": {
@@ -1209,36 +1399,42 @@
 "bottle": "mooncat_pdp_remedy_ribbitribbit_bottle.jpg",
 "c": "#15d090",
 "hand": "mooncat_pdp_remedy_ribbitribbit_1.jpg",
+"hd": "mooncat_pdp_remedy_ribbitribbit_4.jpg",
 "nail": "mooncat_pdp_remedy_ribbitribbit_10.jpg"
 },
 "river-styx": {
 "bottle": "mooncat_pdp_UNDERWORLD_RIVER_STYX_Bottle.jpg",
 "c": "#0c93ab",
 "hand": "mooncat_pdp_UNDERWORLD_RIVER_STYX_3.jpg",
+"hl": "mooncat_pdp_UNDERWORLD_RIVER_STYX_9.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_RIVER_STYX_11.jpg"
 },
 "root-of-all-evil": {
 "bottle": "mooncat_pdp_PANDORA_root-of-all-evil_bottle.jpg",
 "c": "#2e514f",
 "hand": "mooncat_pdp_PANDORA_root-of-all-evil_16.jpg",
+"hl": "mooncat_pdp_PANDORA_root-of-all-evil_20.jpg",
 "nail": "mooncat_pdp_PANDORA_root-of-all-evil_15.jpg"
 },
 "rue-morgue": {
 "bottle": "Mooncat-rue-morgue-bottle.jpg",
 "c": "#1b2754",
 "hand": "mooncat_pdp_evergreen_2024_ruemorgue.jpg",
+"hl": "ruemorguecrop2.jpg",
 "nail": null
 },
 "ryuk-was-bored": {
 "bottle": "mc_death-note_pdp-solo_ryuk-was-bored_r.jpg",
 "c": "#13182d",
 "hand": "mc_DeathNote_pdp_RyukWasBored_11.jpg",
+"hd": "mc_DeathNote_pdp_RyukWasBored_2_LABELED_65c9f7c5-3988-42e5-9968-680ca444b77e.png",
 "nail": "mc_DeathNote_pdp_RyukWasBored_5_LABELED.png"
 },
 "sabertooth": {
 "bottle": "mooncat_pdp_Prehistoric_sabertooth_bottle.jpg",
 "c": "#79a4dd",
 "hand": "mooncat_pdp_sabertooth_michelle.jpg",
+"hd": "mooncat_pdp_evergreen_2024_Sabertooth.jpg",
 "nail": "mooncat_pdp_sabertooth_lola.jpg"
 },
 "sagebrush": {
@@ -1251,30 +1447,35 @@
 "bottle": "mooncat_pdp_remedy_SAKURA_SSERENADE_bottle_wname_2.jpg",
 "c": "#e669b1",
 "hand": "mooncat_pdp_remedy_SAKURA_SSERENADE_13_dc622e2e-5b62-4e30-8c6d-606e0803f6a1.jpg",
+"hd": "mooncat_pdp_remedy_SAKURA_SSERENADE_6.jpg",
 "nail": "mooncat_pdp_remedy_SAKURA_SSERENADE_20.jpg"
 },
 "sand-viper": {
 "bottle": "mooncat_pdp_MR_SandViper_Bottle.jpg",
 "c": "#b47669",
 "hand": "mooncat_pdp_MR_SandViper_8.jpg",
+"hd": "mooncat_pdp_MR_SandViper_13.jpg",
 "nail": "mooncat_pdp_MR_SandViper_16.jpg"
 },
 "sealed-with-a-hiss": {
 "bottle": "mooncat_pdp_medusa_sealedwithahiss_bottle.jpg",
 "c": "#33174f",
 "hand": "mooncat_pdp_medusa_sealedwithahiss_1.jpg",
+"hd": "mooncat_pdp_medusa_sealedwithahiss_8.jpg",
 "nail": "mooncat_pdp_medusa_sealedwithahiss_4.jpg"
 },
 "serpents-of-eden": {
 "bottle": "mc_pdp_PANDORA_serpents_of_eden_bottle.jpg",
 "c": "#518d29",
 "hand": "mc_pdp_PANDORA_serpents_of_eden_17.jpg",
+"hd": "mc_pdp_PANDORA_serpents_of_eden_13.jpg",
 "nail": "mc_pdp_PANDORA_serpents_of_eden_14.jpg"
 },
 "serpents-tongue": {
 "bottle": "mooncat_pdp_medusa_serpentstongue_bottle.jpg",
 "c": "#946d95",
 "hand": "mooncat_pdp_medusa_serpentstongue_1.jpg",
+"hd": "mooncat_pdp_medusa_serpentstongue_3.jpg",
 "nail": "mooncat_pdp_medusa_serpentstongue_5.jpg"
 },
 "shattered-glass": {
@@ -1287,30 +1488,35 @@
 "bottle": "mooncat_pdp_SHEEPS_CLOTHING_6.jpg",
 "c": "#ccb4b6",
 "hand": "mooncat_pdp_SHEEPS_CLOTHING_2_511ba74a-fb54-4704-9963-543bfe62d248.jpg",
+"hl": "mooncat_pdp_SHEEPS_CLOTHING_3.jpg",
 "nail": "mooncat_pdp_SHEEPS_CLOTHING_4.jpg"
 },
 "shinigami-realm": {
 "bottle": "mc_death-note_pdp-solo_shinigami-realm_r.jpg",
 "c": "#576974",
 "hand": "mc_DeathNote_pdp_ShinigamiRealm_9.jpg",
+"hd": "mc_DeathNote_pdp_ShinigamiRealm_6_LABELED.png",
 "nail": "mc_DeathNote_pdp_ShinigamiRealm_3_LABELED.png"
 },
 "shroomdom": {
 "bottle": "mooncat_pdp_SHROOMDOM_Bottle.jpg",
 "c": "#ab0709",
 "hand": "mooncat_pdp_SHROOMDOM_8.jpg",
+"hd": "mooncat_pdp_SHROOMDOM_7.jpg",
 "nail": "mooncat_pdp_SHROOMDOM_4.jpg"
 },
 "sin-eater": {
 "bottle": "mooncat_pdp_MISFITS_SinEater_Bottle.jpg",
 "c": "#530b29",
 "hand": "mooncat_pdp_MISFITS_SinEater_2.jpg",
+"hd": "mooncat_pdp_MISFITS_SinEater_9_1.jpg",
 "nail": "mooncat_pdp_MISFITS_SinEater_13.jpg"
 },
 "sinking-feeling": {
 "bottle": "mooncat_pdp_Crop_sinkingfeeling.jpg",
 "c": "#4fb5ec",
 "hand": "mooncat_pdp_Crop_sinkingfeeling_michelle1_2.jpg",
+"hd": "mooncat_pdp_sinkingfeeling_nini2.jpg",
 "nail": null
 },
 "siren-s-deceit": {
@@ -1323,6 +1529,7 @@
 "bottle": "mooncat_pdp_rotf_bottles_smokescreen.jpg",
 "c": "#946b8c",
 "hand": "mooncat_pdp_rotf_smokescreen8.jpg",
+"hl": "mooncat_pdp_rotf_smokescreen1.jpg",
 "nail": "mooncat_pdp_rotf_smokescreen5.jpg"
 },
 "snake-charmer": {
@@ -1335,12 +1542,14 @@
 "bottle": "mooncat_pdp_MISFITS_Spaceoddity_bottle.jpg",
 "c": "#910c4e",
 "hand": "mooncat_pdp_MISFITS_Spaceoddity_2.jpg",
+"hd": "mooncat_pdp_MISFITS_Spaceoddity_8.jpg",
 "nail": "mooncat_pdp_MISFITS_Spaceoddity_14.jpg"
 },
 "spawn-of-medusa": {
 "bottle": "mooncat_pdp_medusa_spawnofmedusa_bottle_1.jpg",
 "c": "#71736b",
 "hand": "mooncat_pdp_medusa_spawnofmedusa_12.jpg",
+"hl": "mooncat_pdp_medusa_spawnofmedusa_1.jpg",
 "nail": "mooncat_pdp_medusa_spawnofmedusa_6.jpg"
 },
 "speed-demon-top-coat": {
@@ -1353,48 +1562,59 @@
 "bottle": "mc_pdp_AVATAR_spiritwater_bottle.jpg",
 "c": "#6ca6ba",
 "hand": "Labeled_mc_pdp_AVATAR_spiritwater_2.jpg",
+"hd": "Labeled_mc_pdp_AVATAR_spiritwater_8.jpg",
 "nail": "Labeled_mc_pdp_AVATAR_spiritwater_12.png"
 },
 "stolen-ambrosia": {
 "bottle": "mooncat_pdp_UNDERWORLD_STOLEN_AMBROSIA_Bottle.jpg",
 "c": "#cb3731",
 "hand": "mooncat_pdp_UNDERWORLD_STOLEN_AMBROSIA_1.jpg",
+"hl": "mooncat_pdp_UNDERWORLD_STOLEN_AMBROSIA_10.jpg",
 "nail": "mooncat_pdp_UNDERWORLD_STOLEN_AMBROSIA_11.jpg"
 },
 "strangeberry": {
 "bottle": "mooncat_pdp_KH_Strangeberry_Bottle.jpg",
 "c": "#d52b4e",
 "hand": "mooncat_pdp_KH_Strangeberry_7.jpg",
+"hd": "mooncat_pdp_KH_Strangeberry_6.jpg",
+"hl": "mooncat_pdp_KH_Strangeberry_michelle1.jpg",
 "nail": "mooncat_pdp_KH_Strangeberry_3.jpg"
 },
 "stumped": {
 "bottle": "mooncat_pdp_STUMPED_Bottle.jpg",
 "c": "#2e1109",
 "hand": "mooncat_pdp_STUMPED_6.jpg",
+"hd": "mooncat_pdp_STUMPED_10_1.jpg",
+"hl": "mooncat_pdp_STUMPED_5.jpg",
 "nail": "mooncat_pdp_STUMPED_4.jpg"
 },
 "such-sweet-sorrow": {
 "bottle": "mc_rococo-romance_pdp-solo-such-sweet-sorrow-new.jpg",
 "c": "#6d57ac",
 "hand": "mooncat_pdp_SUCHSWEETSORROW_9.jpg",
+"hl": "mooncat_pdp_SUCHSWEETSORROW_7.jpg",
 "nail": "mooncat_pdp_SUCHSWEETSORROW_1.jpg"
 },
 "sugar-and-spice-topper": {
 "bottle": "mooncat_pdp_MISFITS2_SUGARANDSPICE_BOTTLE.jpg",
 "c": "#0c0d14",
 "hand": "LABELED_mc_MISFITS_PDP_SUGARANDSPICE_3.jpg",
+"hl": "LABELED_mc_MISFITS_PDP_SUGARANDSPICE_1.jpg",
 "nail": "BLANK_mc_MISFITS_PDP_SUGARANDSPICE_5.jpg"
 },
 "sugarfuel-brain-calories": {
 "bottle": "mc_death-note_pdp-solo_sugar-fuel-brain-calories_r.jpg",
 "c": "#6b738e",
 "hand": "mc_DeathNote_pdp_SugarfuelBrainCalories_5.jpg",
+"hd": "mc_DeathNote_pdp_SugarfuelBrainCalories_6.jpg",
+"hl": "mc_DeathNote_pdp_SugarfuelBrainCalories_8.jpg",
 "nail": "mc_DeathNote_pdp_SugarfueldBrainCalories_12.jpg"
 },
 "sunset-over-tokyo": {
 "bottle": "mc_death-note_pdp-solo_sunset-over-tokyo_r.jpg",
 "c": "#4e4a3a",
 "hand": "mc_DeathNote_pdp_SunsetOverTokyo_24.jpg",
+"hd": "mc_DeathNote_pdp_SunsetOverTokyo_6_LABELED.png",
 "nail": null
 },
 "supernatural": {
@@ -1407,12 +1627,15 @@
 "bottle": "mooncat_pdp_rotf_supervillianbottle.jpg",
 "c": "#302e54",
 "hand": "mooncat_pdp_rotf_supervillian_7.jpg",
+"hd": "mooncat_pdp_rotf_supervillian_6.jpg",
+"hl": "supervillainsun-11.jpg",
 "nail": "mooncat_pdp_rotf_supervillian_4.jpg"
 },
 "supervoid": {
 "bottle": "MC_pdp_SUPERVOID_bottle.jpg",
 "c": "#302c52",
 "hand": "MC_PDP_SUPERVOID_10.jpg",
+"hd": "MC_PDP_Supervoid_3.png",
 "nail": "MC_PDP_Supervoid_6.png"
 },
 "sweet-nightmare": {
@@ -1425,138 +1648,163 @@
 "bottle": "mc_Nyarr_pdp_SwimMyDolphins_Bottle_2d951164-6ecf-4350-bd72-37b5ccfc4202.jpg",
 "c": "#0f518a",
 "hand": "mc_Nyarr_pdp_SwimMyDolphins4_1.jpg",
+"hd": "mc_Nyarr_pdp_SwimMyDolphins11_labeled.jpg",
 "nail": null
 },
 "taipan-venom": {
 "bottle": "mooncat_pdp_DEADLYBYNATURE_taipanvenom_bottle.jpg",
 "c": "#4e2f13",
 "hand": "LABELED_mc_DeadlyByNature_PDP_TaipanVenom-9.jpg",
+"hd": "LABELED_mc_DeadlyByNature_PDP_TaipanVenom-2.jpg",
 "nail": "mc_DeadlyByNature_PDP_TaipanVenom-8.jpg"
 },
 "take-me-to-your-leader": {
 "bottle": "take_me_to_your_leader.jpg",
 "c": "#ad5385",
 "hand": "mooncat_pdp_evergreen_2024_takemetoyourleader.jpg",
+"hl": "mooncat_pdp_takeme1.jpg",
 "nail": "mooncat_pdp_takemetoyourleader.jpg"
 },
 "tales-of-ba-sing-se": {
 "bottle": "mc_pdp_AVATAR_talesofbasesing_bottle.jpg",
 "c": "#122917",
 "hand": "LABELED_mc_pdp_AVATAR_talesofbasingse_10.jpg",
+"hd": "LABELED_mc_pdp_AVATAR_talesofbasingse_4.jpg",
 "nail": "LABELED_mc_pdp_AVATAR_talesofbasingse_12.jpg"
 },
 "tectonic-shift": {
 "bottle": "mooncat_pdp_Prehistoric_tectonicshift_bottle.jpg",
 "c": "#ece793",
 "hand": "mooncat_pdp_tectonicshiftontam2_1.jpg",
+"hl": "mooncat_pdp_Prehistoric_Comparisons_TectonicShift.jpg",
 "nail": "mooncat_pdp_Prehistoric_TECTONICSHIFT-01.jpg"
 },
 "the-13th-hour": {
 "bottle": "mooncat_pdp_13thhour_Bottle.jpg",
 "c": "#0c0916",
 "hand": "mooncat_pdp_13thhour_1.jpg",
+"hd": "mooncat_pdp_13thhour_5.jpg",
 "nail": "mooncat_pdp_13thhour_3.jpg"
 },
 "the-arsonist": {
 "bottle": "mc_pdp_PANDORA_the-arsonist_bottle.jpg",
 "c": "#6e0a0b",
 "hand": "mc_pdp_PANDORA_the-arsonist_9_93bc1cf2-a5fa-4116-9788-f3ce348f6f99.jpg",
+"hd": "mc_pdp_PANDORA_the-arsonist_2.jpg",
 "nail": "mc_pdp_PANDORA_the-arsonist_10.jpg"
 },
 "the-avatar-state": {
 "bottle": "MC_x_ATLA_PDP-SOLO_avatar-state-glow.gif",
 "c": "#95928f",
 "hand": "Labeled_mc_pdp_AVATAR_theavatarstate_7.jpg",
+"hl": "Labeled_mc_pdp_AVATAR_theavatarstate_1.jpg",
 "nail": null
 },
 "the-dark-side": {
 "bottle": "mooncat_pdp_thedarkside_bottleNew.jpg",
 "c": "#514a52",
 "hand": "mooncat_pdp_thedarkside1.jpg",
+"hd": "mooncat_ode-to-luna-dark-side_086-V2_2.jpg",
 "nail": null
 },
 "the-doppelganger": {
 "bottle": "mooncat_pdp_DANSEMACABRE__thedoppelganger_bottle.jpg",
 "c": "#8a4e76",
 "hand": "mooncat_pdp_DANSEMACABRE_doppelganger_michelle.jpg",
+"hd": "mooncat_pdp_DANSEMACABRE_doppelganger_3.jpg",
 "nail": null
 },
 "the-firebird": {
 "bottle": "mooncat_pdp_MISFITS2_FIREBIRD_BOTTLE.jpg",
 "c": "#14070e",
 "hand": "mc_MISFITS_PDP_FIREBIRD_SET_3finger_Blank.jpg",
+"hd": "LABELED_mc_MISFITS_PDP_FIREBIRD_4.jpg",
 "nail": null
 },
 "the-glory-of-innocence": {
 "bottle": "mc_pdp_PANDORA_the-glory-of-innocence_bottle.jpg",
 "c": "#3a516a",
 "hand": "thegloryofinnocence-jordanedit.png",
+"hd": "mc_pdp_PANDORA_the-glory-of-innocence_9.jpg",
+"hl": "mc_pdp_PANDORA_the-glory-of-innocence_UPDATE.png",
 "nail": "mc_pdp_PANDORA_the-glory-of-innocence_15.jpg"
 },
 "the-living-doll": {
 "bottle": "mooncat_pdp_DANSEMACABRE__thelivingdoll_bottle.jpg",
 "c": "#b48ab4",
 "hand": "SUN_mooncat_pdp_DANSEMACABRE_thelivingdoll_13_RECROP.jpg",
+"hd": "SHADE_mooncat_pdp_DANSEMACABRE_thelivingdoll_2.jpg",
 "nail": null
 },
 "the-sea-between-us": {
 "bottle": "mooncat_pdp_SIRENS_Seabetweenus_bottle.jpg",
 "c": "#04314d",
 "hand": "mooncat_pdp_SIRENS_Seabetweenus_7.jpg",
+"hd": "mooncat_pdp_SIRENS_Seabetweenus_3.jpg",
 "nail": "mooncat_pdp_SIRENS_Seabetweenus_10.jpg"
 },
 "the-silent-scream": {
 "bottle": "mooncat_pdp_DANSEMACABRE__thesilentscream_bottle_4fabbbfe-01e4-4546-9c9d-2fa1bc550dec.jpg",
 "c": "#101010",
 "hand": "thesilentscreamPDP_jordan.jpg",
+"hl": "SUN_VELVET_mooncat_pdp_DANSEMACABRE_silentscream_14.jpg",
 "nail": null
 },
 "the-sirens-revenge": {
 "bottle": "mooncat_pdp_SIRENS_SirensRevenge_Bottle.jpg",
 "c": "#4eced5",
 "hand": "mooncat_pdp_SIRENS_SirensRevenge_4.jpg",
+"hd": "mooncat_pdp_SIRENS_SirensRevenge_1.jpg",
 "nail": "mooncat_pdp_SIRENS_SirensRevenge_7.jpg"
 },
 "the-stolen-kiss": {
 "bottle": "mc_rococo-romance_pdp-solo_the-stolen-kiss.jpg",
 "c": "#99576a",
 "hand": "mooncat_pdp_THESTOLENKISS_18.jpg",
+"hd": "mooncat_pdp_THESTOLENKISS_8.jpg",
 "nail": "mooncat_pdp_THESTOLENKISS_1.jpg"
 },
 "the-stranger": {
 "bottle": "mooncat_pdp_thestranger_bottle.jpg",
 "c": "#51520d",
 "hand": "mooncat_pdp_thestranger_10M.jpg",
+"hd": "mooncat_pdp_thestranger_1.jpg",
 "nail": "mooncat_pdp_thestranger_6.jpg"
 },
 "the-trouble-with-immortality": {
 "bottle": "mooncat_pdp_persephone_thetroublewithimmortality_bottle.jpg",
 "c": "#692b1a",
 "hand": "mooncat_pdp_persephone_thetroublewithimmortality_13.jpg",
+"hl": "mooncat_pdp_persephone_thetroublewithimmortality_8.jpg",
 "nail": "mooncat_pdp_persephone_thetroublewithimmortality_6.jpg"
 },
 "the-zoomies": {
 "bottle": null,
 "c": "#a8e0c0",
 "hand": "thezoomiesgif-granny_1.gif",
+"hd": "mc_Nyarr_pdp_Zoomies5_labeled.jpg",
 "nail": null
 },
 "this-is-a-storm-warning": {
 "bottle": "mooncat_pdp_innerapocalypse_stormwarning_Bottle.jpg",
 "c": "#524b8c",
 "hand": "mooncat_pdp_innerapocalypse_stormwarning_3.jpg",
+"hd": "mooncat_pdp_innerapocalypse_stormwarning_17.jpg",
 "nail": "mooncat_pdp_innerapocalypse_stormwarning_16.jpg"
 },
 "through-the-wormhole": {
 "bottle": "Mooncat-through-the-wormhole-bottle.jpg",
 "c": "#4c8979",
 "hand": "mooncat_pdp_throughthewormhole_ade.jpg",
+"hd": "mooncat_linear-holo-through-the-wormhole_004-Editcopy.jpg",
+"hl": "mooncat_pdp_throughthewormhole.jpg",
 "nail": null
 },
 "to-all-who-ghosted-me": {
 "bottle": "mooncat_pdp_persephone_toallwhoghosted_bottle.jpg",
 "c": "#9075af",
 "hand": "mooncat_pdp_persephone_toallwhoghosted_9.jpg",
+"hd": "mooncat_pdp_persephone_toallwhoghosted_15.jpg",
 "nail": "mooncat_pdp_persephone_toallwhoghosted_5.jpg"
 },
 "treachery-in-the-blue": {
@@ -1569,18 +1817,21 @@
 "bottle": "mooncat_pdp_Prehistoric_triceratops_bottle.jpg",
 "c": "#4c546c",
 "hand": "mooncat_pdp_Prehistoric_triceratops_10.2_1.jpg",
+"hd": "mooncat_pdp_triceratops_shade_tam.jpg",
 "nail": "mooncat_pdp_Prehistoric_triceratops_15.jpg"
 },
 "twilight-sonata": {
 "bottle": "mooncat_pdp_FALLEN_twilightsonata_bottle.jpg",
 "c": "#6a2ace",
 "hand": "mooncat_pdp_FALLEN_twilightsonata_11.jpg",
+"hd": "mooncat_pdp_FALLEN_twilightsonata_18_1.jpg",
 "nail": "mooncat_pdp_FALLEN_twilightsonata_19_1.jpg"
 },
 "tyrannosaurus-hex": {
 "bottle": "mooncat_pdp_Prehistoric_thex_bottle.jpg",
 "c": "#0d522b",
 "hand": "mooncat_pdp_Prehistoric_thex_7.2_3.jpg",
+"hd": "mooncat_pdp_Prehistoric_thex_4_1.jpg",
 "nail": "mooncat_pdp_Prehistoric_thex_12_1.jpg"
 },
 "ultrahot": {
@@ -1593,24 +1844,28 @@
 "bottle": "mc_cremes_pdp_Bottles_UNDERDOG.jpg",
 "c": "#998988",
 "hand": "mc_cremes_pdp_UNDERDOG_6.5.jpg",
+"hl": "mc_cremes_pdp_UNDERDOG_5.png",
 "nail": null
 },
 "vaporize": {
 "bottle": "Mooncat-vaporize-bottle.jpg",
 "c": "#d3ab6e",
 "hand": "vaporizecrop.jpg",
+"hd": "vaporize.jpg",
 "nail": null
 },
 "velociraptor": {
 "bottle": "mooncat_pdp_Prehistoric_velociraptor_bottle.jpg",
 "c": "#104d51",
 "hand": "mooncat_pdp_SUN-mattetopcoat-velociraptor-1_1.jpg",
+"hd": "mooncat_pdp_velociraptor_1.jpg",
 "nail": "mooncat_pdp_Prehistoric_velociraptor_17_1.jpg"
 },
 "velvet-rose": {
 "bottle": "mooncat_pdp_rotf_bottles_velvetrose.jpg",
 "c": "#ac6a76",
 "hand": "MC_velvetrose2.0_Crop.jpg",
+"hd": "mooncat_pdp_rotf_velvetrose6.jpg",
 "nail": "mooncat_pdp_rotf_velvetrose9.jpg"
 },
 "venus-flytrap": {
@@ -1623,18 +1878,22 @@
 "bottle": "Mooncat-warp-zone-bottle.jpg",
 "c": "#908c53",
 "hand": "mooncat_pdp_warpzone.jpg",
+"hl": "warpzone.jpg",
 "nail": null
 },
 "weeping-willow": {
 "bottle": "mooncat_pdp_WEEPING_WILLOW_Bottle.jpg",
 "c": "#0b2f2d",
 "hand": "mooncat_pdp_WEEPING_WILLOW_9_2.jpg",
+"hd": "mooncat_pdp_WEEPING_WILLOW_6.jpg",
+"hl": "Folktale_Comparison_Assets_WEEPINGWILLOW.jpg",
 "nail": "mooncat_pdp_WEEPING_WILLOW_4.jpg"
 },
 "werewolf-s-bane": {
 "bottle": "mooncat_pdp_DEADLYBYNATURE_werewolfsbane_Bottle.jpg",
 "c": "#6b6bb1",
 "hand": "mc_DeadlyByNature_PDP_Werewolf_sBane-9_1.jpg",
+"hd": "LABELED_mc_DeadlyByNature_PDP_Werewolf_sBane-2.jpg",
 "nail": null
 },
 "what-is-my-purpose": {
@@ -1647,36 +1906,44 @@
 "bottle": "mooncat_pdp_MR_whenthedevilstrikes_bottle.jpg",
 "c": "#322e2f",
 "hand": "mooncat_pdp_MR_whenthedevilstrikes_6.jpg",
+"hd": "mooncat_pdp_MR_whenthedevilstrikes_10.jpg",
+"hl": "mooncat_pdp_MR_whenthedevilstrikes_7.jpg",
 "nail": "mooncat_pdp_MR_whenthedevilstrikes_12.jpg"
 },
 "whiskered-willows": {
 "bottle": "mc_Nyarr_pdp_WhiskeredWillows_Bottle_3.jpg",
 "c": "#554b6a",
 "hand": "WhiskeredWillows-GIF-1_1.gif",
+"hd": "mc_Nyarr_pdp_WhiskeredWillows23_labeled.jpg",
 "nail": null
 },
 "whiskey-sunrise": {
 "bottle": "mooncat_pdp_MR_whiskeysunrise_bottle.jpg",
 "c": "#ac3116",
 "hand": "mooncat_pdp_MR_whiskeysunrise_7_1.jpg",
+"hd": "mooncat_pdp_MR_whiskeysunrise_12.jpg",
+"hl": "mooncat_pdp_MR_whiskeysunrise_10_1.jpg",
 "nail": "mooncat_pdp_MR_whiskeysunrise_14.jpg"
 },
 "white-rabbit": {
 "bottle": "mooncat_pdp_Crop_whiterabbit.jpg",
 "c": "#d9d1d2",
 "hand": "mooncat_pdp_whiterabbit2_nini.jpg",
+"hl": "mooncat_pdp_Crop_whiterabbit_1.jpg",
 "nail": null
 },
 "winds-of-fate": {
 "bottle": "Mooncat-winds-of-fate-bottle.jpg",
 "c": "#b66d91",
 "hand": "mooncat_pdp_windsofate1.jpg",
+"hd": "photo-windsoffateindoorsoftlight2.jpg",
 "nail": "mooncat_pdp_windsoffate.jpg"
 },
 "wishbone": {
 "bottle": "mc_cremes_pdp_Bottles_wishbone.jpg",
 "c": "#e6d2b9",
 "hand": "mc_cremes_pdp_WISHBONE_8.jpg",
+"hl": "mc_cremes_pdp_WISHBONE_5.png",
 "nail": null
 },
 "witch-hazel": {
@@ -1689,6 +1956,7 @@
 "bottle": "mooncat_pdp_yourheartsablackhole_bottle.jpg",
 "c": "#6b1610",
 "hand": "mooncat_pdp_yourheartsablackhole_14.jpg",
+"hd": "mooncat_pdp_yourheartsablackhole_21.jpg",
 "nail": "mooncat_pdp_yourheartsablackhole_7.jpg"
 }
 }

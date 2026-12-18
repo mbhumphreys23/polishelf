@@ -1,5 +1,5 @@
 // Varnish Vault: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
-const VERSION = "26";
+const VERSION = "27";
 const CACHE = "polishelf-" + VERSION;
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 

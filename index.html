@@ -1336,10 +1336,12 @@ function drawSettings(){
   $('scr').innerHTML=`<div class="set"><div class="sec"><h3>Theme</h3><p>Pick a look for the whole app. Your polish colors never change.</p><div class="themes">${THEMES.map(([k,l,d,t])=>{const x=t||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'};return`<button class="thm" data-t="${k}" aria-pressed="${TH.id===k&&!TH.c}" style="background:${x.bg};color:${x.ink}"><span class="mini" style="background:${x.card}"><i style="width:40%;background:${x.ink}"></i><i style="width:22%;background:${x.acc}"></i></span><b>${l}</b><small>${d}</small></button>`}).join('')}</div></div>
   <div class="sec"><h3>Your own colors</h3><p>Change any of these to make a custom theme.</p><div class="cols">${[['bg','Background','Behind everything'],['ink','Text','Words and icons'],['acc','Accent','Buttons and highlights'],['card','Cards','Panels and the menu']].map(([k,l,d])=>`<label class="col"><input type="color" data-c="${k}" value="${c[k]}"><span><b>${l}</b><small>${d}</small></span><code>${c[k]}</code></label>`).join('')}</div>${low?'<p class="warn">The text color is hard to read on this background. Try a darker or lighter text color.</p>':''}</div>
   ${TH.c||TH.id!=='lilac'?'':`<div class="sec"><h3>Light or dark</h3><p>For the Lilac theme.</p><div class="modes" role="group" aria-label="Light or dark">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${TH.mode===k}">${l}</button>`).join('')}</div></div>`}
+  <div class="sec"><h3>Hand photos</h3><p>When a shop shows the polish on more than one hand, use hands with this skin tone. Mooncat has both for most shades.</p><div class="modes" role="group" aria-label="Hand photos">${[['','As they come'],['l','Light skin'],['d','Dark skin']].map(([k,l])=>`<button data-skin="${k}" aria-pressed="${skin()===k}">${l}</button>`).join('')}</div></div>
   <div class="sec"><button data-reset="1"${TH.id==='lilac'&&!TH.c&&TH.mode==='auto'?' disabled':''}>Reset to the original colors</button></div><div class="sec"><h3>Your data</h3><p>Your polishes are saved on this phone. Keep a backup file somewhere safe, like Google Drive.</p><div class="modes"><button data-bk="backup">Save a backup file</button><button data-bk="restore">Restore from a backup</button></div></div></div>`;
 }
 $('scr').addEventListener('input',e=>{const i=e.target.closest('input[data-c]');if(!i)return;TH.c={...(curCols()||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'}),[i.dataset.c]:i.value};TH.id='custom';saveTheme();i.parentElement.querySelector('code').textContent=i.value;
   clearTimeout(i._t);i._t=setTimeout(()=>{const f=i.dataset.c;drawSettings();$('scr').querySelector(`input[data-c="${f}"]`)?.focus()},400)});
+$('scr').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(!b)return;try{b.dataset.skin?localStorage.setItem(SKK,b.dataset.skin):localStorage.removeItem(SKK)}catch(er){}b.parentElement.querySelectorAll('[data-skin]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
 $('scr').onclick=e=>{
   const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='backup')backup();else{$('restoreFile').value='';$('restoreFile').click()}return}
   const t=e.target.closest('[data-t]');if(t){TH.id=t.dataset.t;TH.c=null;saveTheme();drawSettings();$('scr').querySelector(`[data-t="${TH.id}"]`)?.focus();return}
@@ -1605,10 +1607,17 @@ async function newPhoto(file){
 const pic2=p=>psrc(p.photo)?null:okImg(p.img2)?`<img src="${p.img2}" alt="${esc(p.name)} on painted nails">`:null;
 // photo gallery: photos side by side, swipe or tap the arrows; the dots show which one is up
 const gallery=sl=>`<div class="hstrip">${sl.map(x=>`<div class="hp">${x}</div>`).join('')}</div><button class="hsw l" aria-label="Previous photo"${sl.length<2?' hidden':''}>‹</button><button class="hsw r" aria-label="Next photo"${sl.length<2?' hidden':''}>›</button><span class="hdots" aria-hidden="true"${sl.length<2?' hidden':''}>${sl.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`;
-function galAdd(el,ex){const s=el.querySelector('.hstrip');if(!s||!ex.length)return;s.insertAdjacentHTML('beforeend',ex.map(x=>`<div class="hp">${x}</div>`).join(''));el.querySelector('.hdots').insertAdjacentHTML('beforeend',ex.map(()=>'<i></i>').join(''));el.querySelectorAll('.hsw,.hdots').forEach(q=>q.hidden=false);s.querySelectorAll('img[data-pk]:not([src])').forEach(fillPic)}
-function galStep(el,d){const s=el.querySelector('.hstrip');if(!s)return;const n=s.children.length,i=Math.round(s.scrollLeft/s.clientWidth);s.scrollTo({left:((i+d+n)%n)*s.clientWidth,behavior:reduce?'auto':'smooth'})}
-const galDots=el=>{const s=el.querySelector('.hstrip'),dd=el.querySelector('.hdots');if(!s||!dd)return;const i=Math.round(s.scrollLeft/s.clientWidth);[...dd.children].forEach((q,j)=>q.classList.toggle('on',j===i))};
-['hero','shHero'].forEach(id=>$(id).addEventListener('scroll',()=>galDots($(id)),{capture:true,passive:true}));
+const galReal=s=>[...s.children].filter(c=>!c.classList.contains('cl'));
+const galCur=el=>{const s=el.querySelector('.hstrip');if(!s||!s.clientWidth)return 0;const n=galReal(s).length,i=Math.round(s.scrollLeft/s.clientWidth);return s.querySelector('.hp.cl')?((i-1)%n+n)%n:i};
+function galLoop(el,cur=0){const s=el.querySelector('.hstrip');if(!s)return;s.querySelectorAll('.hp.cl').forEach(c=>c.remove());const r=[...s.children];
+  if(r.length>1){const a=r[r.length-1].cloneNode(true),b=r[0].cloneNode(true);[a,b].forEach(c=>{c.classList.add('cl');c.setAttribute('aria-hidden','true');c.querySelectorAll('img[data-pk]:not([src])').forEach(fillPic)});s.prepend(a);s.append(b)}
+  const off=r.length>1?cur+1:cur;let t=0;const go=()=>{if(!s.clientWidth){if(++t<60)requestAnimationFrame(go);return}s.scrollLeft=off*s.clientWidth;galDots(el)};go()}
+function galFix(s){const w=s.clientWidth;if(!w||!s.querySelector('.hp.cl'))return;const n=s.children.length,i=Math.round(s.scrollLeft/w);if(Math.abs(s.scrollLeft-i*w)>2)return;
+  if(i<=0)s.scrollLeft=(n-2)*w;else if(i>=n-1)s.scrollLeft=w}
+function galAdd(el,ex){const s=el.querySelector('.hstrip');if(!s||!ex.length)return;const cur=galCur(el);s.querySelectorAll('.hp.cl').forEach(c=>c.remove());s.insertAdjacentHTML('beforeend',ex.map(x=>`<div class="hp">${x}</div>`).join(''));el.querySelector('.hdots').insertAdjacentHTML('beforeend',ex.map(()=>'<i></i>').join(''));el.querySelectorAll('.hsw,.hdots').forEach(q=>q.hidden=false);s.querySelectorAll('img[data-pk]:not([src])').forEach(fillPic);galLoop(el,cur)}
+function galStep(el,d){const s=el.querySelector('.hstrip');if(!s||!s.clientWidth)return;galFix(s);const i=Math.round(s.scrollLeft/s.clientWidth);s.scrollTo({left:(i+d)*s.clientWidth,behavior:reduce?'auto':'smooth'})}
+const galDots=el=>{const s=el.querySelector('.hstrip'),dd=el.querySelector('.hdots');if(!s||!dd)return;const i=galCur(el);[...dd.children].forEach((q,j)=>q.classList.toggle('on',j===i))};
+['hero','shHero'].forEach(id=>{const el=$(id),fix=e=>{const s=e.target.closest?.('.hstrip');if(s)galFix(s)};el.addEventListener('scroll',e=>{galDots(el);const s=e.target.closest?.('.hstrip');if(s){clearTimeout(s._ft);s._ft=setTimeout(()=>galFix(s),140)}},{capture:true,passive:true});el.addEventListener('scrollend',fix,{capture:true,passive:true})});
 $('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();galStep($('hero'),a.classList.contains('l')?-1:1);return}if($('hero').classList.contains('busy'))return;$('heroFile').value='';$('heroFile').click()});
 $('hero').addEventListener('keydown',e=>{if(e.target.closest('.hsw'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hero').click()}});
 $('heroFile').onchange=e=>newPhoto(e.target.files[0]);
@@ -1617,7 +1626,7 @@ function fillDetail(p){
   cur=p.id;const c=pcol(p);
   $('detail').style.setProperty('--pc',c);
   const two=pic2(p);
-  $('hero').innerHTML=gallery(two?[art(p,'h'),two]:[art(p,'h')])+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);
+  $('hero').innerHTML=gallery(two?[art(p,'h'),two]:[art(p,'h')])+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);galLoop($('hero'));
   $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
 <div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
@@ -1625,7 +1634,9 @@ function fillDetail(p){
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
 ${detailExtras(p)}${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
-  shopItem(p).then(r=>{if(r&&cur===p.id)galAdd($('hero'),xpics(r.k,r.x))});
+  shopItem(p).then(r=>{if(!r||cur!==p.id)return;const xs=xpics(r.k,r.x),t=skin(),tp=t?tpic(r.k,r.x,t):null;
+    if(tp){if(xs.length)xs[0]=tp;else if(!p.photo&&!p.shop2&&okImg(p.img2)){const h=galReal($('hero').querySelector('.hstrip'))[1];if(h){const c=galCur($('hero'));h.innerHTML=tp;h.querySelectorAll('img[data-pk]').forEach(fillPic);galLoop($('hero'),c)}}}
+    galAdd($('hero'),xs)});
 }
 $('info').addEventListener('click',async e=>{
   const s=e.target.closest('.sug');if(s){swap(s.dataset.id);return}
@@ -1701,6 +1712,9 @@ const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url
 const packs={};
 const getPack=(k,n)=>packs[k+'-'+n]??=fetch(`catalog/${k}-${n}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[k+'-'+n];throw e});
 const cpic=(x,brand,uid)=>art(asPolish(x,brand),uid);
+const SKK='swatchbook-skin',skin=()=>{try{return localStorage.getItem(SKK)||''}catch(e){return''}};
+// the whole-hand photo with light (l) or dark (d) skin, when the shop has one that differs from the usual pick
+const tpic=(k,x,t)=>x.ht&&typeof x.ht==='object'&&okImg(x.ht[t])?`<img src="${x.ht[t]}" alt="${esc(tc(x.n))} on a hand" loading="lazy" decoding="async">`:null;
 const xpics=(k,x)=>(x.x||[]).map(s=>`<img src="${s}" alt="" loading="lazy" decoding="async">`);
 const cpic2=x=>okImg(x.img2)?`<img src="${x.img2}" alt="${esc(tc(x.n))} on painted nails">`:null;
 const fillPic=im=>{const[k,n,id]=im.dataset.pk.split('|');getPack(k,/^\d+$/.test(n)?+n:n).then(P=>{if(P[id])im.src=P[id]}).catch(()=>{})};
@@ -1801,8 +1815,9 @@ function drawShade(){
   const p=x.own||asPolish(x,d.brand),c=pcol(p),own=!!x.own;
   $('pkShade').style.setProperty('--pc',c);
   const h1=own?art(x.own,'sx'):cpic(x,d.brand,'sx'),h2=own?pic2(x.own):cpic2(x);
-  $('shHero').innerHTML=gallery([h1,...(h2?[h2]:[]),...(x.mine?[]:xpics(pk.key,x))]);
-  $('shHero').querySelectorAll('img[data-pk]').forEach(fillPic);
+  {const xs=x.mine?[]:xpics(pk.key,x),t=skin(),tp=t&&!x.mine?tpic(pk.key,x,t):null;let s2=h2;if(tp){if(xs.length)xs[0]=tp;else if(s2&&(!own||(!x.own.photo&&!x.own.shop2&&okImg(x.own.img2))))s2=tp}
+  $('shHero').innerHTML=gallery([h1,...(s2?[s2]:[]),...xs])}
+  $('shHero').querySelectorAll('img[data-pk]').forEach(fillPic);galLoop($('shHero'));
   const co=own?(x.own.coll?[x.own.coll]:[]):(x.co||[]);
   $('shInfo').innerHTML=`<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own?x.own.name:tc(x.n))}</h2>${priceTag(x)}
 <div class="palrow"><div class="chip still"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url?` href="${esc(x.url)}"`:' hidden'}>Purchase</a><button class="addc" id="shAdd"${own?' disabled':''}>${own?'On your shelf ✓':'+ Add to collection'}</button>${own?'':(()=>{const on=WISH.some(w=>w.id===wishId(pk.key,x.id));return`<button class="wishb" id="shWish" aria-pressed="${on}">${on?'♥ On wishlist':'♡ Wishlist'}</button>`})()}</span></div>

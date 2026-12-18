@@ -1,6 +1,7 @@
 """Mooncat: the bottle shot is the main photo. Second photo (img2) is a close-up of one painted nail, and the
 third (x) is a whole hand; when a shade has no close-up, the hand photo is img2. Matt asked for this in Dec 2026;
-the picks (by image file name) live in state/mooncat-picks.json, with the colour `c` read from the nail
+the picks (by image file name) live in state/mooncat-picks.json (hl/hd = the whole-hand photo with light
+or dark skin, when it differs from the default hand pick), with the colour `c` read from the nail
 close-up (skin left out) or else the bottle, and checked by eye. Shades without picks keep what imgs.py chose.
 Run after xdedupe.py, before addurl.py. REPO env var = repo root (to read the picks)."""
 import json,os,io,urllib.request,concurrent.futures as cf
@@ -32,6 +33,15 @@ def job(it):
   else:it.pop('img2',None);it.pop('hsrc',None)
   if three:put(it,'wsrc',three,base+'-w.webp',480);it['x']=[base+'-w.webp']
   else:it.pop('wsrc',None)
+  # the whole-hand photo in the other complexions (Settings > Hand photos): ht = {'l': path, 'd': path}
+  ht={}
+  if h:
+    for t in 'ld':
+      u=g('h'+t)
+      if u:put(it,t+'src',u,f'{base}-t{t}.webp',480);ht[t]=f'{base}-t{t}.webp'
+      else:it.pop(t+'src',None)
+  if ht:it['ht']=ht
+  else:it.pop('ht',None)
 with cf.ThreadPoolExecutor(12) as ex:
   for f in [ex.submit(job,it) for it in cat['items']]:
     try:f.result()

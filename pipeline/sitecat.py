@@ -8,7 +8,7 @@ for f in sorted(os.listdir('out/catalog')):
         json.dump(d, open(f'{SITE}/catalog/{f}', 'w'), separators=(',', ':')); continue
     n = 0
     for it in d['items']:
-        for k in ('src', 'bsrc', 'hsrc', 'wsrc', 'u'): it.pop(k, None)
+        for k in ('src', 'bsrc', 'hsrc', 'wsrc', 'lsrc', 'dsrc', 'u'): it.pop(k, None)
         def put(q):
             global n
             dst = f'{SITE}/catalog/img/' + os.path.basename(q)
@@ -19,5 +19,7 @@ for f in sorted(os.listdir('out/catalog')):
             else: it.pop(k, None)
         xs = [put(q) for q in it.pop('x', None) or [] if os.path.exists('out/' + q)]
         if xs: it['x'] = xs
+        ht = {t: put(q) for t, q in (it.pop('ht', None) or {}).items() if os.path.exists('out/' + q)}
+        if ht: it['ht'] = ht
     json.dump(d, open(f'{SITE}/catalog/{f}', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f, 'copied', n)

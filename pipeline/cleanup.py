@@ -6,7 +6,7 @@ for f in os.listdir(repo + '/catalog'):
         for it in json.load(open(f'{repo}/catalog/{f}'))['items']:
             for k in ('img', 'img2'):
                 if it.get(k): used.add(os.path.basename(it[k]))
-            used.update(os.path.basename(q) for q in it.get('x', []))
+            used.update(os.path.basename(q) for q in it.get('x', []) + list((it.get('ht') or {}).values()))
 new = subprocess.run(['git', '-C', repo, 'ls-files', '--others', '--exclude-standard', 'catalog/img'], capture_output=True, text=True).stdout.split()
 n = 0
 for p in new:
