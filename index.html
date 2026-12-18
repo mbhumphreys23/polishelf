@@ -1519,6 +1519,12 @@ async function navRestore(){if(navDone)return;navDone=true;let n;try{n=JSON.pars
   }catch(e){console.warn('nav restore',e)}}
 
 $('scr').addEventListener('click',e=>{const x=e.target.closest('.xtile');if(x){e.stopImmediatePropagation();showScr(x.dataset.x)}},true);
+
+// one-time photo updates for shelf polishes (Dec 2026: Maniology hand photos). Never touches your own photos.
+const PHOTOFIX={'maniology-apple-crisp':'img/maniology-apple-crisp-h.webp','maniology-chrysanthemum':'img/maniology-chrysanthemum-h.webp','maniology-haunted':'img/maniology-haunted-h.webp','maniology-phantom':'img/maniology-phantom-h.webp','maniology-zero-gravity':'img/maniology-zero-gravity-h.webp'};
+let fixDone=false;
+function fixPhotos(){if(fixDone||!db)return;fixDone=true;Object.entries(PHOTOFIX).forEach(([id,v])=>{const p=byId[id];if(p&&!p.photo&&!p.shop2&&p.img2!==v)db.doc('polishes/'+id).update({img2:v}).catch(e=>console.log('photo fix',e))})}
+
 // pairing
 function pairs(p){
   const[h,s,l]=hsl(pcol(p)),pool=all.filter(x=>x.id!==p.id),used=new Set([p.id]);
@@ -1935,7 +1941,7 @@ const tmo=setTimeout(()=>{if(!all.length){$('status').hidden=false;$('status').t
     const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.name);DOCS=docs;WISH=docs.filter(p=>p.wish);all=docs.filter(p=>!p.wish&&!p.combo);byId=Object.fromEntries(all.map(p=>[p.id,p]));
     const seen=[];[...all].sort((a,b)=>(a.order??1e9)-(b.order??1e9)).forEach(p=>{if(!seen.includes(p.brand))seen.push(p.brand)});brandOrder=seen;
     if(!all.length){$('status').hidden=false;$('status').textContent=snap.metadata?.fromCache?'Loading…':'No polish yet. Add your first bottle.'}
-    ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache)navRestore();
+    ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache){navRestore();fixPhotos()}
     if(cur&&!$('detail').hidden){if(byId[cur])fillDetail(byId[cur]);else closeDetail()}
     if(!$('picker').hidden)pkRefresh();
   },err=>{clearTimeout(tmo);$('status').hidden=false;$('status').textContent='Could not load the collection: '+(err?.message||err)});
