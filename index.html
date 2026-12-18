@@ -90,13 +90,14 @@ img{object-fit:contain!important}
 .lr .lb{color:var(--soft);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lr .lb .fv{color:var(--acc)}
 .lr .ls{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
-#ixRail{position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 3px;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+#ixRail{position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;border-radius:16px;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:0 0 0 1px var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
 #ixRail[hidden]{display:none}
-#ixRail b{font:700 11px/1.35 Gabarito,system-ui,sans-serif;color:var(--acc);padding:0 4px;cursor:pointer}
-#ixRail i{width:11px;height:11px;border-radius:50%;margin:2.5px 0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+#ixRail b{font:700 12.5px/1.42 Gabarito,system-ui,sans-serif;color:var(--acc);padding:0 6px;cursor:pointer;border-radius:6px}
+#ixRail b:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+#ixRail i{width:15px;height:15px;border-radius:50%;margin:3px 3px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 #ixRail.on{background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:0 0 0 1px var(--line)}
 body:not(.coll) #ixRail,body.scr #ixRail{display:none}
-@media(min-width:760px){#ixRail{right:calc(50% - 400px)}}
+@media(min-width:860px){#ixRail{right:calc(50% - 418px)}}
 #lbx{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:zoom-out;animation:cpIn .28s var(--ease,ease) both}
 #lbx[hidden]{display:none}
 #lbx figure{margin:0;width:min(100%,560px);height:100%;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -1068,8 +1069,9 @@ const art=(p,uid)=>{const s=psrc(p.photo)||(okImg(p.img)?p.img:null);return s?`<
 
 // state
 let db=null,assets=null,all=[],byId={},brandOrder=[],WISH=[],DOCS=[];
-let S={view:'brands',group:'All',sort:'color',q:''};
+let S={view:'brands',group:'All',sort:'az',q:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('polish-ui')||'{}'))}catch{}
+try{if(!localStorage.getItem('swatchbook-ix')){S.sort='az';localStorage.setItem('swatchbook-ix','1');localStorage.setItem('polish-ui',JSON.stringify(S))}}catch{}
 if(!['all','brands','palettes','finishes','drawers','holo','magnetic','stamping','jelly','flake','multichrome','thermal','glow','topper','queue','favorites','used','recent','unworn','nophoto'].includes(S.view))S.view='all';
 const keep=()=>{try{localStorage.setItem('polish-ui',JSON.stringify(S))}catch{}};
 
