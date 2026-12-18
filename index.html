@@ -1467,6 +1467,31 @@ async function giftList(){if(!WISH.length){toast('Your wishlist is empty.');retu
   try{await navigator.clipboard.writeText(text);toast('Gift list copied. Paste it into a text or email.');return}catch{}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='wishlist.txt';document.body.append(a);a.click();a.remove();toast('Gift list saved as a text file.')}
 
+
+// ---------- keep the open screen across a refresh ----------
+const NAVK='swatchbook-nav';let navDone=false;
+function navSave(){if(!navDone)return;try{const P=$('picker'),pick=!P.hidden&&!P.dataset.closing,d=$('detail'),det=!d.hidden&&!d.dataset.closing;
+  const top=pick?$(pkStack[pkStack.length-1]):null;
+  sessionStorage.setItem(NAVK,JSON.stringify({coll:COLL,scr:SCR,y:scrollY,det:det?cur:null,dy:det?d.scrollTop:0,
+    pk:pick?{stack:[...pkStack],key:pk.key,set:pk.set,shade:pk.shade,back:$('pkShadeBack').textContent.replace(/^← /,''),y:top?top.scrollTop:0}:null,t:Date.now()}))}catch{}}
+addEventListener('pagehide',navSave);addEventListener('beforeunload',navSave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')navSave()});
+async function navRestore(){if(navDone)return;navDone=true;let n;try{n=JSON.parse(sessionStorage.getItem(NAVK)||'null')}catch{}
+  if(!n||Date.now()-(n.t||0)>864e5)return;
+  try{
+    if(n.coll)showColl(true);if(n.scr)showScr(n.scr);
+    requestAnimationFrame(()=>scrollTo({top:n.y||0,behavior:'instant'}));
+    if(n.det&&byId[n.det]){openDetail(n.det);requestAnimationFrame(()=>{$('detail').scrollTop=n.dy||0})}
+    const p=n.pk;if(!p||!p.stack?.length)return;const S0=p.stack[0];
+    if(S0==='pkShade'){if(p.key&&p.shade)openShade(p.key,p.shade,p.back||'Back');return}
+    await openPicker(S0);if(p.stack.length<2)return setTimeout(()=>{$(S0).scrollTop=p.y||0},50);
+    if(p.stack[1]==='pkList'&&p.key){await loadIndex();await openBrand(p.key)}
+    const last=p.stack[p.stack.length-1];
+    if(last==='pkSet'&&p.set){pk.set=p.set;drawSet();pkGo('pkSet')}
+    else if(last==='pkShade'&&p.shade){await loadCat(p.key);pk.shade=p.shade;$('pkShadeBack').textContent='← '+(p.back||'Back');drawShade();pkGo('pkShade')}
+    setTimeout(()=>{$(last).scrollTop=p.y||0},120);
+  }catch(e){console.warn('nav restore',e)}}
+
 // pairing
 function pairs(p){
   const[h,s,l]=hsl(pcol(p)),pool=all.filter(x=>x.id!==p.id),used=new Set([p.id]);
@@ -1883,7 +1908,7 @@ const tmo=setTimeout(()=>{if(!all.length){$('status').hidden=false;$('status').t
     const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.name);DOCS=docs;WISH=docs.filter(p=>p.wish);all=docs.filter(p=>!p.wish&&!p.combo);byId=Object.fromEntries(all.map(p=>[p.id,p]));
     const seen=[];[...all].sort((a,b)=>(a.order??1e9)-(b.order??1e9)).forEach(p=>{if(!seen.includes(p.brand))seen.push(p.brand)});brandOrder=seen;
     if(!all.length){$('status').hidden=false;$('status').textContent=snap.metadata?.fromCache?'Loading…':'No polish yet. Add your first bottle.'}
-    ALERTS=null;render();
+    ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache)navRestore();
     if(cur&&!$('detail').hidden){if(byId[cur])fillDetail(byId[cur]);else closeDetail()}
     if(!$('picker').hidden)pkRefresh();
   },err=>{clearTimeout(tmo);$('status').hidden=false;$('status').textContent='Could not load the collection: '+(err?.message||err)});
