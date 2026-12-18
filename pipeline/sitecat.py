@@ -8,7 +8,7 @@ for f in sorted(os.listdir('out/catalog')):
         json.dump(d, open(f'{SITE}/catalog/{f}', 'w'), separators=(',', ':')); continue
     n = 0
     for it in d['items']:
-        for k in ('src', 'bsrc', 'hsrc', 'u'): it.pop(k, None)
+        for k in ('src', 'bsrc', 'hsrc', 'wsrc', 'u'): it.pop(k, None)
         def put(q):
             global n
             dst = f'{SITE}/catalog/img/' + os.path.basename(q)

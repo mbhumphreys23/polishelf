@@ -11,7 +11,7 @@ for f in sorted(os.listdir(SRC)):
         json.dump(d, open(f'{OUT}/{f}', 'w'), separators=(',', ':')); continue
     key = f[:-5]; packs = []; tot = 0
     for it in d['items']:
-        img = it.pop('img', None); img2 = it.pop('img2', None); it.pop('src', None); it.pop('u', None); it.pop('bsrc', None); it.pop('hsrc', None)
+        img = it.pop('img', None); img2 = it.pop('img2', None); it.pop('src', None); it.pop('u', None); it.pop('bsrc', None); it.pop('hsrc', None); it.pop('wsrc', None)
         if not img or not os.path.exists('out/' + img): continue
         if not packs or len(packs[-1]) >= N: packs.append({})
         im = Image.open('out/' + img).convert('RGB').resize((256, 256), Image.LANCZOS)

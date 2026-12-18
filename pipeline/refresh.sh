@@ -10,7 +10,7 @@ cp "$REPO"/pipeline/*.py "$W/"; cp -r "$REPO/pipeline/state/catalog" "$W/out/cat
 ln -s "$REPO/catalog/img" "$W/out/img"
 cd "$W"
 python3 fetch.py; python3 build.py; python3 imgs.py; python3 htcat.py
-python3 extras.py 2>/dev/null; python3 xdedupe.py 2>/dev/null; REPO="$REPO" python3 manicat.py; python3 addurl.py
+python3 extras.py 2>/dev/null; python3 xdedupe.py 2>/dev/null; REPO="$REPO" python3 manicat.py; REPO="$REPO" python3 mooncat.py; python3 addurl.py
 python3 sitecat.py "$REPO"
 rm -rf "$REPO/pipeline/state/catalog"; cp -r out/catalog "$REPO/pipeline/state/catalog"
 python3 pack.py

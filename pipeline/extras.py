@@ -31,7 +31,7 @@ def job(a):
     except Exception as e:
         print('fail', u, e, file=sys.stderr); return None
 os.makedirs('out/img', exist_ok=True)
-for key in ['atomic', 'cirque', 'holotaco', 'ilnp', 'mooncat']:  # maniology: manicat.py picks its photos
+for key in ['atomic', 'cirque', 'holotaco', 'ilnp']:  # maniology, mooncat: manicat.py, mooncat.py pick their photos
     raw = json.load(open(f'raw/{key}.json'))
     by = {(p.get('handle') or p.get('slug')): p for p in raw}
     seen = collections.Counter(b for p in raw for b in {base(u) for u in pics(key, p)})
