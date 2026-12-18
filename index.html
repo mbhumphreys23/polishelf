@@ -640,7 +640,8 @@ body:not(.scr) #scr{display:none}
 .bnd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:16px;align-items:center;background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px 14px 14px;margin-bottom:12px}
 .bnd:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .bnd .peek{position:relative;width:92px;height:76px;flex:none}
-.bnd .peek img{position:absolute;bottom:0;height:72px;width:auto}
+.bnd .peek .pk{position:absolute;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--well);box-shadow:0 0 0 2px var(--card),0 4px 10px rgba(36,22,64,.12)}
+.bnd .peek .pk img,.bnd .peek .pk svg{width:100%;height:100%;object-fit:cover;display:block}
 .bnd .peek i{position:absolute;bottom:0;width:26px;height:54px;border-radius:13px 13px 7px 7px;box-shadow:0 0 0 2px var(--card)}
 .bnd .d{flex:1;min-width:0}
 .bnd b{display:block;font-size:18px}
@@ -1074,7 +1075,7 @@ let shown=[];
 const card=(p,i)=>`<button class="card" data-id="${esc(p.id)}" style="--sw:${pcol(p)}" aria-label="${esc(p.name)}, ${esc(p.brand)}"><div class="th">${art(p,'g'+i)}${p.fav?'<span class="fav" aria-label="Favorite">♥</span>':''}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(p.name)}${(p.qty||1)>1?` <em>×${p.qty|0}</em>`:''}</span></div><div class="cb">${esc(p.brand)} · ${S.view==='used'&&worn(p)[0]?'Used '+esc(fmtD(worn(p)[0])):esc(FINL[fins(p)[0]]||fins(p)[0])}</div></div></button>`;
 const num=n=>n.toLocaleString();
 // real bottles cut out of the shop photos (cut.json: polish id -> picture); drawn bottles fill in the rest
-let CUT=null;
+let CUT={};  // cut-outs retired in v31; kept empty so old checks fall through to the main photo
 function render(){
   drawMenu();
   const gs=groups();
@@ -1146,8 +1147,8 @@ $('viewSel').onchange=e=>{S.view=e.target.value;S.group='All';keep();render();sc
 // ===== v21: rails home, bottom bar, explore screens, settings =====
 const CHEV='<svg class="chev" viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg>';
 const lt=c=>lum(c)>.45;
-// a bottle picture: the cut-out bottle when there is one, else the polish's photo or drawn bottle
-const bott=(p,uid)=>CUT?.[p.id]?{cut:1,h:`<img src="${CUT[p.id]}" alt="" loading="lazy" decoding="async">`}:{cut:0,h:art(p,uid)};
+// a polish picture: its main photo, or a drawn bottle when it has none
+const bott=(p,uid)=>({cut:0,h:art(p,uid)});
 const tintBg=p=>`color-mix(in srgb,${pcol(p)} 24%,var(--card))`;
 const lastWorn=p=>worn(p)[0]||'';
 const daysSince=s=>{const[y,m,d]=s.split('-').map(Number),t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(y,m-1,d))/864e5)};
@@ -1221,8 +1222,8 @@ function showScr(k){
 function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,explore:drawExplore})[SCR]()}
 function drawBinders(){
   const sold={};(CAT||[]).forEach(c=>sold[c.brand]=c.shades);if(!CAT)loadIndex().then(()=>SCR==='binders'&&drawBinders());
-  $('scr').innerHTML=`<p class="lead">Each brand's binder shows what you own next to everything the shop sells. Tap one to see your shades.</p>`+brandOrder.map(b=>{const a=all.filter(p=>p.brand===b),cuts=a.filter(p=>CUT?.[p.id]).slice(0,4),n=sold[b],pct=n?Math.min(100,Math.round(a.length/n*100)):null;
-    const peek=cuts.length?cuts.map((p,i)=>`<img src="${CUT[p.id]}" alt="" style="left:${i*20}px;z-index:${4-i}">`).join(''):a.slice(0,4).map((p,i)=>`<i style="left:${i*20}px;background:${pcol(p)};z-index:${4-i}"></i>`).join('');
+  $('scr').innerHTML=`<p class="lead">Each brand's binder shows what you own next to everything the shop sells. Tap one to see your shades.</p>`+brandOrder.map(b=>{const a=all.filter(p=>p.brand===b),cuts=a.filter(hasPic).slice(0,4),n=sold[b],pct=n?Math.min(100,Math.round(a.length/n*100)):null;
+    const peek=cuts.length?cuts.map((p,i)=>`<span class="pk" style="left:${i*12}px;bottom:${i*4}px;z-index:${4-i}">${art(p,'bp'+i)}</span>`).join(''):a.slice(0,4).map((p,i)=>`<i style="left:${i*20}px;background:${pcol(p)};z-index:${4-i}"></i>`).join('');
     return`<button class="bnd" data-b="${esc(b)}"><span class="peek" aria-hidden="true">${peek}</span><span class="d"><b>${esc(b)}</b>${n?`<span class="prog"><i style="width:${Math.max(pct,3)}%"></i></span><small><strong>${a.length}</strong> of ${num(n)} shades, ${pct}%</small>`:`<small><strong>${a.length}</strong> shade${a.length>1?'s':''}. This brand has no shop list yet.</small>`}</span>${CHEV}</button>`}).join('');
 }
 let DM=null;
@@ -1451,15 +1452,18 @@ async function drawValue(){$('scr').innerHTML='<p class="lead">Adding up shop pr
 let AUD=null,audBusy=false;
 const lab=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};const R=f(r),G=f(g),B=f(b);let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;const k=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=k(x);y=k(y);z=k(z);return[116*y-16,500*(x-y),200*(y-z)]};
 const dE=(a,b)=>{const A=lab(rgb(a)),B=lab(rgb(b));return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])};
-function photoColor(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const W=40,H=Math.round(40*im.height/im.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data,px=[];
-    for(let yy=Math.floor(H*.5);yy<Math.floor(H*.92);yy++)for(let xx=Math.floor(W*.2);xx<Math.ceil(W*.8);xx++){const i=(yy*W+xx)*4;if(d[i+3]<220)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx>245&&mn>235)continue;px.push([r,g,b])}
-    if(px.length<20)return ok(null);const med=k=>px.map(p=>p[k]).sort((a,b)=>a-b)[px.length>>1];ok('#'+[0,1,2].map(k=>med(k).toString(16).padStart(2,'0')).join(''))}catch{ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-async function runAudit(){if(audBusy)return;audBusy=true;AUD={done:0,list:[],total:0};const ps=all.filter(p=>CUT?.[p.id]);AUD.total=ps.length;
-  for(const p of ps){const pc=await photoColor(CUT[p.id]);AUD.done++;if(pc){const e=dE(okHex(p.color),pc),f0=famOf(pc);if(e>28&&!fams(p).includes(f0)&&p.auditOk!==p.color)AUD.list.push({p,pc,e})}if(AUD.done%20===0&&SCR==='audit')drawAudit()}
+// the polish color in a photo: the biggest group of colorful pixels in the middle, leaving out the background and skin
+function photoColor(src){return new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.onload=()=>{try{const N=64,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');const s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);const d=x.getImageData(0,0,N,N).data,at=(i,j)=>{const k=(j*N+i)*4;return[d[k],d[k+1],d[k+2]]};
+    const cs=[at(1,1),at(N-2,1),at(1,N-2),at(N-2,N-2)],bg=[0,1,2].map(k=>cs.reduce((a,c)=>a+c[k],0)/4),bins={};
+    for(let j=Math.floor(N*.5);j<Math.floor(N*.9);j++)for(let i=Math.floor(N*.36);i<Math.floor(N*.64);i++){const[r,g,b]=at(i,j);if(Math.hypot(r-bg[0],g-bg[1],b-bg[2])<40)continue;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      if(r>g&&g>=b-10&&r-b>15&&mx>40&&(mx-mn)/mx>.15&&(mx-mn)/mx<.62&&(r-g)>(g-b)*.5)continue;const l=(mx+mn)/510,sa=mx===mn?0:(mx-mn)/255/(1-Math.abs(2*l-1)||1),w=.3+sa*(1-Math.abs(2*l-1)),key=(r>>5)+'-'+(g>>5)+'-'+(b>>5),B=bins[key]||(bins[key]=[0,0,0,0]);B[0]+=w;B[1]+=r*w;B[2]+=g*w;B[3]+=b*w}
+    const best=Object.values(bins).sort((a,b)=>b[0]-a[0])[0];if(!best||best[0]<8)return ok(null);ok('#'+[1,2,3].map(k=>Math.round(best[k]/best[0]).toString(16).padStart(2,'0')).join(''))}catch{ok(null)}};im.onerror=()=>ok(null);im.src=src})}
+async function runAudit(){if(audBusy)return;audBusy=true;AUD={done:0,list:[],total:0};const ps=all.filter(hasPic);AUD.total=ps.length;
+  for(const p of ps){const pc=await photoColor((art(p,'au').match(/src="([^"]+)"/)||[])[1]);AUD.done++;if(pc){const e=dE(okHex(p.color),pc),f0=famOf(pc);if(e>28&&!fams(p).includes(f0)&&p.auditOk!==p.color)AUD.list.push({p,pc,e})}if(AUD.done%20===0&&SCR==='audit')drawAudit()}
   AUD.list.sort((a,b)=>b.e-a.e);audBusy=false;if(SCR==='audit')drawAudit()}
-function drawAudit(){if(!CUT){$('scr').innerHTML='<p class="lead">Loading bottle photos…</p>';return}if(!AUD){runAudit();}
+function drawAudit(){if(!AUD){runAudit();}
   const L=AUD.list.filter(a=>byId[a.p.id]&&byId[a.p.id].color===a.p.color&&byId[a.p.id].auditOk!==a.p.color);
-  $('scr').innerHTML=`<p class="lead">${audBusy?`Checking bottle photos, ${AUD.done} of ${AUD.total}…`:`Checked ${AUD.total} bottle photos against each polish's saved color. ${L.length?`${L.length} look different from their photo.`:'Every saved color matches its photo.'}`} Polishes without a cut-out bottle photo aren't checked.</p>`
+  $('scr').innerHTML=`<p class="lead">${audBusy?`Checking photos, ${AUD.done} of ${AUD.total}…`:`Checked ${AUD.total} photos against each polish's saved color. ${L.length?`${L.length} look different from their photo.`:'Every saved color matches its photo.'}`} Polishes without a photo aren't checked.</p>`
    +L.map(({p,pc})=>{const b=bott(p,'au'+p.id);return`<div class="aud"><button class="aud-b${b.cut?'':' ph'}" data-id="${esc(p.id)}" aria-label="Open ${esc(p.name)}">${b.h}</button><div class="aud-d"><b>${esc(p.name)}</b><small>${esc(p.brand)}</small><div class="sw2"><span><i style="background:${okHex(p.color)}"></i>Saved: ${esc(FAML[fams(p)[0]]?.[1]||'')}</span><span><i style="background:${pc}"></i>Photo: ${esc(FAML[famOf(pc)][1])}</span></div><div class="aud-a"><button class="pri" data-fix="${esc(p.id)}" data-c="${pc}">Use photo color</button><button data-ok="${esc(p.id)}">Keep saved color</button></div></div></div>`}).join('')}
 
 // ---------- layering lab + combos ----------
