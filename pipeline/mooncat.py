@@ -1,6 +1,7 @@
 """Mooncat: the bottle shot is the main photo. Second photo (img2) is a close-up of one painted nail, and the
 third (x) is a whole hand; when a shade has no close-up, the hand photo is img2. Matt asked for this in Dec 2026;
-the picks (by image file name) live in state/mooncat-picks.json. Shades without picks keep what imgs.py chose.
+the picks (by image file name) live in state/mooncat-picks.json, with the colour `c` read from the nail
+close-up (skin left out) or else the bottle, and checked by eye. Shades without picks keep what imgs.py chose.
 Run after xdedupe.py, before addurl.py. REPO env var = repo root (to read the picks)."""
 import json,os,io,urllib.request,concurrent.futures as cf
 from PIL import Image
@@ -25,6 +26,7 @@ def job(it):
   by={fn(i['src']):i['src'] for i in p['images']};g=lambda k:by.get(pk.get(k)) if pk.get(k) else None
   b,n,h=g('bottle'),g('nail'),g('hand');base=it['img'][:-5]
   if b:put(it,'bsrc',b,base+'.webp',320)
+  if pk.get('c'):it['c']=pk['c']
   it.pop('x',None);two=n or h;three=h if n else None
   if two:put(it,'hsrc',two,base+'-h.webp',480);it['img2']=base+'-h.webp'
   else:it.pop('img2',None);it.pop('hsrc',None)
