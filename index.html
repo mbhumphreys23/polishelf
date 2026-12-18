@@ -2119,7 +2119,7 @@ function listDraw(){
 }
 function ixJump(k){const g=$('grid'),hs=[...g.querySelectorAll('.gh')];let t=hs.find(x=>x.dataset.k===k);
   if(!t&&/^[A-Z#]$/.test(k))t=hs.find(x=>x.dataset.k>=k)||hs[hs.length-1];if(!t)return;
-  const bh=parseFloat(g.style.getPropertyValue('--barH'))||64;scrollTo({top:scrollY+t.getBoundingClientRect().top-bh+1,behavior:'instant'})}
+  const bh=parseFloat(g.style.getPropertyValue('--barH'))||64,row=t.nextElementSibling;if(!row)return;scrollTo({top:Math.max(0,scrollY+row.getBoundingClientRect().top-bh-t.offsetHeight),behavior:'instant'})}
 function ixRailBind(r){let on=false;const at=e=>{const el=document.elementFromPoint(r.getBoundingClientRect().left+r.offsetWidth/2,e.clientY);const k=el?.closest?.('[data-k]')?.dataset.k;if(k)ixJump(k)};
   r.addEventListener('pointerdown',e=>{on=true;r.classList.add('on');try{r.setPointerCapture(e.pointerId)}catch{}at(e)});
   r.addEventListener('pointermove',e=>{if(on)at(e)});
