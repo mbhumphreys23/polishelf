@@ -36,6 +36,28 @@ def finishes(*parts):
     return [k for k, rx in FINW if re.search(rx, t)][:4]
 
 
+RETIRE = re.compile(r'last.chance|retir|discontinu|final.sale|farewell', re.I)
+
+
+def shop_price(vs):
+    """Lowest price among a Shopify product's variants, and its compare-at price when it is on sale."""
+    best = None
+    for v in vs:
+        try:
+            p = float(v.get('price') or 0)
+        except ValueError:
+            continue
+        if p <= 0:
+            continue
+        try:
+            c = float(v.get('compare_at_price') or 0)
+        except ValueError:
+            c = 0
+        if best is None or p < best[0]:
+            best = (p, c if c > p else None)
+    return best or (None, None)
+
+
 def shop_items(key):
     out = []
     for p in json.load(open(f'raw/{key}.json')):
@@ -85,8 +107,10 @@ def shop_items(key):
             if m:
                 coll.append(m.group(1))
         fin = finishes(name, ty, ' '.join(x for x in tags if x.startswith(('finish:', 'type:')) or x in ('creme', 'shimmer', 'holographic', 'glitter', 'jelly', 'matte', 'neon')), desc if key != 'holotaco' else '')
+        pr, cp = shop_price(p['variants'])
         out.append(dict(n=name.strip(), d=desc, s=is_set, a=avail, u=p['handle'], co=coll, f=fin,
-                        src=p['images'][0]['src'], body=body))
+                        src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
+                        rt=bool(RETIRE.search(' '.join(tags) + ' ' + t))))
     return out
 
 
@@ -105,8 +129,17 @@ def ilnp_items():
         attrs = {a['name']: [t['name'] for t in a['terms']] for a in p.get('attributes', [])}
         desc = txt(p.get('short_description'))
         fin = finishes(p['name'], desc, ' '.join(attrs.get('Primary Effect', [])), ' '.join(attrs.get('Opacity', [])))
+        pz = p.get('prices') or {}
+        mu = 10 ** int(pz.get('currency_minor_unit', 2) or 2)
+        try:
+            pr = int(pz.get('price') or 0) / mu or None
+            rg = int(pz.get('regular_price') or 0) / mu
+        except ValueError:
+            pr, rg = None, 0
+        tagtxt = ' '.join(c for c in cats) + ' ' + ' '.join(t_['name'] for t_ in p.get('tags', []))
         out.append(dict(n=html.unescape(p['name']).strip(), d=desc, s=is_set, a=bool(p.get('is_in_stock')),
-                        u=p['slug'], co=[], f=fin, src=p['images'][0]['src'], body=p.get('description') or ''))
+                        u=p['slug'], co=[], f=fin, src=p['images'][0]['src'], body=p.get('description') or '',
+                        pr=pr, cp=rg if pr and rg > pr else None, rt=bool(RETIRE.search(tagtxt))))
     return out
 
 
@@ -175,6 +208,21 @@ def build(key):
         old = prev.pop(it['id'], {})
         r = dict(id=it['id'], n=it['n'], d=it['d'][:140], a=1 if it['a'] else 0, u=it['u'],
                  f=it['f'], co=it['co'], src=it['src'], first=old.get('first', TODAY), last=TODAY)
+        # price (USD), sale price, retiring tag; dates a shade came back in stock or sold out
+        if it.get('pr'):
+            r['pr'] = round(it['pr'], 2)
+        if it.get('cp'):
+            r['cp'] = round(it['cp'], 2)
+        if it.get('rt'):
+            r['rt'] = 1
+        if old and not old.get('a') and r['a']:
+            r['back'] = TODAY
+        elif old.get('back'):
+            r['back'] = old['back']
+        if old and old.get('a') and not r['a']:
+            r['off'] = TODAY
+        elif not r['a'] and old.get('off'):
+            r['off'] = old['off']
         if it['s']:
             r['s'] = 1
             r['m'] = it['m']
@@ -184,7 +232,10 @@ def build(key):
                 r[k] = old[k]
         res.append(r)
     for old in prev.values():  # no longer listed: keep, mark not for sale
+        if old.get('a'):
+            old['off'] = TODAY
         old['a'] = 0
+        old.pop('cp', None)
         res.append(old)
     # not polish: tools, removers, stickers, gift boxes
     res = [x for x in res if not re.search(r'remover|gift ?(box|card)|sticker|nail file|\bbrush\b', x['n'], re.I)]
