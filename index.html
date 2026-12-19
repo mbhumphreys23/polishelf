@@ -106,6 +106,7 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 #lbx figcaption{text-align:center;font-weight:700;font-size:18px}
 #lbx figcaption small{display:block;color:var(--soft);font-weight:500;font-size:14px}
 #lbxX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:26px;line-height:1;color:var(--ink)}
+#detail.overpk{z-index:12}
 </style>
 </head>
 <body>
@@ -1108,6 +1109,7 @@ addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth
   else if(!$('cpick').hidden)cpClose(true);
   else if(g.open&&!g.dataset.closing)closeDlg();
   else if(!$('menu').hidden)menuOpen(false);
+  else if(!d.hidden&&!d.dataset.closing&&d.classList.contains('overpk'))closeDetail();
   else if(!P.hidden&&!P.dataset.closing)pkPop();
   else if(!d.hidden&&!d.dataset.closing)closeDetail();
   else if(SCR)showScr(SCRUP&&SCR!==SCRUP?SCRUP:null);
@@ -1777,13 +1779,13 @@ function openDetail(id){
 function closeDetail(){
   const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
   if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto','unworn','queue'].includes(S.view))S.view='all';keep();render()}
-  document.body.style.overflow='';
+  document.body.style.overflow=$('detail').classList.contains('overpk')&&!$('picker').hidden?'hidden':'';
   const target=!COLL?null:$('grid').querySelector(`.lr[data-id="${CSS.escape(cur)}"]`);
   if(target){const r=target.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'});target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
   appFront();
   d.style.transformOrigin='50% '+(d.scrollTop+innerHeight*.45)+'px';
   const an=d.animate(UP_AWAY,{duration:reduce?1:DUR*.9,easing:EASE,fill:'forwards'});
-  an.onfinish=()=>{d.hidden=true;an.cancel();d.classList.remove('ready');delete d.dataset.closing;(target||lastFocus)?.focus?.({preventScroll:true})};
+  an.onfinish=()=>{d.hidden=true;if(d.classList.contains('overpk')&&$('dBack').dataset.t)$('dBack').innerHTML=$('dBack').dataset.t;d.classList.remove('overpk');an.cancel();d.classList.remove('ready');delete d.dataset.closing;(target||lastFocus)?.focus?.({preventScroll:true})};
 }
 $('dBack').onclick=closeDetail;
 $('detail').addEventListener('scroll',()=>$('detail').classList.toggle('scrolled',$('detail').scrollTop>30),{passive:true});
@@ -1917,14 +1919,14 @@ function drawShade(){
   $('shInfo').innerHTML=`<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own?x.own.name:tc(x.n))}</h2>${priceTag(x)}
 <div class="palrow"><div class="chip still"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url?` href="${esc(x.url)}"`:' hidden'}>Purchase</a><button class="addc" id="shAdd"${own?' disabled':''}>${own?'On your shelf ✓':'+ Add to collection'}</button>${own?'':(()=>{const on=WISH.some(w=>w.id===wishId(pk.key,x.id));return`<button class="wishb" id="shWish" aria-pressed="${on}">${on?'♥ On wishlist':'♡ Wishlist'}</button>`})()}</span></div>
 <div class="tags">${co.map(n=>`<span>From the ${esc(n)} collection</span>`).join('')}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${x.a?'':'<span>No longer sold</span>'}${own&&(x.own.qty||1)>1?`<span>${x.own.qty|0} bottles</span>`:''}</div>
-${pairsHTML(p,c,'div')}`;
+${pairsHTML(p,c,'button')}`;
   if(own&&!x.url)showBuy($('shBuy'),x.own,()=>pk.shade===x.id);
 }
 $('shHero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a)galStep($('shHero'),a.classList.contains('l')?-1:1)});
 async function addShade(m,brand,coll,i=0){const p=asPolish(m,brand);
   const now=Date.now()+i,order=Math.max(0,...all.map(q=>q.order||0))+1+i,id=(p.brand+'-'+p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+now.toString(36);
   await db.doc('polishes/'+id).set({name:p.name,brand:p.brand,color:p.color,finishes:p.finishes,finish:p.finishes[0],families:p.families,worn:[],qty:1,photo:null,img:p.img,img2:p.img2,coll:coll||p.coll,cat:p.cat,fav:false,order,added:now});return id}
-$('shInfo').addEventListener('click',async e=>{const wb=e.target.closest('#shWish');if(wb){if(!db)return;const d=catCache[pk.key],x=d?.byId[pk.shade];if(!x)return;const id=wishId(pk.key,x.id),on=WISH.some(w=>w.id===id);
+$('shInfo').addEventListener('click',async e=>{const sg=e.target.closest('.sug[data-id]');if(sg){$('detail').classList.add('overpk');openDetail(sg.dataset.id);const db0=$('dBack');db0.dataset.t??=db0.innerHTML;db0.innerHTML=db0.dataset.t.replace('My shelf',esc($('shName')?.textContent||'Back'));return}const wb=e.target.closest('#shWish');if(wb){if(!db)return;const d=catCache[pk.key],x=d?.byId[pk.shade];if(!x)return;const id=wishId(pk.key,x.id),on=WISH.some(w=>w.id===id);
     try{if(on){await db.doc('polishes/'+id).delete();toast(`Took ${tc(x.n)} off your wishlist.`)}else{const p=asPolish(x,d.brand);await db.doc('polishes/'+id).set({wish:true,name:p.name,brand:p.brand,bk:pk.key,cat:x.id,color:p.color,finishes:p.finishes,families:p.families,url:x.url||null,added:Date.now()});toast(`Added ${tc(x.n)} to your wishlist.`)}}catch(err){toast('Could not update the wishlist: '+(err?.message||err))}return}
   const b=e.target.closest('#shAdd');if(!b||b.disabled)return;
   if(!db){toast('The collection is not connected.');return}
