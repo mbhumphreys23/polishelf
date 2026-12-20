@@ -113,6 +113,7 @@ def shop_items(key):
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
                         rt=bool(RETIRE.search(' '.join(tags) + ' ' + t)),
                         tg=[x for x in tags if x.startswith('collection:')],
+                        rel=(p.get('created_at') or '')[:10],
                         cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco')))
     return out
 
@@ -230,6 +231,8 @@ def build(key):
             r['rt'] = 1
         if it.get('cl'):
             r['cl'] = 1
+        if it.get('rel'):  # date the shop first created the product, so re-listed old shades aren't called new
+            r['rel'] = it['rel']
         if old and not old.get('a') and r['a']:
             r['back'] = TODAY
         elif old.get('back'):
