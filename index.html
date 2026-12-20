@@ -400,7 +400,7 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
   </div>
   <div class="pks" id="pkNew" hidden>
     <div class="pktop"><button id="pkNewClose">← My shelf</button></div>
-    <div class="pkin"><h1>Shop updates</h1><p class="lead" id="newLead">Checking the shop lists…</p><div class="pkchips" id="newChips" role="group" aria-label="Show"></div><div id="newList"></div></div>
+    <div class="pkin"><h1>Shop updates</h1><p class="lead" id="newLead">Checking the shop lists…</p><div class="pkchips" id="newBrands" role="group" aria-label="Brand"></div><div class="pkchips" id="newChips" role="group" aria-label="Show"></div><div id="newList"></div></div>
   </div>
   <div class="pks" id="pkWish" hidden>
     <div class="pktop"><button id="pkWishClose">← My shelf</button></div>
@@ -968,7 +968,7 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .ukind{position:absolute;left:8px;bottom:8px;z-index:2;font:700 12px/1 Gabarito,system-ui,sans-serif;padding:6px 9px;border-radius:999px;background:var(--ink);color:var(--card);box-shadow:0 4px 10px -6px var(--sh)}
 .ukind.k-new{background:#6d4ee0;color:#fff}.ukind.k-back{background:#1f9d6b;color:#fff}.ukind.k-sale{background:var(--acc);color:#fff}.ukind.k-rt{background:#ffd45c;color:#241640}.ukind.k-off{background:#685b88;color:#fff}
 .ri .ph{position:relative}
-#newChips{margin:4px 0 6px}
+#newChips{margin:4px 0 6px}#newBrands:not(:empty){margin:8px 0 2px}
 </style>
 <script>
 {
@@ -1974,14 +1974,19 @@ $('wishList').onclick=async e=>{const c=e.target.closest('.card');if(!c||!c.data
 const wishId=(k,id)=>'wish-'+k+'-'+String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 // shades the shops added recently (each shade keeps the date it first showed up in a weekly check)
 const NEWDAYS=60;let newBusy=false;
-let UPC='all';
+let UPC='all',UPB='all';
 async function drawNew(){
   if(newBusy)return;newBusy=true;
-  try{const L=await loadUpdates(),keep=pk.key,cnt={all:L.length};L.forEach(u=>u.kinds.forEach(k=>cnt[k]=(cnt[k]||0)+1));
+  try{const L0=await loadUpdates(),keep=pk.key;
+    // brand picker: counts follow the kind chosen; brands A to Z
+    const kindOk=u=>UPC==='all'||u.kinds.includes(UPC),bc={};L0.filter(kindOk).forEach(u=>bc[u.brand]=(bc[u.brand]||0)+1);
+    const brands=Object.keys(bc).sort((a,b)=>a.localeCompare(b));if(UPB!=='all'&&!bc[UPB])UPB='all';
+    $('newBrands').innerHTML=brands.length>1?[['all','All brands',L0.filter(kindOk).length],...brands.map(b=>[b,b,bc[b]])].map(([k,l,n])=>`<button aria-pressed="${UPB===k}" data-b="${esc(k)}">${esc(l)}<b>${num(n)}</b></button>`).join(''):'';
+    const L=L0.filter(u=>UPB==='all'||u.brand===UPB),cnt={all:L.length};L.forEach(u=>u.kinds.forEach(k=>cnt[k]=(cnt[k]||0)+1));
     if(UPC!=='all'&&!cnt[UPC])UPC='all';
     $('newChips').innerHTML=[['all','Everything'],...UPK].filter(([k])=>cnt[k]).map(([k,l])=>`<button aria-pressed="${UPC===k}" data-c="${k}">${l}<b>${num(cnt[k])}</b></button>`).join('');
-    const sh=L.filter(u=>UPC==='all'||u.kinds.includes(UPC)),by={};sh.forEach(u=>(by[u.brand]??=[]).push(u));let h='';
-    for(const[brand,l]of Object.entries(by)){const k=l[0].k;pk.key=k;const own=all.filter(p=>p.brand===brand),mine=x=>own.find(p=>p.cat===x.id||nk(p.name)===nk(x.n));
+    const sh=L.filter(kindOk),by={};sh.forEach(u=>(by[u.brand]??=[]).push(u));let h='';
+    for(const[brand,l]of Object.entries(by).sort((a,b)=>a[0].localeCompare(b[0]))){const k=l[0].k;pk.key=k;const own=all.filter(p=>p.brand===brand),mine=x=>own.find(p=>p.cat===x.id||nk(p.name)===nk(x.n));
       h+=`<h2>${esc(brand)}<small>${l.length}</small></h2><div class="newgrid">${l.map(({x,kinds},i)=>{const ks=UPC==='all'?kinds:[UPC,...kinds.filter(z=>z!==UPC)];const o=mine(x),p=o||asPolish(x,brand);return`<button class="card" data-k="${esc(k)}" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}, ${esc(UPL[ks[0]])}${o?', on your shelf':''}"><div class="th">${o?art(o,'nw'+k+i):cpic(x,brand,'nw'+k+i)}<span class="ukind k-${ks[0]}">${esc(UPL[ks[0]])}</span>${o?'<span class="bdg own">On your shelf</span>':''}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(tc(x.n))}</span></div><div class="cb">${esc(updLine(x,ks))}</div></div></button>`}).join('')}</div>`}
     pk.key=keep;
     $('newList').innerHTML=h;watchPics($('newList'));
@@ -1989,6 +1994,7 @@ async function drawNew(){
   }catch(e){$('newLead').textContent='Could not check the shop lists: '+(e?.message||e)}
   newBusy=false}
 $('newChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;UPC=b.dataset.c;drawNew();$('pkNew').scrollTop=0};
+$('newBrands').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;UPB=b.dataset.b;drawNew();$('pkNew').scrollTop=0};
 $('newList').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const d=catCache[c.dataset.k];if(!d)return;
   pk={key:c.dataset.k,chip:'all',q:'',set:null,shade:c.dataset.i};$('pkShadeBack').textContent='← Shop updates';drawShade();pkGo('pkShade')};
 // back to top inside a brand's shop list
