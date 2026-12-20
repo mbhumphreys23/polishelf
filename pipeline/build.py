@@ -90,6 +90,11 @@ def shop_items(key):
                 continue
             is_set = bool(SETWORD.search(t))
         name, desc, coll = t, txt(body)[:160], []
+        if key == 'mooncat' and is_set and re.match(r"^(lacquer set|collector'?s boxed set)$", name, re.I):
+            # collab sets are titled just "Lacquer Set"; the collab name is in the handle (death-note-lacquer-set)
+            m = re.match(r'^(.+?)-(lacquer-set|collectors-boxed-set)$', p['handle'])
+            if m:
+                name = m.group(1).replace('-', ' ').title() + ' ' + name
         if key == 'maniology':
             m = re.match(r'^([^:]{3,40}):\s*(.+)$', name)
             if m:
@@ -113,7 +118,8 @@ def shop_items(key):
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
                         rt=bool(RETIRE.search(' '.join(tags) + ' ' + t)),
                         tg=[x for x in tags if x.startswith('collection:')],
-                        rel=(p.get('created_at') or '')[:10],
+                        rel=(p.get('published_at') or p.get('created_at') or '')[:10],
+                        cr=(p.get('created_at') or '')[:10],
                         cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco')))
     return out
 
@@ -212,6 +218,7 @@ def build(key):
         cname = re.sub(r'\s*\b(collection set|set|collection|bundle|duo|trio)\b\s*$', '', it['n'], flags=re.I).strip()
         cname = re.sub(r'^(the|\d+[- ]piece)\s+', '', cname, flags=re.I)
         cname = re.sub(r'\s+(stamping\s+)?polish(es)?$', '', cname, flags=re.I).strip() or it['n']
+        cname = re.sub(r"\s+(lacquer|collector'?s boxed)$", '', cname, flags=re.I).strip() or cname
         it['cn'] = cname
         if re.search(r'collection|\bset\b', it['n'], re.I) and not re.search(r'best ?seller|mystery|essentials|starter|sampler|advent', it['n'], re.I):
             for m in it['m']:
@@ -231,8 +238,10 @@ def build(key):
             r['rt'] = 1
         if it.get('cl'):
             r['cl'] = 1
-        if it.get('rel'):  # date the shop first created the product, so re-listed old shades aren't called new
+        if it.get('rel'):  # shop's release (published) and created dates: re-listed old shades aren't called new
             r['rel'] = it['rel']
+        if it.get('cr'):
+            r['cr'] = it['cr']
         if old and not old.get('a') and r['a']:
             r['back'] = TODAY
         elif old.get('back'):

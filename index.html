@@ -1252,7 +1252,7 @@ let NEWS=null,newsBusy=false;
 const UPK=[['new','New'],['back','Back in stock'],['sale','On sale'],['rt','Retiring'],['off','Sold out']];
 const UPL=Object.fromEntries(UPK);
 function updKinds(x,base,cut){const k=[];if(x.s)return k;
-  if(x.first&&x.first>base&&x.first>=cut&&(!x.rel||x.rel>=cut))k.push('new');
+  if(x.cr?(x.rel>=cut&&x.cr>=new Date(Date.now()-180*864e5).toISOString().slice(0,10)):(x.first&&x.first>base&&x.first>=cut))k.push('new');
   if(x.a&&x.back&&x.back>=cut)k.push('back');
   if(x.a&&x.cp)k.push('sale');
   if(x.a&&x.rt)k.push('rt');
