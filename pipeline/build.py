@@ -73,9 +73,10 @@ def shop_items(key):
             elif ty in ('', 'Nail Care', 'Nail Art', 'Base Coat') or 'top coat' in t.lower() or 'gift card' in t.lower():
                 continue
         elif key == 'holotaco':
-            if ty != 'Nail Polish':
+            # toppers (Unicorn Skin, Flakie/Scattered/Linear Holo Taco) are typed Top Coat; base coats are kept too
+            if ty not in ('Nail Polish', 'Top Coat', 'Base Coat'):
                 continue
-            is_set = 'bundle:product' in tags or 'product-bundle' in tags or bool(SETWORD.search(t))
+            is_set = 'bundle:product' in tags or 'product-bundle' in tags or 'bundles-sets' in tags or bool(SETWORD.search(t))
         elif key == 'mooncat':
             if ty.lower() not in ('nail polishes', 'nail polish'):
                 continue
@@ -110,7 +111,9 @@ def shop_items(key):
         pr, cp = shop_price(p['variants'])
         out.append(dict(n=name.strip(), d=desc, s=is_set, a=avail, u=p['handle'], co=coll, f=fin,
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
-                        rt=bool(RETIRE.search(' '.join(tags) + ' ' + t))))
+                        rt=bool(RETIRE.search(' '.join(tags) + ' ' + t)),
+                        tg=[x for x in tags if x.startswith('collection:')],
+                        cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco')))
     return out
 
 
@@ -185,6 +188,16 @@ def build(key):
     for it in items:
         if it['s']:
             it['m'] = members(it, singles)
+            if len(it['m']) < 2 and it.get('tg'):
+                # set text names no shades: use the singles sharing its most specific collection tag
+                sg = [x for x in items if not x['s']]
+                best = None
+                for tg in it['tg']:
+                    ms = [x['id'] for x in sg if tg in x.get('tg', ())]
+                    if 2 <= len(ms) <= 12 and (best is None or len(ms) < len(best)):
+                        best = ms
+                if best:
+                    it['m'] = best
             m = re.search(r'\b(duo|trio)\b|(\d+)[- ]piece', it['n'], re.I)
             if m:
                 cap = {'duo': 2, 'trio': 3}.get((m.group(1) or '').lower()) or int(m.group(2))
@@ -215,6 +228,8 @@ def build(key):
             r['cp'] = round(it['cp'], 2)
         if it.get('rt'):
             r['rt'] = 1
+        if it.get('cl'):
+            r['cl'] = 1
         if old and not old.get('a') and r['a']:
             r['back'] = TODAY
         elif old.get('back'):
@@ -240,7 +255,7 @@ def build(key):
     # not polish: tools, removers, stickers, gift boxes
     res = [x for x in res if not re.search(r'remover|gift ?(box|card)|sticker|nail file|\bbrush\b', x['n'], re.I)]
     for x in res:
-        if not x.get('s') and re.search(r'base ?coat|top ?coat|ridge fill|smoothing base', x['n'], re.I):
+        if not x.get('s') and (x.pop('cl', 0) or re.search(r'base ?coat|top ?coat|ridge fill|smoothing base', x['n'], re.I)):
             x['f'] = ['base']
     res.sort(key=lambda x: (x.get('s', 0), x['n'].lower()))
     json.dump(dict(brand=BRANDS[key], key=key, updated=TODAY, items=res),
