@@ -1257,8 +1257,8 @@ function updKinds(x,base,cut){const k=[];if(x.s)return k;
   if(x.a&&x.cp)k.push('sale');
   if(x.a&&x.rt)k.push('rt');
   if(!x.a&&x.off&&x.off>=cut)k.push('off');return k}
-const updDate=(x,kinds)=>kinds[0]==='new'?x.first:kinds[0]==='back'?x.back:kinds[0]==='off'?x.off:'';
-const updLine=(x,kinds)=>{const k=kinds[0];return k==='new'?'New '+fmtD(x.first):k==='back'?'Back '+fmtD(x.back):k==='sale'?`On sale ${money(x.pr)}, was ${money(x.cp)}`:k==='rt'?'Retiring, last chance':'Sold out '+fmtD(x.off)};
+const updDate=(x,kinds)=>kinds[0]==='new'?(x.cr?x.rel:x.first):kinds[0]==='back'?x.back:kinds[0]==='off'?x.off:'';
+const updLine=(x,kinds)=>{const k=kinds[0];return k==='new'?'New '+fmtD(x.cr?x.rel:x.first):k==='back'?'Back '+fmtD(x.back):k==='sale'?`On sale ${money(x.pr)}, was ${money(x.cp)}`:k==='rt'?'Retiring, last chance':'Sold out '+fmtD(x.off)};
 async function loadUpdates(){const out=[];const idx=await loadIndex(),cut=new Date(Date.now()-NEWDAYS*864e5).toISOString().slice(0,10);
   for(const b of idx){let d;try{d=await loadCat(b.key)}catch{continue}
     const base=d.items.reduce((m,x)=>x.first&&x.first<m?x.first:m,'9999');
@@ -1287,7 +1287,7 @@ function drawHome(){
   const r=seed(today()),dust=all.map(p=>[lastWorn(p)?daysSince(lastWorn(p)):1e5,r(),p]).filter(a=>a[0]>=45).sort((a,b)=>(b[0]>=1e5)-(a[0]>=1e5)||a[1]-b[1]).map(a=>a[2]);
   h+=rail('rDust','Gathering dust',`<button disabled style="cursor:default;color:var(--soft);font-weight:500">${num(dust.length)} waiting</button>`,dust.slice(0,14).map((p,i)=>railItem(p,lastWorn(p)?'Since '+fmtD(lastWorn(p)):'Never worn','rd'+i,1)).join('')||'<p class="empty">You have worn everything lately. Nice.</p>');
   let nh='';
-  if(NEWS)nh=NEWS.slice(0,14).map(({k,brand,x,kinds},i)=>{const t=shopTile(k,brand,x,'rn'+i);return`<button class="ri" data-k="${esc(k)}" data-i="${esc(x.id)}" aria-label="${esc(tc(x.n))}, ${esc(brand)}"><div class="ph full" style="background:var(--well)">${t.h}<span class="ukind k-${kinds[0]}">${esc(UPL[kinds[0]])}</span></div><b>${esc(tc(x.n))}</b><small>${t.own?'On your shelf':esc(brand)}</small></button>`}).join('')||'<p class="empty">No changes in the shops lately. Shop lists are checked every Monday.</p>';
+  if(NEWS)nh=NEWS.slice(0,14).map(({k,brand,x,kinds},i)=>{const t=shopTile(k,brand,x,'rn'+i);return`<button class="ri" data-k="${esc(k)}" data-i="${esc(x.id)}" aria-label="${esc(tc(x.n))}, ${esc(brand)}"><div class="ph full" style="background:var(--well)">${t.h}<span class="ukind k-${kinds[0]}">${esc(UPL[kinds[0]])}</span></div><b>${esc(tc(x.n))}</b><small>${t.own?'On your shelf':esc(brand)}</small></button>`}).join('')||'<p class="empty">No changes in the shops lately. Shop lists are checked every night.</p>';
   else{nh='<p class="empty">Checking the shops…</p>';loadNews()}
   h+=rail('rNew','Shop updates','<button data-go="newp">See all</button>',nh);
   $('home').innerHTML=h;watchPics($('home'));
@@ -1528,7 +1528,7 @@ async function loadAlerts(){if(alertsBusy)return;alertsBusy=true;const cats=awai
 function drawAlerts(){if(!ALERTS){$('scr').innerHTML='<p class="lead">Checking the shop lists…</p>';loadAlerts();return}
   const row=(a,i)=>{const t=a.p?{h:art(a.p,'al'+i)}:shopTile(a.k,a.brand,a.x,'al'+i);return`<button class="arow" data-k="${esc(a.k)}" data-i="${esc(a.x.id)}"><span class="ath">${t.h}</span><span class="ad"><b>${esc(a.p?a.p.name:tc(a.x.n))}</b><small>${esc(a.brand)}${a.x.pr?', '+money(a.x.pr):''}</small><span class="badge ${a.t}">${esc(a.why)}</span></span>${CHEV}</button>`};
   const w=ALERTS.filter(a=>a.g==='wish'),o=ALERTS.filter(a=>a.g==='own');
-  $('scr').innerHTML=`<p class="lead">Sales, restocks and retirements for shades on your wishlist, checked every Monday with the shop lists. Favorites and Up next polishes that are retiring show up too.</p>`
+  $('scr').innerHTML=`<p class="lead">Sales, restocks and retirements for shades on your wishlist, checked every night with the shop lists. Favorites and Up next polishes that are retiring show up too.</p>`
    +`<div class="alist"><h3>Your wishlist</h3>${w.length?w.map(row).join(''):`<p class="empty">${WISH.length?'Nothing new for your wishlist this week.':'Your wishlist is empty. Tap ♡ Wishlist on a shop shade to watch it here.'}</p>`}</div>`
    +(o.length?`<div class="alist"><h3>From your shelf</h3>${o.map((a,i)=>row(a,i+100)).join('')}</div>`:'');watchPics($('scr'))}
 
@@ -1990,7 +1990,7 @@ async function drawNew(){
       h+=`<h2>${esc(brand)}<small>${l.length}</small></h2><div class="newgrid">${l.map(({x,kinds},i)=>{const ks=UPC==='all'?kinds:[UPC,...kinds.filter(z=>z!==UPC)];const o=mine(x),p=o||asPolish(x,brand);return`<button class="card" data-k="${esc(k)}" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}, ${esc(UPL[ks[0]])}${o?', on your shelf':''}"><div class="th">${o?art(o,'nw'+k+i):cpic(x,brand,'nw'+k+i)}<span class="ukind k-${ks[0]}">${esc(UPL[ks[0]])}</span>${o?'<span class="bdg own">On your shelf</span>':''}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(tc(x.n))}</span></div><div class="cb">${esc(updLine(x,ks))}</div></div></button>`}).join('')}</div>`}
     pk.key=keep;
     $('newList').innerHTML=h;watchPics($('newList'));
-    $('newLead').textContent=L.length?`What changed in your brands' shops: new shades and restocks from the last ${NEWDAYS} days, plus sales and retiring shades now. The shop lists are checked every Monday.`:'No changes in the shops lately. The shop lists are checked every Monday, and new shades, sales and restocks show up here.';
+    $('newLead').textContent=L.length?`What changed in your brands' shops: new shades and restocks from the last ${NEWDAYS} days, plus sales and retiring shades now. The shop lists are checked every night.`:'No changes in the shops lately. The shop lists are checked every night, and new shades, sales and restocks show up here.';
   }catch(e){$('newLead').textContent='Could not check the shop lists: '+(e?.message||e)}
   newBusy=false}
 $('newChips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;UPC=b.dataset.c;drawNew();$('pkNew').scrollTop=0};
