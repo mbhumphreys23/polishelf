@@ -31,7 +31,8 @@ const IDB = (() => {
     vals: () => tx('readonly', s => s.getAll()),
   };
 })();
-// your collection lives on the phone (localStorage); the first visit copies it from polishes.json
+// your collection lives on the phone (localStorage); the first visit copies it from polishes.json,
+// or starts with nothing when the app was opened with ?start=empty (EMPTY, set in index.html)
 const LocalDB = (() => {
   const K = 'polishelf-polishes';
   let docs = {},
@@ -94,6 +95,16 @@ const LocalDB = (() => {
       try {
         localStorage.setItem('varnish-vault-tour', 'todo'); // a brand new phone: show the intro tour (js/guide.js)
       } catch {}
+    if (!raw && EMPTY) {
+      try {
+        write();
+        // remember it, and skip the one-time fixes meant for the starting list (js/start.js)
+        ['varnish-vault-empty', 'varnish-vault-specs-1', 'varnish-vault-own-1'].forEach(k => localStorage.setItem(k, '1'));
+      } catch (e) {
+        console.log('empty start', e);
+      }
+      return;
+    }
     try {
       const r = await fetch('polishes.json', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);

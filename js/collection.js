@@ -63,6 +63,12 @@ function list() {
 let shown = [];
 const num = n => n.toLocaleString();
 let DIRTY = false; // something changed while a polish or shop screen covered this one: redraw when it closes
+// shown on Home and in the collection while there are no polishes
+const noneYet = () =>
+  LocalDB.failed()
+    ? 'Could not load your collection. Check your connection and open the app again.'
+    : 'No polishes yet. Pick a brand, tap your shade, and it lands here.<br><button data-first>Add your first polish</button>';
+const addFirst = e => !!e.target.closest('[data-first]') && ($('tabbar').querySelector('[data-t="add"]').click(), true);
 function render() {
   DIRTY = false;
   if (!$('menu').hidden) drawMenu();
@@ -88,7 +94,7 @@ function render() {
   shown = list();
   if (S.view === 'drawers') shown = drawerSort(shown);
   $('count').textContent = !all.length
-    ? $('count').textContent
+    ? ''
     : `${(VIEWS.find(v => v[0] === S.view) || VIEWS[0])[1]}${S.group !== 'All' ? ': ' + ((groups().find(g => g.k === S.group) || {}).l || S.group) : ''}, ${fixedSort() ? (S.view === 'used' ? 'last used first' : 'newest first') : 'sorted by ' + SORTS.find(x => x[0] === S.sort)[1].toLowerCase()}.` +
       (shown.length !== all.length ? ` Showing ${num(shown.length)} of ${num(all.length)}.` : '');
   $('hTitle').textContent = SCR ? SCRT[SCR] : COLL ? 'Collection' : 'My Vault';
@@ -112,7 +118,8 @@ function render() {
   else if (!COLL) drawHome();
   tabSync();
   if (COLL && !SCR) listDraw();
-  $('status').hidden = !!shown.length || !all.length;
+  $('status').hidden = !!shown.length;
+  if (!all.length) setHTML($('status'), noneYet());
   if (COLL && !SCR) requestAnimationFrame(arrows);
   if (all.length && !shown.length)
     setHTML(
@@ -132,6 +139,7 @@ function render() {
 }
 const wideView = () => S.group !== 'All' || !['all', 'brands', 'palettes', 'finishes', 'drawers'].includes(S.view);
 $('status').onclick = e => {
+  if (addFirst(e)) return;
   if (!e.target.closest('[data-clear]')) return;
   if (wideView()) {
     S.view = 'all';

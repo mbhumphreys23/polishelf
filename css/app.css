@@ -876,7 +876,8 @@ body.scr #ixRail {
   margin-top: 3px;
   padding-left: 18px;
 }
-#status {
+#status,
+#home .none {
   padding: 80px 24px;
   text-align: center;
   color: var(--soft);
@@ -2323,7 +2324,8 @@ body.scr #topBtn {
 .card.hit .th {
   outline: 0;
 }
-#status {
+#status,
+#home .none {
   font-weight: 500;
 }
 /* polish screen */
@@ -5033,7 +5035,8 @@ body.scr #vbar {
   margin: 8px 0 2px;
 }
 /* "Clear the search" and "Try again" buttons on an empty screen */
-#status button {
+#status button,
+#home .none button {
   margin: 14px 6px 0;
   min-height: 44px;
   padding: 0 18px;
