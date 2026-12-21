@@ -277,6 +277,10 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 .addc:disabled{background:var(--card);border-color:transparent;color:var(--soft);cursor:default}
 .chip.still{cursor:default}
 .buys{display:flex;gap:10px;flex-wrap:wrap}
+/* polish screen: Purchase sits right of the name, Check color beside the palette chip */
+.nmrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:6px 0 18px}.info .nmrow h2{flex:1 1 min-content;max-width:100%;margin:0;overflow-wrap:break-word}.nmrow .buy{flex:none}
+.chk{padding:10px 18px;min-height:0;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:700 15px var(--fb),system-ui,sans-serif;white-space:nowrap}
+.chk:hover{border-color:var(--ink)}
 .chip small{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}
 .worn{background:var(--card);border-radius:14px;padding:18px;margin:-8px 0 30px}
 .worn h4{margin:0 0 4px;font:500 21px/1.15 var(--fh),Georgia,serif}
@@ -1417,7 +1421,7 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
 
 // ----- explore screens -----
 const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',themes:'Themes',help:'Help',explore:'Explore'};
-const APPV='57';  // keep in step with VERSION in sw.js
+const APPV='58';  // keep in step with VERSION in sw.js
 const SUBOF={themes:'settings',help:'settings'};
 let SCR=null,SCRUP=null;
 // going back always lands where you left off: each screen remembers how far down you were
@@ -2260,10 +2264,10 @@ function fillDetail(p){
   $('detail').style.setProperty('--pc',c);
   const two=pic2(p);
   $('hero').innerHTML=gallery(two?[art(p,'h'),two]:[art(p,'h')])+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);galLoop($('hero'));
-  $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
-<div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
+  $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><div class="nmrow"><h2 id="dName">${esc(p.name)}</h2><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
+<div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><button class="chk" id="aCheck"${hasPic(p)?'':' hidden'}>Check color</button></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
-<div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aQueue" class="${p.queue?'on':''}" aria-pressed="${!!p.queue}">${p.queue?'✓ Up next':'+ Up next'}</button><button id="aEdit">Edit</button><button id="aPhoto">Change photo</button><button id="aCheck"${hasPic(p)?'':' hidden'}>Check color</button></div>
+<div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aQueue" class="${p.queue?'on':''}" aria-pressed="${!!p.queue}">${p.queue?'✓ Up next':'+ Up next'}</button><button id="aEdit">Edit</button><button id="aPhoto">Change photo</button></div>
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
 ${detailExtras(p)}${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
