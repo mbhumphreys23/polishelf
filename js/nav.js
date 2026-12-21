@@ -128,7 +128,8 @@ function closeTop(pop) {
   const g = $('dlg'),
     d = $('detail'),
     P = $('picker');
-  if (TRY?.on()) {
+  if (tourOn()) tourClose(true);
+  else if (TRY?.on()) {
     if (!pop) return false;
     TRY.pop();
   } // it looks after the Escape key itself

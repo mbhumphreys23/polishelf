@@ -292,6 +292,7 @@ photosReady.then(() =>
     else render();
     if (all.length) {
       navRestore();
+      tourFirst();
       fixPhotos();
       fixOwn().catch(e => console.log('own fix', e));
       fixSpecs().catch(e => console.log('spec fix', e));
@@ -330,6 +331,7 @@ function newDay() {
 let newer = false,
   touched = false;
 const midway = () =>
+  tourOn() ||
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||

@@ -13,9 +13,10 @@ const SCRT = {
   settings: 'Settings',
   themes: 'Themes',
   help: 'Help',
+  about: 'About',
   explore: 'Explore',
 };
-const SUBOF = { themes: 'settings', help: 'settings' };
+const SUBOF = { themes: 'settings', help: 'settings', about: 'settings' };
 let SCR = null,
   SCRUP = null;
 // going back always lands where you left off: each screen remembers how far down you were
@@ -85,6 +86,7 @@ function drawScr() {
     settings: drawSettings,
     themes: drawThemes,
     help: drawHelp,
+    about: drawAbout,
     explore: drawExplore,
   })[SCR]();
 }

@@ -389,7 +389,7 @@ const lastBackup = () => {
   return d && /^\d{4}-\d\d-\d\d$/.test(d) ? `Last backup: ${ago(d)}.` : 'You haven’t saved one from this version yet.';
 };
 function drawSettings() {
-  scrHTML(`<div class="set"><div class="sec"><div class="srows"><button data-sub="themes"><span><b>Themes</b><small>${esc(TH.id === 'custom' ? 'Your own colors' : (THEMES.find(t => t[0] === TH.id) || THEMES[0])[1])}</small></span>${CHEV}</button><button data-sub="help"><span><b>Help</b><small>Report a problem or ask for something new</small></span>${CHEV}</button></div></div>
+  scrHTML(`<div class="set"><div class="sec"><div class="srows"><button data-sub="themes"><span><b>Themes</b><small>${esc(TH.id === 'custom' ? 'Your own colors' : (THEMES.find(t => t[0] === TH.id) || THEMES[0])[1])}</small></span>${CHEV}</button><button data-sub="about"><span><b>About</b><small>What everything does and how to use it</small></span>${CHEV}</button><button data-tourstart><span><b>Take the tour</b><small>A quick look around the app</small></span>${CHEV}</button><button data-sub="help"><span><b>Help</b><small>Report a problem or ask for something new</small></span>${CHEV}</button></div></div>
   <div class="sec"><h3>Hand photos</h3><p>When a shop shows the polish on more than one hand, use hands with this skin tone. Mooncat has both for most shades.</p><div class="modes" role="group" aria-label="Hand photos">${[
     ['', 'As they come'],
     ['l', 'Light skin'],
