@@ -68,7 +68,7 @@ const SPEC=['#ff5a5a','#ffb03b','#fff04a','#5cf08a','#46d5ff','#6f7bff','#d766ff
 // ---------- paint taken from a photo ----------
 // p.paint = {s: which photo, x, y: middle of the circle, r: its size, n: half a nail's width in that photo}; x and y are shares of the photo's
 // width and height, r and n of its short side. Copies of the circle
-// cover the nail and nothing goes on top of them: no shade, shine or outline (Matt's rule).
+// cover the nail. No streaks, outlines or added sparkle go on top (Matt's rule), only the slight curve in rounded().
 const TILES=new Map(),TW=450,TH=750,UN=3;  // a sheet of paint, 150 x 250 card units
 const shot=new Map();
 const photoOf=s=>{if(!shot.has(s)){const u=A.psrc(s);if(!u)return Promise.reject(new Error('no photo'));if(shot.size>5)shot.delete(shot.keys().next().value);const i=new Image();i.src=u;shot.set(s,i.decode().then(()=>i,e=>{shot.delete(s);throw e}))}return shot.get(s)};
@@ -97,6 +97,21 @@ function sparkOnly(t){if(t.top)return t.top;const c=document.createElement('canv
 // the paint for a polish, or null while its photo loads (or when that photo is gone: then it is painted the usual way)
 function realPaint(p){const q=p?.paint;if(!q)return null;const k=JSON.stringify(q),t=TILES.get(k);if(t)return t.S?t:null;if(t===undefined){TILES.set(k,0);photoOf(q.s).then(i=>{TILES.set(k,makePaint(i,q)||{});if(TILES.size>24)TILES.delete(TILES.keys().next().value);if(top()==='paint'&&hand){compose();paint()}},()=>{TILES.set(k,{});setTimeout(()=>TILES.delete(k),15000)})}return null}
 function photoCoat(x,t,r,H,over){const k=Math.max(1,(H+8)*UN/TH),w=TW/UN*k,h=TH/UN*k;x.imageSmoothingQuality='high';x.drawImage(over?sparkOnly(t):t.S,-r()*(w-100),-r()*(h-H),w,h)}
+// a real nail bends down at both sides: there the paint is seen at an angle, so it looks squeezed and catches less light. Done with the sums for a
+// lit curved surface instead of drawn shadows, and the light comes from the same side of the photo for every nail, however it is turned.
+// draw(x) paints the flat card (100 x H); half(v) is half the nail's width at that height; turn is how far the nail is turned in the photo.
+const BEND={side:.8,long:.3,shade:.8,glow:.09};
+function rounded(draw,H,px,half,turn){const W=Math.max(24,Math.round(100*px)),h=Math.max(24,Math.round(H*px)),mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=h;return c},a=mk(),b=mk(),x=a.getContext('2d'),y=b.getContext('2d',{willReadFrequently:true});
+  x.scale(W/100,h/H);draw(x);const B=BEND.side,m=Math.asin(B),src=i=>(Math.asin(clamp(i/W*2-1,-1,1)*B)/m+1)/2*W;
+  for(let i=0;i<W;i++){const p=src(i);y.drawImage(a,p,0,Math.max(.01,src(i+1)-p),h,i,0,1,h)}
+  const D=y.getImageData(0,0,W,h),d=D.data,c=Math.cos(turn),n=Math.sin(turn),l=[-.3,-.34,.89],lx=l[0]*c+l[1]*n,ly=-l[0]*n+l[1]*c,q=Math.hypot(lx,ly,l[2]+1),hx=lx/q,hy=ly/q,hz=(l[2]+1)/q,r=seed('nail'+W);
+  for(let j=0;j<h;j++){const v=(j+.5)/h*2-1,w=half((j+.5)/h);for(let i=0;i<W;i++){const o=(j*W+i)*4;if(!d[o+3])continue;
+    const nx=clamp(((i+.5)/W*2-1)/w,-1,1)*B,ny=v*BEND.long,nz=Math.sqrt(Math.max(.05,1-nx*nx-ny*ny)),lit=1+((nx*lx+ny*ly+nz*l[2])/l[2]-1)*BEND.shade,sh=Math.pow(Math.max(0,nx*hx+ny*hy+nz*hz),14)*BEND.glow,g=r()-.5;
+    for(let k=0;k<3;k++){const e=d[o+k]*Math.min(1.12,lit);d[o+k]=e+(255-e)*sh+g}}}
+  y.putImageData(D,0,0);return b}
+// half the width of an outline at a height (0 tip, 1 cuticle), as a share of its widest part; the ends keep most of it, because a tip is cut, not bent
+function halfWidth(segs,[u0,u1,v0,v1]){const N=40,R=new Float32Array(N+1);for(const[p,q,r,s]of segs)for(let t=0;t<1;t+=.02){const m=1-t,f=i=>m*m*m*p[i]+3*m*m*t*q[i]+3*m*t*t*r[i]+t*t*t*s[i],j=Math.round((f(1)-v0)/(v1-v0)*N);if(j>=0&&j<=N)R[j]=Math.max(R[j],Math.abs(f(0)-(u0+u1)/2)/((u1-u0)/2))}
+  for(let j=1;j<=N;j++)if(!R[j])R[j]=R[j-1];return v=>{const z=clamp(v,0,1)*N,j=Math.min(N-1,z|0);return Math.max(.8,lerp(R[j],R[j+1],z-j))}}
 // one coat of a polish on a card 100 wide and H tall (tip at the top). Finer than the Designs painter, because here it sits on a real photo.
 // Colors come from the same reading of the polish's own photos: body tones (dark, middle, light) and the sparkle in it.
 function coat(x,p,r,H,over){const pt=realPaint(p);if(pt){photoCoat(x,pt,r,H,over);return}
@@ -157,8 +172,9 @@ function nailLayer(n,i){const b=P(n.b),t=P(n.t);if(!b&&!t)return null;
   const bx=Math.floor(Math.min(...xs))-3,by=Math.floor(Math.min(...ys))-3,bw=Math.ceil(Math.max(...xs))+3-bx,bh=Math.ceil(Math.max(...ys))+3-by;
   const mk=()=>{const c=document.createElement('canvas');c.width=bw;c.height=bh;return c},c=mk(),x=c.getContext('2d');
   const S=(u1-u0)/100,H=(v1-v0)/S;x.save();x.translate(n.x-bx,n.y-by);x.rotate(n.r);x.translate(u0,v0);x.scale(S,S);
-  if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,!!b||!realPaint(t));x.restore();
-  const raw=!!realPaint(b||t),path=nailPath(n);  // paint picked from a photo gets no shade, shine or outline
+  const raw=!!realPaint(b||t),path=nailPath(n),flat=x=>{if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,!!b||!realPaint(t))};
+  // paint picked from a photo only gets the curve of a nail; the usual paint gets the shade, shine and edge below
+  if(raw){x.imageSmoothingQuality='high';x.drawImage(rounded(flat,H,Math.min(4,S*1.25),halfWidth(segs,[u0,u1,v0,v1]),n.r),0,0,100,H)}else flat(x);x.restore();
   x.globalAlpha=1;x.imageSmoothingQuality='high';if(!raw){x.globalCompositeOperation='source-atop';
   if(expo<1){x.fillStyle=`rgba(0,0,0,${1-expo})`;x.fillRect(0,0,bw,bh)}
   const li=light(n,bx,by,bw,bh),matte=b&&fins(b).includes('matte')&&!t;
@@ -358,7 +374,7 @@ function pkDraw(){if(top()!=='pick'||!PK.p)return;const q=PK.im&&PK.q,d=$('tyPkD
   d.hidden=!q;$('tyPkZ').disabled=!q;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,156);const t=q?makePaint(PK.im,q):null;$('tyPkU').disabled=!t;c.style.opacity=t?1:.25;
   const n={x:60,y:78,r:0,...newNail({w:96,l:144},'round')},path=nailPath(n);
   if(q){const b=pkBox(),D=2*q.r*Math.min(b.w,b.h);d.style.left=b.ox+q.x*b.w+'px';d.style.top=b.oy+q.y*b.h+'px';d.style.width=d.style.height=Math.max(12,D)+'px';$('tyPkZ').value=q.r*100}
-  x.save();x.clip(path);if(t){x.translate(12,6);x.scale(.96,.96);photoCoat(x,t,seed(PK.p.id),150,false)}else{x.fillStyle='#999';x.fillRect(0,0,120,156)}x.restore()}
+  x.save();x.clip(path);if(t){x.translate(12,6);x.scale(.96,.96);const g=curve(n.p,n.k,n.w,n.l);x.drawImage(rounded(y=>photoCoat(y,t,seed(PK.p.id),150,false),150,2,halfWidth(g,extents(g)),0),0,0,100,150)}else{x.fillStyle='#999';x.fillRect(0,0,120,156)}x.restore()}
 {const b=$('tyPkB');let on=null,at0=null;
   const uv=e=>{const a=pkBox();return[(e.clientX-a.l)/a.w,(e.clientY-a.t)/a.h,a]};
   b.addEventListener('pointerdown',e=>{if(!PK.im||on!=null||e.button>0)return;on=e.pointerId;try{b.setPointerCapture(on)}catch{}const[u,v,a]=uv(e),q=PK.q;
