@@ -236,6 +236,25 @@ async function fixSpecs() {
   if (n) LocalDB.replace(docs);
   if (first) localStorage.setItem(SPECK, '1');
 }
+// once: colors changed by hand before `own` existed (Check color, the edit form) are the ones that differ from the starting list
+let ownDone = false;
+const OWNK = 'varnish-vault-own-1';
+async function fixOwn() {
+  if (ownDone || localStorage.getItem(OWNK)) return;
+  ownDone = true;
+  const r = await fetch('polishes.json', { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status);
+  const first = Object.fromEntries((await r.json()).map(p => [p.id, okHex(p.color).toLowerCase()])),
+    docs = { ...LocalDB.all() };
+  let n = 0;
+  for (const [id, p] of Object.entries(docs))
+    if (p && first[id] && !p.own && !p.photo && okHex(p.color).toLowerCase() !== first[id]) {
+      docs[id] = { ...p, own: true };
+      n++;
+    }
+  if (n) LocalDB.replace(docs);
+  localStorage.setItem(OWNK, '1');
+}
 function fixPhotos() {
   if (fixDone) return;
   fixDone = true;
@@ -274,6 +293,7 @@ photosReady.then(() =>
     if (all.length) {
       navRestore();
       fixPhotos();
+      fixOwn().catch(e => console.log('own fix', e));
       fixSpecs().catch(e => console.log('spec fix', e));
     }
     if (cur && !$('detail').hidden) {

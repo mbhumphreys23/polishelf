@@ -403,6 +403,7 @@ const famOf = h => {
   const [H, S, L] = hsl(h);
   if (L < 0.16) return 'dark';
   if (S < 0.15) return L > 0.7 ? 'light' : L < 0.35 ? 'dark' : 'neutral';
+  if (H >= 290 && H < 320 && (S < 0.35 || L < 0.35)) return 'purple'; // eggplant and plum, not pink
   for (const [lim, f] of [
     [12, 'red'],
     [40, 'orange'],
@@ -456,7 +457,8 @@ const pcolOf = memo(k => {
   const l = Math.min(0.7, Math.max(0.25, L));
   return hslHex(Hf, Math.max(0.45, Sf * 0.8), l);
 });
-const pcol = p => pcolOf(okHex(p.color) + '|' + fams(p)[0]);
+// a washed-out color read from a shop photo is shown as a livelier shade of its palette; one you picked yourself (own) is shown as it is
+const pcol = p => (p.own ? okHex(p.color) : pcolOf(okHex(p.color) + '|' + fams(p)[0]));
 const fams = p => (Array.isArray(p.families) && p.families.length ? p.families : [famOf(p.color)]);
 const SMALL = new Set(['a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'of', 'in', 'on', 'at', 'to', 'by', 'with', 'as', 'from', 'into', 'vs']);
 const cap = w => w.replace(/^([^A-Za-z0-9]*)([a-z])/, (m, a, b) => a + b.toUpperCase());
