@@ -47,3 +47,4 @@
 #tryon .ty-hc .ty-hb{display:flex;gap:8px;flex-wrap:wrap}#tryon .ty-hc .ty-hb button{min-height:40px;padding:0 14px}
 @media(min-width:900px){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:390px;height:auto;border-top:0;border-left:1px solid var(--line)}#tryon .fit .ty-tr{flex-wrap:wrap}}
 @media(max-height:560px) and (orientation:landscape){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:46%;height:auto;overflow-y:auto;border-top:0;border-left:1px solid var(--line)}}
+#tryon .ty-add{display:grid;gap:10px}
