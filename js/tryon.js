@@ -67,8 +67,9 @@ const rad=(x,cx,cy,R,st)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,R);st.fo
 const SPEC=['#ff5a5a','#ffb03b','#fff04a','#5cf08a','#46d5ff','#6f7bff','#d766ff'];
 // ---------- paint taken from a photo ----------
 // p.paint = {s: which photo, x, y: middle of the circle, r: its size, n: half a nail's width in that photo}; x and y are shares of the photo's
-// width and height, r and n of its short side. The pixels in the circle become the paint.
-const TILES=new Map(),TW=360,TH=600,UN=2.4;  // a sheet of paint, 150 x 250 card units
+// width and height, r and n of its short side. Copies of the circle
+// cover the nail and nothing goes on top of them: no shade, shine or outline (Matt's rule).
+const TILES=new Map(),TW=450,TH=750,UN=3;  // a sheet of paint, 150 x 250 card units
 const shot=new Map();
 const photoOf=s=>{if(!shot.has(s)){const u=A.psrc(s);if(!u)return Promise.reject(new Error('no photo'));if(shot.size>5)shot.delete(shot.keys().next().value);const i=new Image();i.src=u;shot.set(s,i.decode().then(()=>i,e=>{shot.delete(s);throw e}))}return shot.get(s)};
 function makePaint(i,q){const m=Math.min(i.naturalWidth,i.naturalHeight),R=Math.max(2,q.r*m),N=clamp(Math.round(R*2),8,220),sz=N+N%2,c=document.createElement('canvas');c.width=c.height=sz;
@@ -79,25 +80,23 @@ function makePaint(i,q){const m=Math.min(i.naturalWidth,i.naturalHeight),R=Math.
   // the light across the circle (one side brighter than the other) would show as patches: take out the slope, keep the detail
   const mean=[0,1,2].map(k=>inside.reduce((s,o)=>s+d[o+k],0)/inside.length);let sx=0,sy=0;for(const a of v){sx+=a[1]*a[1];sy+=a[2]*a[2]}
   [0,1,2].forEach(k=>{let gx=0,gy=0;inside.forEach((o,j)=>{const e=d[o+k]-mean[k];gx+=e*v[j][1];gy+=e*v[j][2]});gx/=sx;gy/=sy;inside.forEach((o,j)=>{d[o+k]=d[o+k]-gx*v[j][1]-gy*v[j][2]})});
-  // a plain creme should come out plain: what is left there is glare and photo grain
-  const dev=Math.sqrt(inside.reduce((s,o)=>s+(d[o]-mean[0])**2+(d[o+1]-mean[1])**2+(d[o+2]-mean[2])**2,0)/inside.length/3);if(dev<9)for(const o of inside)for(let k=0;k<3;k++)d[o+k]=mean[k]+(d[o+k]-mean[k])*dev/9;
-  const mid=[0,1,2].map(k=>{const l=inside.map(o=>d[o+k]).sort((a,b)=>a-b);return l[l.length>>1]});
+  const med=l=>l.sort((a,b)=>a-b)[l.length>>1],mid=[0,1,2].map(k=>med(inside.map(o=>d[o+k])));
+  // when most of the circle is one plain color (a creme), what differs is glare and photo grain, not paint: calm it down
+  const dev=med(inside.map(o=>Math.hypot(d[o]-mid[0],d[o+1]-mid[1],d[o+2]-mid[2])));if(dev<12)for(const o of inside)for(let k=0;k<3;k++)d[o+k]=mid[k]+(d[o+k]-mid[k])*(dev/12)**2;
   // round stamp with a soft rim
   for(let y=0;y<sz;y++)for(let a=0;a<sz;a++)d[(y*sz+a)*4+3]=clamp((1-Math.hypot(a+.5-h,y+.5-h)/h)/.22,0,1)*255;
   x.putImageData(D,0,0);
-  // lay stamps over a sheet, each turned its own way, at the size they have on a real nail
+  // lay copies over the sheet until it is covered, each turned its own way so no pattern shows, at the size they have on a real nail
   const S=document.createElement('canvas');S.width=TW;S.height=TH;const y=S.getContext('2d',{willReadFrequently:true}),r=seed(JSON.stringify(q)),dia=clamp(q.r/(q.n||q.r)*100,16,90)*UN,gap=dia*.5;y.fillStyle=`rgb(${mean.map(Math.round)})`;y.fillRect(0,0,TW,TH);y.imageSmoothingQuality='high';
   const spots=[];for(let j=-1;j*gap*.86<TH+gap;j++)for(let a=-1;a*gap<TW+gap;a++)spots.push([a*gap+(j&1)*gap/2+(r()-.5)*gap*.4,j*gap*.86+(r()-.5)*gap*.4,r()]);spots.sort((a,b)=>a[2]-b[2]);
   for(const[a,b]of spots){y.setTransform(1,0,0,1,a,b);y.rotate(r()*TAU);if(r()<.5)y.scale(-1,1);y.drawImage(c,-dia/2,-dia/2,dia,dia)}y.setTransform(1,0,0,1,0,0);
-  return{S,mean,mid}}
+  return{S,mid}}
 // a topper goes over another color, so only the bits that stand out from its own background are kept
-function sparkOnly(t){if(t.top)return t.top;const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(t.S,0,0);const D=x.getImageData(0,0,TW,TH),d=D.data;
-  for(let i=0;i<d.length;i+=4)d[i+3]=clamp((Math.hypot(d[i]-t.mid[0],d[i+1]-t.mid[1],d[i+2]-t.mid[2])-14)/50,.06,1)*255;x.putImageData(D,0,0);return t.top=c}
+function sparkOnly(t){if(t.top)return t.top;const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(t.S,0,0);const D=x.getImageData(0,0,TW,TH),d=D.data,lu=(a,b,c)=>a*.3+b*.59+c*.11,l0=lu(...t.mid);
+  for(let i=0;i<d.length;i+=4)d[i+3]=l0<140&&lu(d[i],d[i+1],d[i+2])<l0?0:clamp((Math.hypot(d[i]-t.mid[0],d[i+1]-t.mid[1],d[i+2]-t.mid[2])-14)/50,.06,1)*255;x.putImageData(D,0,0);return t.top=c}
 // the paint for a polish, or null while its photo loads (or when that photo is gone: then it is painted the usual way)
-function realPaint(p){const q=p?.paint;if(!q)return null;const k=JSON.stringify(q),t=TILES.get(k);if(t)return t.S?t:null;if(t===undefined){TILES.set(k,0);photoOf(q.s).then(i=>{TILES.set(k,makePaint(i,q)||{});if(TILES.size>40)TILES.delete(TILES.keys().next().value);if(top()==='paint'&&hand){compose();paint()}},()=>{TILES.set(k,{});setTimeout(()=>TILES.delete(k),15000)})}return null}
-function photoCoat(x,t,r,H,over){const w=TW/UN,h=Math.max(TH/UN,H+8),ox=-r()*(w-100),oy=-r()*(h-H),src=over?sparkOnly(t):t.S;x.save();if(r()<.5){x.translate(100,0);x.scale(-1,1)}x.imageSmoothingQuality='high';x.drawImage(src,ox,oy,w,h);x.restore();
-  if(over)return;const dk='#'+t.mean.map(v=>Math.round(v*.5).toString(16).padStart(2,'0')).join(''),f=g=>{x.fillStyle=g;x.fillRect(-4,-4,108,H+8)};
-  f(lin(x,0,0,100,0,[[0,rgba(dk,.6)],[.2,rgba(dk,.1)],[.38,rgba(dk,0)],[.66,rgba(dk,0)],[.85,rgba(dk,.12)],[1,rgba(dk,.6)]]));f(lin(x,0,H*.7,0,H,[[0,rgba(dk,0)],[1,rgba(dk,.25)]]))}
+function realPaint(p){const q=p?.paint;if(!q)return null;const k=JSON.stringify(q),t=TILES.get(k);if(t)return t.S?t:null;if(t===undefined){TILES.set(k,0);photoOf(q.s).then(i=>{TILES.set(k,makePaint(i,q)||{});if(TILES.size>24)TILES.delete(TILES.keys().next().value);if(top()==='paint'&&hand){compose();paint()}},()=>{TILES.set(k,{});setTimeout(()=>TILES.delete(k),15000)})}return null}
+function photoCoat(x,t,r,H,over){const k=Math.max(1,(H+8)*UN/TH),w=TW/UN*k,h=TH/UN*k;x.imageSmoothingQuality='high';x.drawImage(over?sparkOnly(t):t.S,-r()*(w-100),-r()*(h-H),w,h)}
 // one coat of a polish on a card 100 wide and H tall (tip at the top). Finer than the Designs painter, because here it sits on a real photo.
 // Colors come from the same reading of the polish's own photos: body tones (dark, middle, light) and the sparkle in it.
 function coat(x,p,r,H,over){const pt=realPaint(p);if(pt){photoCoat(x,pt,r,H,over);return}
@@ -158,19 +157,20 @@ function nailLayer(n,i){const b=P(n.b),t=P(n.t);if(!b&&!t)return null;
   const bx=Math.floor(Math.min(...xs))-3,by=Math.floor(Math.min(...ys))-3,bw=Math.ceil(Math.max(...xs))+3-bx,bh=Math.ceil(Math.max(...ys))+3-by;
   const mk=()=>{const c=document.createElement('canvas');c.width=bw;c.height=bh;return c},c=mk(),x=c.getContext('2d');
   const S=(u1-u0)/100,H=(v1-v0)/S;x.save();x.translate(n.x-bx,n.y-by);x.rotate(n.r);x.translate(u0,v0);x.scale(S,S);
-  if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,true);x.restore();
-  x.globalAlpha=1;x.globalCompositeOperation='source-atop';x.imageSmoothingQuality='high';
+  if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,!!b||!realPaint(t));x.restore();
+  const raw=!!realPaint(b||t),path=nailPath(n);  // paint picked from a photo gets no shade, shine or outline
+  x.globalAlpha=1;x.imageSmoothingQuality='high';if(!raw){x.globalCompositeOperation='source-atop';
   if(expo<1){x.fillStyle=`rgba(0,0,0,${1-expo})`;x.fillRect(0,0,bw,bh)}
-  const li=light(n,bx,by,bw,bh),matte=b&&fins(b).includes('matte')&&!t,path=nailPath(n);
+  const li=light(n,bx,by,bw,bh),matte=b&&fins(b).includes('matte')&&!t;
   if(li)x.drawImage(li.shade,0,0,bw,bh);
   if(!matte){x.globalCompositeOperation=b?'source-atop':'source-over';if(li)x.drawImage(li.shine,0,0,bw,bh);
     // a soft streak of shine, lighter when the photo already has its own
     const g0=li&&li.share>.015?.16:.34;x.save();x.translate(n.x-bx,n.y-by);x.rotate(n.r);x.translate(u0,v0);x.scale((u1-u0)/86,(v1-v0)/157);
     for(const[o,a]of[[6,.35],[3.5,.35],[1.5,.4]]){x.fillStyle=`rgba(255,255,255,${g0*a})`;x.beginPath();x.moveTo(17-o,44);x.bezierCurveTo(13-o,66,13-o,92,17-o,112);x.quadraticCurveTo(19,118,21+o,111);x.bezierCurveTo(18+o,92,18+o,66,23+o,46);x.quadraticCurveTo(20,38,17-o,44);x.fill()}x.restore()}
-  x.globalCompositeOperation='source-atop';x.save();x.translate(-bx,-by);x.lineWidth=Math.max(1.5,n.w*.05);x.strokeStyle='rgba(20,5,15,.2)';x.stroke(path);x.restore();
+  x.globalCompositeOperation='source-atop';x.save();x.translate(-bx,-by);x.lineWidth=Math.max(1.5,n.w*.05);x.strokeStyle='rgba(20,5,15,.2)';x.stroke(path);x.restore()}
   const m=mk(),y=m.getContext('2d');if('filter'in y)y.filter=`blur(${clamp(n.w*.007,.4,1.4)}px)`;y.translate(-bx,-by);y.fill(path);
   x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);
-  const o={key,c,bx,by,path,full:!!b,w:n.w};LAY.set(i,o);return o}
+  const o={key,c,bx,by,path,full:!!b&&!raw,w:n.w};LAY.set(i,o);return o}
 function compose(){if(!im||!hand)return;comp??=document.createElement('canvas');if(comp.width!==hand.w||comp.height!==hand.h){comp.width=hand.w;comp.height=hand.h}
   const x=comp.getContext('2d');x.drawImage(im,0,0,hand.w,hand.h);
   nails().forEach((n,i)=>{const o=nailLayer(n,i);if(!o)return;
