@@ -262,7 +262,14 @@ async function newPhoto(file) {
   const p = byId[cur];
   if (!p || !file) return;
   const id = p.id,
-    before = { photo: p.photo ?? null, color: p.color, families: p.families ?? null, finishes: p.finishes ?? null, finish: p.finish ?? null };
+    before = {
+      photo: p.photo ?? null,
+      color: p.color,
+      own: p.own ?? null,
+      families: p.families ?? null,
+      finishes: p.finishes ?? null,
+      finish: p.finish ?? null,
+    };
   const busy = m => {
     heroBusy = id;
     heroMsg = m;
@@ -281,6 +288,7 @@ async function newPhoto(file) {
       ch = { photo: up.id };
     if (color) {
       ch.color = color;
+      ch.own = null;
       ch.families = [famOf(color)];
     }
     heroBusy = null;

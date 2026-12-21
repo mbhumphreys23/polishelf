@@ -110,12 +110,14 @@ $('form').onsubmit = async e => {
   try {
     let photo = editing?.photo || null;
     if (pendingPhoto) photo = (await assets.upload(pendingPhoto)).id;
-    const color = $('fColor').value,
+    const src = editing || drafted,
+      color = $('fColor').value,
       fmsel = [...$('fams').querySelectorAll('input:checked')].map(i => i.value);
     const data = {
       name,
       brand: b,
       color,
+      own: (src ? !!src.own || color !== okHex(src.color).toLowerCase() : true) || null,
       finishes: fsel.length ? fsel : ['creme'],
       finish: fsel[0] || 'creme',
       families: fmsel.length ? fmsel : [famOf(color)],

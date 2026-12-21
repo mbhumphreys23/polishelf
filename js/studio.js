@@ -113,7 +113,7 @@ $('scr').addEventListener(
       const f = e.target.closest('[data-fix]');
       if (f) {
         const c = f.dataset.c;
-        await upd(f.dataset.fix, { color: c, families: [famOf(c)] });
+        await upd(f.dataset.fix, { color: c, families: [famOf(c)], own: true });
         toast('Color updated.');
         return;
       }

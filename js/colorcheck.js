@@ -240,8 +240,8 @@ function cpAt(cx, cy) {
       c = CP.c;
     if (!p || !c) return;
     cpClose();
-    const was = { color: p.color, families: p.families ?? null };
-    await upd(p.id, { color: c, families: [famOf(c)] });
+    const was = { color: p.color, families: p.families ?? null, own: p.own ?? null };
+    await upd(p.id, { color: c, families: [famOf(c)], own: true });
     toast('Color updated.', () => upd(p.id, was));
   };
 })();
