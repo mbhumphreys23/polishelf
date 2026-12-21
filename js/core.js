@@ -90,6 +90,10 @@ const LocalDB = (() => {
         } catch {}
       }
     } // keep an unreadable copy aside rather than writing over it
+    else
+      try {
+        localStorage.setItem('varnish-vault-tour', 'todo'); // a brand new phone: show the intro tour (js/guide.js)
+      } catch {}
     try {
       const r = await fetch('polishes.json', { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);

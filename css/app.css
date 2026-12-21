@@ -5046,3 +5046,176 @@ body.scr #vbar {
     sans-serif;
   cursor: pointer;
 }
+
+/* the intro tour: the page dims except for one bright spot, with a card beside it */
+#tour {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  touch-action: none;
+}
+#tour[hidden] {
+  display: none;
+}
+#tourHole {
+  position: absolute;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--pop),
+    0 0 0 200vmax rgba(22, 12, 44, 0.58);
+  transition:
+    left 0.42s var(--ease),
+    top 0.42s var(--ease),
+    width 0.42s var(--ease),
+    height 0.42s var(--ease);
+}
+#tourCard {
+  position: absolute;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+#tourCard.over::after,
+#tourCard.under::after {
+  content: '';
+  position: absolute;
+  left: var(--ax);
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  background: var(--card);
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+#tourCard.over::after {
+  bottom: -7px;
+}
+#tourCard.under::after {
+  top: -7px;
+}
+#tourCard > svg {
+  display: block;
+  height: 92px;
+  margin: 2px auto 14px;
+}
+#tourCard > svg ~ * {
+  text-align: center;
+}
+#tourCard h2 {
+  font-size: 25px;
+}
+#tourCard p {
+  margin: 8px 0 18px;
+  color: var(--soft);
+}
+.tdots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.tdots i {
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.tdots i.on {
+  background: var(--acc);
+}
+.tbtns {
+  display: flex;
+  gap: 8px;
+}
+.tbtns [data-tour='skip'] {
+  margin-right: auto;
+  padding: 0 6px;
+  border-color: transparent;
+  background: none;
+  color: var(--soft);
+}
+
+.tbtns [data-tour='-1']:first-child {
+  margin-right: auto;
+}
+
+/* About */
+.about {
+  max-width: 640px;
+}
+.about .lead {
+  margin: 0 0 18px;
+}
+.about details {
+  background: var(--card);
+  border-radius: 20px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.about summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  min-height: 64px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 20px;
+}
+.about summary::-webkit-details-marker {
+  display: none;
+}
+.about summary:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -3px;
+}
+.about summary span {
+  flex: 1;
+}
+.about summary b {
+  display: block;
+  font-size: 17px;
+}
+.about summary small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.about .chev {
+  width: 9px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  transform: rotate(90deg);
+  transition: transform 0.25s var(--ease);
+}
+.about [open] .chev {
+  transform: rotate(-90deg);
+}
+.about dl {
+  margin: 0;
+  padding: 2px 18px 18px;
+}
+.about dt {
+  font-weight: 700;
+  font-size: 15px;
+}
+.about dd {
+  margin: 2px 0 14px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.about dd:last-child {
+  margin-bottom: 0;
+}
+.about .appv {
+  margin-top: 20px;
+}
