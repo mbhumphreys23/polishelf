@@ -291,11 +291,13 @@ async function openBrand(k) {
     $('pkLead').textContent = 'Could not load this brand: ' + (e?.message || e);
   }
 }
+// what to call a shade that can't be bought: sold out while the shop still lists it, no longer sold once it leaves the shop's list
+const goneTxt = (x, d) => (x.last && d?.updated && x.last < d.updated ? 'No longer sold' : 'Sold out');
 const CHIPS = [
   ['all', 'Shades'],
   ['new', 'Not on my shelf'],
   ['sets', 'Collections and sets'],
-  ['gone', 'No longer sold'],
+  ['gone', 'Sold out'],
 ];
 function drawList() {
   const d = catCache[pk.key];
@@ -309,7 +311,7 @@ function drawList() {
   const sold = singles.filter(x => x.a && !x.mine).length,
     owned = singles.filter(x => x.own).length;
   $('pkLead').textContent =
-    `${num(sold)} shades for sale now${sets.length ? ` and ${num(sets.length)} collections and sets` : ''}. You have ${num(owned)}. Shades the shop stops selling stay on this list.`;
+    `${num(sold)} shades for sale now${sets.length ? ` and ${num(sets.length)} collections and sets` : ''}. You have ${num(owned)}. Sold out shades stay on this list.`;
   setHTML(
     $('pkChips'),
     CHIPS.filter(([k]) => cnt[k])
@@ -343,7 +345,7 @@ function drawList() {
                 .map(f => FINL[f] || f)
                 .slice(0, 2)
                 .join(', ');
-        return `<button class="card" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}${x.s ? ', set' : ''}${x.own ? ', on your shelf' : ''}"><div class="th">${pic}${bd}${x.a ? '' : '<span class="bdg gone">No longer sold</span>'}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(x.own ? x.own.name : tc(x.n))}</span></div><div class="cb">${esc(sub)}</div></div></button>`;
+        return `<button class="card" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}${x.s ? ', set' : ''}${x.own ? ', on your shelf' : ''}"><div class="th">${pic}${bd}${x.a ? '' : `<span class="bdg gone">${goneTxt(x, d)}</span>`}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(x.own ? x.own.name : tc(x.n))}</span></div><div class="cb">${esc(sub)}</div></div></button>`;
       })
       .join(''),
   );
@@ -420,7 +422,7 @@ function drawShade() {
       .map(f => `<span>${esc(FINL[f] || f)}</span>`)
       .join(
         '',
-      )}${x.cv ? `<span>${esc(x.cv)}</span>` : ''}${x.a ? '' : '<span>No longer sold</span>'}${own && (x.own.qty || 1) > 1 ? `<span>${x.own.qty | 0} bottles</span>` : ''}</div>
+      )}${x.cv ? `<span>${esc(x.cv)}</span>` : ''}${x.a || (x.pr && goneTxt(x, d) === 'Sold out') ? '' : `<span>${goneTxt(x, d)}</span>`}${own && (x.own.qty || 1) > 1 ? `<span>${x.own.qty | 0} bottles</span>` : ''}</div>
 ${pairsHTML(p, c, 'button')}`,
   );
   if (own && !x.url) showBuy($('shBuy'), x.own, () => pk.shade === x.id);
@@ -533,7 +535,7 @@ function drawSet() {
   setHTML($('setHero'), x.img ? cpic(x, d.brand, 'sh') : '');
   setHTML(
     $('setInfo'),
-    `<div class="br">${esc(d.brand)}</div><h2 id="setName">${esc(tc(x.n))}</h2>${x.a ? '' : '<p class="sd">No longer sold as a set.</p>'}${x.d ? `<p class="sd">${esc(x.d)}${x.d.length >= 140 ? '…' : ''}</p>` : ''}<p class="sn">${setColl(x) ? `Each shade is added on its own and noted as part of the ${esc(setColl(x))} collection.` : 'Each shade is added on its own.'}</p>
+    `<div class="br">${esc(d.brand)}</div><h2 id="setName">${esc(tc(x.n))}</h2>${x.a ? '' : `<p class="sd">${goneTxt(x, d)} as a set.</p>`}${x.d ? `<p class="sd">${esc(x.d)}${x.d.length >= 140 ? '…' : ''}</p>` : ''}<p class="sn">${setColl(x) ? `Each shade is added on its own and noted as part of the ${esc(setColl(x))} collection.` : 'Each shade is added on its own.'}</p>
 <div class="mem">${x.mem
       .map(
         (m, i) =>
@@ -543,7 +545,7 @@ function drawSet() {
               : (m.f || [])
                   .map(f => FINL[f] || f)
                   .slice(0, 3)
-                  .join(', ') + (m.a ? '' : '. No longer sold')
+                  .join(', ') + (m.a ? '' : '. ' + goneTxt(m, d))
           }</small></span><input type="checkbox" value="${esc(m.id)}" ${m.own ? 'disabled' : 'checked'} aria-label="Add ${esc(tc(m.n))}"></label>`,
       )
       .join('')}</div>
@@ -621,7 +623,7 @@ async function drawWish() {
       .map((w, i) => {
         const x = d?.byId[w.cat],
           o = all.find(p => p.cat === w.cat && p.brand === w.brand);
-        return `<button class="card" data-k="${esc(k)}" data-i="${esc(w.cat || '')}" style="--sw:${okHex(w.color)}"><div class="th">${x ? cpic(x, d.brand, 'ws' + k + i) : art(w, 'ws' + k + i)}${o ? '<span class="bdg">On your shelf</span>' : ''}</div><div><div class="cn"><i style="background:${okHex(w.color)}"></i><span>${esc(w.name)}</span></div><div class="cb">${x && !x.a ? 'No longer sold' : 'Wished ' + esc(fmtD(ymd(w.added || Date.now())))}</div></div></button>`;
+        return `<button class="card" data-k="${esc(k)}" data-i="${esc(w.cat || '')}" style="--sw:${okHex(w.color)}"><div class="th">${x ? cpic(x, d.brand, 'ws' + k + i) : art(w, 'ws' + k + i)}${o ? '<span class="bdg">On your shelf</span>' : ''}</div><div><div class="cn"><i style="background:${okHex(w.color)}"></i><span>${esc(w.name)}</span></div><div class="cb">${x && !x.a ? goneTxt(x, d) : 'Wished ' + esc(fmtD(ymd(w.added || Date.now())))}</div></div></button>`;
       })
       .join('')}</div>`;
   }
