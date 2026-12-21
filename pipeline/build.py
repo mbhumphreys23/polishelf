@@ -3,19 +3,56 @@ Merges with out/catalog/<key>.json from the last run so nothing ever drops off:
 items no longer listed are kept and marked a=0 (no longer sold).
 Run fetch.py first, then this, then imgs.py."""
 import json, re, html, os, datetime, unicodedata
-from specs import spec
+from specs import FINW as SPECFIN, NOISE, TAGCOL, base_phrase, colors, sentences, spec
 
 TODAY = datetime.date.today().isoformat()
 OUT = 'out/catalog'
 os.makedirs(OUT, exist_ok=True)
 BRANDS = {'ilnp': 'ILNP', 'cirque': 'Cirque Colors', 'holotaco': 'Holo Taco',
-          'mooncat': 'Mooncat', 'maniology': 'Maniology', 'atomic': 'Atomic Polish'}
+          'mooncat': 'Mooncat', 'maniology': 'Maniology', 'atomic': 'Atomic Polish', 'cracked': 'Cracked Polish'}
 SETWORD = re.compile(r"\b(sets?|bundle|collection|duo|trio|kit|pack|\d+-piece|vol\.? ?\d)\b", re.I)
 FINW = [('holo', r'holo'), ('magnetic', r'magnet|cat ?eye'), ('matte', r'\bmatte'), ('topper', r'topper'),
         ('jelly', r'jell'), ('crelly', r'crelly'), ('creme', r'cr[eè]me|cream\b'), ('shimmer', r'shimmer'),
         ('glitter', r'glitter'), ('flake', r'flak'), ('multichrome', r'multichrome|duochrome|chrome shift'),
         ('metallic', r'metallic|foil'), ('reflective', r'reflective'), ('thermal', r'thermal|color.chang'),
         ('glow', r'glow.in.the.dark')]
+
+
+# Cracked Polish: old group sets that lack its Collection tag, and care items that aren't polish
+CRACKED_SETS = {'rainbow-pride-bundle', 'something-to-ponder', 'tangled-in-pink-duo', 'watermelon-halves', 'cheers-to-cozy-season',
+                'gore-and-more-duo', 'euphoric', 'the-hoard', 'the-coven-bundle', 'mix-it-monday', 'euphoric-refresh', 'beauteafully-polished-box', 'walk-that-walk'}
+CRACKED_SKIP = re.compile(r'refill|cuticle oil|kindness with', re.I)
+CRACKED_FIN = {'Holographic': 'holo', 'Holo Shimmer': 'holo', 'Magnetic': 'magnetic', 'Matte': 'matte', 'Topper': 'topper', 'Jelly': 'jelly',
+               'Crelly': 'crelly', 'Cream': 'creme', 'Shimmer': 'shimmer', 'Pearl': 'shimmer', 'Glitter': 'glitter', 'Micro-glitter': 'glitter',
+               'Flake': 'flake', 'Multichrome': 'multichrome', 'Iridescent': 'multichrome', 'Metallic': 'metallic'}
+CRACKED_COL = {'berry': 'pink', 'peach': 'orange', 'copper': 'orange', 'rose': 'pink', 'mauve': 'purple', 'plum': 'purple', 'neutral': 'neutral', 'taupe': 'neutral'}
+CPAGES = os.path.join(os.environ.get('REPO') or '..', 'pipeline/state/cracked-pages.json')
+
+
+def cracked_specs(name, page):
+    """Description, finishes, color families and coverage from the product page (see crackedpages.py)."""
+    name = re.sub(r'\s+(?:PPU|HHC|LBOH|BCA Box)$', '', name)  # sold through a box or group: the text uses the plain name
+    d = re.sub(r'^This product has been discontinued\..*?no longer be available\.', '', re.sub(r'(?:on |from )?https?://\S+', '.', page['d']))
+    d = re.sub(r'(?:Please note )?(?:this|these) (?:shades?|limited edition)\b[^.!]*?(?:limited edition|pre-order|purchase)[^.!]*?(?:[.!]|$|(?=' + re.escape(name) + r' is ))', ' ', d, flags=re.I)
+    d = re.sub(r'(?:Fun Fact|Pro Tip|(?:^|(?<=\s))\*(?=\S)).*?(?=' + re.escape(name) + r' (?:is|are) |Fun Fact|Pro Tip|$)', ' ', d)
+    d = re.sub(r'Texture Notice:.*?top coat\.|This polish is magnetic\. Use .*?effect\.|Apply a base layer of .*?nail line\.', ' ', d)
+    sf, fm, cv = spec(name, d)
+    fin = {CRACKED_FIN[x] for x in page['f'] if x in CRACKED_FIN}
+    fin = [k for k, _ in FINW if k in fin][:4]
+    shop = []
+    for c in page['c']:
+        f = CRACKED_COL.get(c.lower()) or TAGCOL.get(c.lower())
+        if f and f not in shop:
+            shop.append(f)
+    if shop:  # the shop's color list, with the colors its sentence names first
+        fm = ([f for f in fm if f in shop] or [f for f in fm[:1]]) + [f for f in shop if f not in fm]
+    # box and group exclusives tell a story: when the key sentence names no finish or color, use the sentence that does
+    story = [x for x in sentences(d) if not NOISE.search(x)]
+    fin = fin or sf or next((f for f in ([k for k, rx in SPECFIN if re.search(rx, x, re.I)] for x in story) if f), [])[:4]
+    fm = fm or next((f for f in (colors(base_phrase(x)) or colors(x) for x in story) if f), [])
+    m = re.search(re.escape(name) + r'\s+(?:is|are)\s+(?:a|an|the|one)?\b.*?[.!]', d, re.I)
+    line = m.group(0) if m and colors(m.group(0)) else next((x for x in story if colors(x)), m.group(0) if m else d)
+    return re.sub(r'\s+', ' ', line).strip()[:160], fin, fm[:3], cv
 
 
 def txt(h):
@@ -37,7 +74,7 @@ def finishes(*parts):
     return [k for k, rx in FINW if re.search(rx, t)][:4]
 
 
-RETIRE = re.compile(r'last.chance|retir|discontinu|final.sale|farewell', re.I)
+RETIRE = re.compile(r'last.chance|chopping.?block|retir|discontinu|final.sale|farewell', re.I)
 
 
 def shop_price(vs):
@@ -61,6 +98,7 @@ def shop_price(vs):
 
 def shop_items(key):
     out = []
+    cpages = json.load(open(CPAGES)) if key == 'cracked' and os.path.exists(CPAGES) else {}
     for p in json.load(open(f'raw/{key}.json')):
         t, ty, tags = html.unescape(p['title']).strip(), p['product_type'], [x.lower() for x in p['tags']]
         if '🎁' in t or 'clone' in p['handle'] or not p['images'] or re.search(r'mystery|random|gift card', t, re.I):
@@ -90,6 +128,11 @@ def shop_items(key):
             if ty != 'Nail Polish':
                 continue
             is_set = bool(SETWORD.search(t))
+        elif key == 'cracked':
+            if ty not in ('Nail Polish', '') or CRACKED_SKIP.search(t):
+                continue
+            is_set = 'collection' in tags or p['handle'] in CRACKED_SETS
+            page = cpages.get(p['handle'])
         name, desc, coll = t, txt(body)[:160], []
         if key == 'mooncat' and is_set and re.match(r"^(lacquer set|collector'?s boxed set)$", name, re.I):
             # collab sets are titled just "Lacquer Set"; the collab name is in the handle (death-note-lacquer-set)
@@ -117,14 +160,22 @@ def shop_items(key):
         # specs read from the full description (finish, color families, coverage); the old guess is the fallback
         sf, fm, cv = spec(name, txt(body), tags + (['finish:' + ty.lower()] if key == 'cirque' else []), title_spec=desc if key == 'maniology' else '')
         fin = sf or fin
+        tg = [x for x in tags if x.startswith('collection:')]
+        if key == 'cracked' and page:
+            desc, fin, fm, cv = cracked_specs(name, page)
+            co = re.sub(r'\s+Duo$', '', page['co'])
+            if co and co != 'Treatments':
+                tg = ['collection:' + co]
+                coll.append(co)
         pr, cp = shop_price(p['variants'])
         out.append(dict(n=name.strip(), d=desc, s=is_set, a=avail, u=p['handle'], co=coll, f=fin,
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
                         rt=bool(RETIRE.search(' '.join(tags) + ' ' + t)),
-                        tg=[x for x in tags if x.startswith('collection:')],
+                        tg=tg,
                         rel=(p.get('published_at') or p.get('created_at') or '')[:10],
                         cr=(p.get('created_at') or '')[:10],
-                        cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco'), fm=fm, cv=cv))
+                        cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco') or key == 'cracked' and 'treatment' in tags, fm=fm, cv=cv,
+                        page=(cpages.get(p['handle']) or {}).get('d', '')))
     return out
 
 
@@ -179,6 +230,23 @@ def members(it, singles):
     return ids
 
 
+def cracked_members(it, items):
+    """The set's collection, else the shades its page names (whole names, as written)."""
+    care = re.search(r'necessities|prime shine', it['n'], re.I)
+    pool = [x for x in items if not x['s'] and bool(care) == bool(x['cl'])]
+    tg = it['tg'][:1] or ['collection:' + it['n']]
+    ms = [x['id'] for x in pool if tg[0] in x['tg']]
+    if len(ms) >= 2:
+        return ms
+    t, hit = it['page'], []
+    for x in sorted(pool, key=lambda x: -len(x['n'])):
+        m = re.search(r'(?<![\w])' + re.escape(x['n']) + r'(?![\w])', t, re.I if len(x['n']) > 9 else 0)
+        if m:
+            hit.append((m.start(), x['id']))
+            t = t[:m.start()] + ' ' * len(m.group(0)) + t[m.end():]
+    return [i for _, i in sorted(hit)]
+
+
 def build(key):
     items = ilnp_items() if key == 'ilnp' else shop_items(key)
     prev = {}
@@ -200,8 +268,8 @@ def build(key):
             singles.setdefault(norm(x['n']), x['id'])
     for it in items:
         if it['s']:
-            it['m'] = members(it, singles)
-            if len(it['m']) < 2 and it.get('tg'):
+            it['m'] = cracked_members(it, items) if key == 'cracked' else members(it, singles)
+            if len(it['m']) < 2 and it.get('tg') and key != 'cracked':
                 # set text names no shades: use the singles sharing its most specific collection tag
                 sg = [x for x in items if not x['s']]
                 best = None
@@ -264,7 +332,7 @@ def build(key):
             r['s'] = 1
             r['m'] = it['m']
             r['cn'] = it['cn']
-        for k in ('c', 'img', 'img2', 'bsrc'):
+        for k in ('c', 'img', 'img2', 'bsrc') + (('hsrc', 'nsrc1', 'nsrc2') if key == 'cracked' else ()):
             if old.get(k) and old.get('src') == it['src']:
                 r[k] = old[k]
         res.append(r)

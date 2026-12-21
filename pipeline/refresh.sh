@@ -9,8 +9,8 @@ rm -rf "$W"; mkdir -p "$W/out" "$W/raw"
 cp "$REPO"/pipeline/*.py "$W/"; cp -r "$REPO/pipeline/state/catalog" "$W/out/catalog"; cp -r "$REPO/pipeline/state/catalog" "$W/before"
 ln -s "$REPO/catalog/img" "$W/out/img"
 cd "$W"
-python3 fetch.py; python3 build.py; python3 imgs.py; python3 htcat.py
-python3 extras.py 2>/dev/null; python3 xdedupe.py 2>/dev/null; REPO="$REPO" python3 manicat.py; REPO="$REPO" python3 mooncat.py; REPO="$REPO" python3 ilnpcat.py; REPO="$REPO" python3 cirquecat.py; python3 addurl.py
+python3 fetch.py; REPO="$REPO" python3 crackedpages.py; REPO="$REPO" python3 build.py; python3 imgs.py; python3 htcat.py
+python3 extras.py 2>/dev/null; python3 xdedupe.py 2>/dev/null; REPO="$REPO" python3 manicat.py; REPO="$REPO" python3 mooncat.py; REPO="$REPO" python3 ilnpcat.py; REPO="$REPO" python3 cirquecat.py; REPO="$REPO" python3 crackedcat.py; python3 addurl.py
 python3 sitecat.py "$REPO"
 rm -rf "$REPO/pipeline/state/catalog"; cp -r out/catalog "$REPO/pipeline/state/catalog"
 python3 pack.py

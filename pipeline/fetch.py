@@ -2,7 +2,7 @@ import json,urllib.request,sys,time
 def get(u):
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 Polishelf-catalog'})
     return json.load(urllib.request.urlopen(r,timeout=60))
-shops={'cirque':'https://www.cirquecolors.com','holotaco':'https://holotaco.com','mooncat':'https://mooncat.com','maniology':'https://maniology.com','atomic':'https://atomicpolish.com'}
+shops={'cirque':'https://www.cirquecolors.com','holotaco':'https://holotaco.com','mooncat':'https://mooncat.com','maniology':'https://maniology.com','atomic':'https://atomicpolish.com','cracked':'https://crackedpolish.com'}
 for k,b in shops.items():
     allp=[];p=1
     while True:

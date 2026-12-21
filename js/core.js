@@ -529,6 +529,7 @@ const SHAPES = {
   ILNP: { w: 100, h: 118, r: 10, cap: '#151515', cw: 42, ch: 104, cr: 4 },
   'Atomic Polish': { w: 108, h: 116, r: 48, cap: '#202020', cw: 40, ch: 84, cr: 10 },
   Maniology: { w: 96, h: 124, r: 14, cap: '#2b2b2b', cw: 40, ch: 86, cr: 10 },
+  'Cracked Polish': { w: 108, h: 112, r: 8, cap: '#151515', cw: 40, ch: 108, cr: 4 },
 };
 function bottle(p, uid) {
   const s = SHAPES[p.brand] || { w: 100, h: 128, r: 20, cap: '#1c1c1c', cw: 42, ch: 90, cr: 8 };
