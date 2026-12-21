@@ -959,7 +959,7 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .aud-a button{min-height:38px;font-size:14px}
 .labw{display:flex;gap:18px;align-items:center;max-width:640px;margin-bottom:14px}
 .lnail{width:130px;flex:none;filter:drop-shadow(0 14px 18px rgba(36,22,64,.18))}
-.lnail svg{width:100%;height:auto;display:block}
+.lnail svg,.lnail img{width:100%;height:auto;display:block}
 .lslots{flex:1;min-width:0;display:grid;gap:10px}
 .slot{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:8px 12px 8px 8px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
 .slot.on{box-shadow:0 0 0 2px var(--acc)}
@@ -981,12 +981,45 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .lgrid small{font-size:11px;font-weight:600;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lsave{display:flex;gap:8px;max-width:640px;margin-bottom:22px}
 .lsave input{flex:1;min-width:0;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+.dznew{margin:2px 0 22px}
+.dzs{max-width:720px;margin-bottom:26px}
+.dzs h3{font:400 21px/1.1 "Bagel Fat One",Georgia,serif;margin:4px 0 8px}
+.dzs>.sub{font-size:14px;color:var(--soft);margin:-2px 0 12px}
+.dzf{padding:0 0 12px;margin:0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);padding:10px 14px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dcard.idea{cursor:default}
+.dcard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dcard .rhand{width:100%;height:auto;display:block;margin:0 0 6px;border-radius:16px;background:radial-gradient(120% 90% at 50% 100%,var(--well),transparent 70%)}
+.dcard b{font-size:16px;line-height:1.2}
+.dcard small{font-size:13px;color:var(--soft);line-height:1.3}
+.dcard .dnm{font-size:12px;color:var(--ink);opacity:.75}
+.dbtns{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.dbtns button{flex:1;min-height:40px;padding:0 10px}
+.dzed{max-width:640px;display:grid;gap:16px;margin-bottom:28px}
+.dzprev{background:var(--card);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:10px 8px 4px}
+.dzprev .rhand{width:100%;height:auto;display:block}
+.dzl{display:grid;gap:6px;min-width:0}
+.dzl>span{font-size:13px;font-weight:700;color:var(--soft)}
+.dzl input,.dzl textarea{width:100%;box-sizing:border-box;min-height:44px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:10px 16px;font:inherit;font-size:16px;color:inherit}
+.dzl input{border-radius:999px}
+.dzl textarea{resize:vertical}
+.dzl .sub{font-size:13px;color:var(--soft);margin:0 2px}
+.dzc{padding:0 0 2px;margin:0;max-width:none}
+.dslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.dsw{position:relative;display:grid;min-width:0}
+.dsw .cx{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;font-size:17px;line-height:1}
+.dsw .slot{padding-right:44px}
+.dzb{display:flex;gap:8px;flex-wrap:wrap}
+.dzb .pri{flex:1}
+.dzdel{color:var(--acc)}
+.dzmore{display:block;margin:14px auto 0}
 .combos{max-width:640px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
 .combo{position:relative}
 .combo>button:first-child{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;text-align:center;width:100%}
 .combo>button:first-child:focus-visible{outline:2px solid var(--acc);border-radius:12px}
-.combo svg{width:64px;height:auto}
+.combo svg,.combo .rnail{width:64px;height:auto}
 .combo b{font-size:13px;line-height:1.2}.combo small{font-size:11px;color:var(--soft);line-height:1.2}
 .combo .cx{position:absolute;top:0;right:4px;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
 .notes{background:var(--card);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;margin:18px 0;display:grid;gap:10px}
@@ -1124,7 +1157,7 @@ const keep=()=>{try{localStorage.setItem('polish-ui',JSON.stringify(S))}catch{}}
 const SORTS=[['color','Color'],['az','Name'],['brand','Brand'],['new','Newest first']];
 const fixedSort=()=>S.view==='recent'||S.view==='used'||S.view==='queue';
 const MGRP=[['browse','Browse'],['sort','Sort by'],['shop','Shop']];
-const EXPLORE=[['binders','Brand binders'],['diary','Mani diary'],['map','Color map'],['lab','Layering lab'],['value','Collection value'],['audit','Color audit']];
+const EXPLORE=[['binders','Brand binders'],['diary','Mani diary'],['map','Color map'],['lab','Layering lab'],['designs','Designs'],['value','Collection value'],['audit','Color audit']];
 let MSUB=null;
 const ARR='<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg>';
 function drawMenu(){
@@ -1346,7 +1379,7 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
   const s=e.target.closest('[data-k]');if(s)openShade(s.dataset.k,s.dataset.i,'Home')};
 
 // ----- explore screens -----
-const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',explore:'Explore'};
+const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',explore:'Explore'};
 let SCR=null,SCRUP=null;
 function showScr(k){
   if(k===SCR){drawScr();return}
@@ -1357,7 +1390,7 @@ function showScr(k){
   render();scrollTo({top:0,behavior:'instant'});
   if(k&&!reduce)$('scr').animate(FROM_ABOVE,{duration:DUR,easing:EASE});
 }
-function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,explore:drawExplore})[SCR]()}
+function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,designs:drawDesigns,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,explore:drawExplore})[SCR]()}
 function drawBinders(){
   const sold={};(CAT||[]).forEach(c=>sold[c.brand]=c.shades);if(!CAT)loadIndex().then(()=>SCR==='binders'&&drawBinders());
   $('scr').innerHTML=`<p class="lead">Each brand's binder shows what you own next to everything the shop sells. Tap one to see your shades.</p>`+brandOrder.map(b=>{const a=all.filter(p=>p.brand===b),cuts=a.filter(hasPic).slice(0,4),n=sold[b],pct=n?Math.min(100,Math.round(a.length/n*100)):null;
@@ -1636,6 +1669,124 @@ function nailSVG(base,top,uid){const bc=base?pcol(base):'#e9e2f5';let fx='';
       fx+=f.includes('flake')?`<path d="M${x} ${y} l${4+r()*7} ${-2+r()*4} l${-1+r()*3} ${4+r()*6} z" fill="${c}" opacity="${.65+r()*.35}"/>`:`<circle cx="${x}" cy="${y}" r="${.8+r()*(f.includes('glitter')?2:1.4)}" fill="${c}" opacity="${.6+r()*.4}"/>`}}
   const hol=(top&&fins(top).includes('holo'))||(base&&fins(base).includes('holo'));
   return`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><clipPath id="nc${uid}"><path d="M14 64C14 26 34 8 60 8s46 18 46 56v86c0 8-6 14-14 14H28c-8 0-14-6-14-14z"/></clipPath><linearGradient id="ng${uid}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>${hol?`<linearGradient id="nh${uid}" x1="0" x2="1"><stop offset="0" stop-color="#ff6ad5" stop-opacity=".25"/><stop offset=".33" stop-color="#ffe86a" stop-opacity=".2"/><stop offset=".66" stop-color="#6affd8" stop-opacity=".22"/><stop offset="1" stop-color="#6a8bff" stop-opacity=".25"/></linearGradient>`:''}</defs><g clip-path="url(#nc${uid})"><rect width="120" height="170" fill="${bc}"/>${fx}${hol?`<rect width="120" height="170" fill="url(#nh${uid})"/>`:''}<rect width="120" height="170" fill="url(#ng${uid})"/></g><path d="M14 64C14 26 34 8 60 8s46 18 46 56v86c0 8-6 14-14 14H28c-8 0-14-6-14-14z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/></svg>`}
+// ---------- realistic nails: color, shading and sparkle read from each polish's own photos ----------
+// A "look" is worked out once per photo and kept on the phone: three tones of the polish body (shadow, middle, light)
+// and the colors of the bits that sparkle (flakes, glitter, shimmer), with how much of the polish they cover.
+const LOOKK='swatchbook-looks',LOOKV=3;let LOOKS={};try{LOOKS=JSON.parse(localStorage.getItem(LOOKK)||'{}')||{}}catch{}
+let lookSaveT;const lookSave=()=>{clearTimeout(lookSaveT);lookSaveT=setTimeout(()=>{try{localStorage.setItem(LOOKK,JSON.stringify(LOOKS))}catch{}},400)};
+// the nail close-up shows the polish best, then your own photo, then the bottle shot
+const lookSrc=p=>{for(const k of[okImg(p.img2)?p.img2:null,p.photo,okImg(p.img)?p.img:null]){const u=k&&psrc(k);if(u)return{k,u}}return null};
+const LQ={},lqList=[];let lqOn=0;
+function lookOf(p){if(!p)return null;const s=lookSrc(p);if(!s)return null;const L=LOOKS[p.id];
+  if(L&&L.v===LOOKV&&L.s===s.k&&L.c===p.color)return L;
+  if(!LQ[p.id]){LQ[p.id]=1;lqList.push([p,s]);lqPump()}return null}
+function lqPump(){while(lqOn<3&&lqList.length){const[p,s]=lqList.shift();lqOn++;const im=new Image();
+  const done=L=>{lqOn--;delete LQ[p.id];if(L){LOOKS[p.id]={v:LOOKV,s:s.k,c:p.color,...L};lookSave();nailRedraw(p.id)}lqPump()};
+  im.onload=()=>{let L=null;try{L=readLook(im,p)}catch{}done(L||{n:1})};im.onerror=()=>done(null);im.decoding='async';im.src=s.u}}
+const skinLike=([r,g,b])=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b);return r>g&&g>=b-10&&r-b>15&&mx>40&&(mx-mn)/mx>.15&&(mx-mn)/mx<.62&&(r-g)>(g-b)*.5};
+const toHex=([r,g,b])=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+function readLook(im,p){const M=120,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(8,Math.round(im.naturalWidth*k)),H=Math.max(8,Math.round(im.naturalHeight*k));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,N=W*H,px=i=>[d[i*4],d[i*4+1],d[i*4+2]];
+  // background = the middle value of the border pixels
+  const bd=[];for(let i=0;i<W;i++)bd.push(i,(H-1)*W+i);for(let j=0;j<H;j++)bd.push(j*W,j*W+W-1);
+  const bg=[0,1,2].map(ch=>{const v=bd.map(i=>d[i*4+ch]).sort((a,b)=>a-b);return v[v.length>>1]});
+  const keepSkin=skinLike(rgb(p.color)),cand=new Uint8Array(N),LB=new Float32Array(N*3);
+  for(let j=Math.floor(H*.04);j<Math.ceil(H*.96);j++)for(let i=Math.floor(W*.04);i<Math.ceil(W*.96);i++){const q=j*W+i,v=px(q);
+    if(Math.hypot(v[0]-bg[0],v[1]-bg[1],v[2]-bg[2])<36)continue;if(!keepSkin&&skinLike(v))continue;cand[q]=1;const l=lab(v);LB[q*3]=l[0];LB[q*3+1]=l[1];LB[q*3+2]=l[2]}
+  const dA=(q,A)=>Math.hypot(LB[q*3]-A[0],LB[q*3+1]-A[1],LB[q*3+2]-A[2]),chroma=q=>Math.hypot(LB[q*3+1],LB[q*3+2]);
+  const bins=(qs,wf)=>{const B={};let tot=0;for(const q of qs){const v=px(q),w=wf?wf(q):1,key=(v[0]>>5)+'-'+(v[1]>>5)+'-'+(v[2]>>5),b=B[key]||(B[key]=[0,0,0,0]);b[0]+=w;b[1]+=v[0]*w;b[2]+=v[1]*w;b[3]+=v[2]*w;tot+=w}
+    const out=[];for(const b of Object.values(B).sort((a,b)=>b[0]-a[0])){if(b[0]<tot*.04||out.length>=6)break;const h=toHex([b[1]/b[0],b[2]/b[0],b[3]/b[0]]);if(out.some(o=>dE(o[0],h)<12))continue;out.push([h,+(b[0]/tot).toFixed(3)])}return out};
+  const all_=[];for(let q=0;q<N;q++)if(cand[q])all_.push(q);if(all_.length<30)return{n:1};
+  if(isTopper(p)){// a topper: the flakes and sparkle are what count, not the dark base under it in the photo
+    const pool=all_.filter(q=>chroma(q)>18&&LB[q*3]>14);const f=pool.length>=20?bins(pool,q=>Math.min(3,chroma(q)/25)):[];
+    return{f:[[okHex(p.color),1],...f.filter(a=>dE(a[0],p.color)>14)].slice(0,6),d:Math.min(1,(pool.length+8)/all_.length)}}
+  let A=lab(rgb(p.color)),body=all_.filter(q=>dA(q,A)<24);
+  if(body.length<25){const top=bins(all_)[0];if(!top)return{n:1};A=lab(rgb(top[0]));body=all_.filter(q=>dA(q,A)<24);if(body.length<25)return{n:1}}
+  const isB=new Uint8Array(N);for(const q of body)isB[q]=1;
+  const byL=[...body].sort((a,b)=>LB[a*3]-LB[b*3]),avg=qs=>{const s=[0,0,0];for(const q of qs){const v=px(q);s[0]+=v[0];s[1]+=v[1];s[2]+=v[2]}return toHex(s.map(v=>v/qs.length))};
+  const n15=Math.max(3,Math.floor(byL.length*.15)),t=[avg(byL.slice(0,n15)),avg(body),avg(byL.slice(-n15))],M_=lab(rgb(t[1]));
+  // sparkle: colors that stand out from the polish and sit inside it (so a label or a ring on the hand doesn't count)
+  const fl=[];for(const q of all_){if(isB[q])continue;if(!(chroma(q)>22||LB[q*3]>72))continue;if(dA(q,M_)<26)continue;
+    const i=q%W,j=(q-i)/W;let nb=0;for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const ii=i+di,jj=j+dj;if(ii>=0&&jj>=0&&ii<W&&jj<H&&isB[jj*W+ii])nb++}if(nb>=3)fl.push(q)}
+  return{t,f:fl.length>=6?bins(fl):[],d:+Math.min(1,fl.length/(fl.length+body.length)).toFixed(3)}}
+
+// ---- painting ----
+const rgba=(h,a)=>{const[r,g,b]=rgb(h);return`rgba(${r},${g},${b},${a})`};
+const NAILP='M17 62C17 25 37 7 60 7S103 25 103 62V136C103 155 84 164 60 164S17 155 17 136Z';
+const SMILE='M17 62C17 25 37 7 60 7S103 25 103 62V66C84 50 36 50 17 66Z';
+function polishTones(p,L){if(L?.t)return L.t;const c=pcol(p),[h,s,l]=hsl(c);return[hslHex(h,s,Math.max(0,l*.68)),c,hslHex(h,Math.min(1,s*1.05),Math.min(.94,l+(1-l)*.28))]}
+function polishFlecks(p,L){if(L?.f?.length)return L.f.map(a=>a[0]);const[h,s,l]=hsl(pcol(p));return[hslHex((h+25)%360,Math.max(.5,s),Math.min(.82,l+.2)),hslHex((h+335)%360,Math.max(.5,s),Math.min(.86,l+.28)),'#ffffff']}
+const RAINBOW=['#ff4fa3','#ffb347','#fff36b','#6dffb0','#4fd2ff','#8a6bff','#ff4fa3'];
+function dots(x,r,n,cols,rad,a0,a1,box=[17,7,86,157]){for(let i=0;i<n;i++){x.globalAlpha=a0+r()*(a1-a0);x.fillStyle=cols[Math.floor(r()*cols.length)];const rr=rad[0]+r()*(rad[1]-rad[0]);x.beginPath();x.arc(box[0]+r()*box[2],box[1]+r()*box[3],rr,0,7);x.fill()}x.globalAlpha=1}
+function flakes(x,r,n,cols,sz,a0=.75){for(let i=0;i<n;i++){const cx=17+r()*86,cy=7+r()*157,s=sz[0]+r()*(sz[1]-sz[0]),a=r()*7,k=3+Math.floor(r()*3);x.beginPath();
+  for(let v=0;v<k;v++){const t=a+v/k*6.283+(r()-.5)*.9,rr=s*(.45+r()*.6);x[v?'lineTo':'moveTo'](cx+Math.cos(t)*rr,cy+Math.sin(t)*rr*.85)}x.closePath();
+  const fc=cols[Math.floor(r()*cols.length)],[fh,fs,fl_]=hsl(fc);x.globalAlpha=a0+r()*(1-a0);x.fillStyle=fc;x.fill();x.globalAlpha=.04+r()*.2;x.fillStyle='#fff';x.fill();x.globalAlpha=.55;x.lineWidth=.7;x.strokeStyle=hslHex(fh,fs,Math.min(.92,fl_+.3));x.stroke();x.globalAlpha=1}}
+function hexes(x,r,n,cols,sz){for(let i=0;i<n;i++){const cx=17+r()*86,cy=7+r()*157,s=sz[0]+r()*(sz[1]-sz[0]),a=r();x.beginPath();for(let v=0;v<6;v++){const t=a+v*1.047;x[v?'lineTo':'moveTo'](cx+Math.cos(t)*s,cy+Math.sin(t)*s)}x.closePath();
+  x.globalAlpha=.85;x.fillStyle=cols[Math.floor(r()*cols.length)];x.fill();x.globalAlpha=.55;x.fillStyle='#fff';x.beginPath();x.arc(cx-s*.3,cy-s*.3,s*.35,0,7);x.fill();x.globalAlpha=1}}
+// one polish covering the whole nail
+function paintPolish(x,p,r,under){const L=lookOf(p),f=fins(p),[dk,md,lt]=polishTones(p,L),fl=polishFlecks(p,L),fd=L?.d??.15,has=k=>f.includes(k);
+  const top=isTopper(p);
+  if(!top||!under){x.fillStyle=md;x.fillRect(0,0,120,170)}
+  else if(has('jelly')||has('crelly')){x.globalAlpha=.22;x.fillStyle=md;x.fillRect(0,0,120,170);x.globalAlpha=1}
+  if(!top){// curve of the nail: darker at the sides, lit along the middle, a little deeper at the cuticle
+    let g=x.createLinearGradient(17,0,103,0);g.addColorStop(0,rgba(dk,.85));g.addColorStop(.28,rgba(dk,0));g.addColorStop(.7,rgba(dk,0));g.addColorStop(1,rgba(dk,.7));x.fillStyle=g;x.fillRect(0,0,120,170);
+    g=x.createRadialGradient(54,48,4,54,60,70);g.addColorStop(0,rgba(lt,.55));g.addColorStop(1,rgba(lt,0));x.fillStyle=g;x.fillRect(0,0,120,170);
+    g=x.createLinearGradient(0,120,0,166);g.addColorStop(0,rgba(dk,0));g.addColorStop(1,rgba(dk,has('jelly')||has('crelly')?.75:.45));x.fillStyle=g;x.fillRect(0,0,120,170);
+    if(has('jelly')||has('crelly')){g=x.createLinearGradient(0,7,0,40);g.addColorStop(0,rgba(lt,.45));g.addColorStop(1,rgba(lt,0));x.fillStyle=g;x.fillRect(0,0,120,170)}
+    if(has('thermal')){const tc=fl.find(c=>hsl(c)[2]>hsl(md)[2])||lt;g=x.createLinearGradient(0,7,0,70);g.addColorStop(0,rgba(tc,.95));g.addColorStop(.6,rgba(tc,.5));g.addColorStop(1,rgba(tc,0));x.fillStyle=g;x.fillRect(0,0,120,170)}
+    if(has('multichrome')&&fl.length){g=x.createLinearGradient(17,7,103,164);const cs=[md,...fl.slice(0,3)];cs.forEach((c,i)=>g.addColorStop(i/(cs.length-1||1),rgba(c,i?.55:0)));x.globalCompositeOperation='soft-light';x.fillStyle=g;x.fillRect(0,0,120,170);x.globalCompositeOperation='source-over';
+      g=x.createLinearGradient(17,7,103,164);g.addColorStop(.25,rgba(fl[0],0));g.addColorStop(.5,rgba(fl[0],.35));g.addColorStop(.75,rgba(fl[1]||fl[0],0));x.fillStyle=g;x.fillRect(0,0,120,170)}
+    if(has('magnetic')){const mc=fl[0]||lt;g=x.createLinearGradient(17,0,103,0);g.addColorStop(.25,rgba(mc,0));g.addColorStop(.5,rgba(mc,.7));g.addColorStop(.75,rgba(mc,0));x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(0,0,120,170);x.globalCompositeOperation='source-over'}
+    if(has('metallic')){for(let i=0;i<26;i++){const xx=17+r()*86;g=x.createLinearGradient(0,7,0,164);g.addColorStop(0,rgba(lt,0));g.addColorStop(.3+r()*.4,rgba(lt,.12+r()*.2));g.addColorStop(1,rgba(lt,0));x.fillStyle=g;x.fillRect(xx,0,1+r()*2.5,170)}}}
+  // the sparkle, in the polish's own colors
+  const spark=fl.length?fl:[lt],dens=.35+Math.min(1,fd*3);
+  if(has('shimmer')||has('metallic')||has('multichrome')||has('magnetic'))dots(x,r,Math.round(700*dens),[...spark,lt,lt],[.35,.85],.3,.9);
+  if(has('reflective'))dots(x,r,Math.round(160*dens),['#ffffff',...spark],[.4,.95],.6,1);
+  if(has('holo')){x.globalCompositeOperation='screen';const g=x.createRadialGradient(150,196,104,150,196,142);RAINBOW.forEach((c,i)=>g.addColorStop(i/(RAINBOW.length-1),rgba(c,i===0||i===RAINBOW.length-1?0:top?.16:.2)));x.fillStyle=g;x.fillRect(0,0,120,170);x.globalCompositeOperation='source-over';
+    dots(x,r,Math.round(420*dens),RAINBOW,[.3,.75],.3,.9);dots(x,r,Math.round(220*dens),[lt,...spark],[.3,.7],.4,.9)}
+  if(has('glitter'))hexes(x,r,Math.round((top?60:34)*dens),spark,[1.1,2.4]);
+  if(has('flake'))flakes(x,r,Math.round((top?34:20)*dens+6),spark,[3,8.5]);
+  if(top&&!has('glitter')&&!has('flake')&&!has('holo'))dots(x,r,Math.round(420*dens),spark,[.4,.9],.4,.95)}
+// stamping: a little pattern in the second polish
+function stampPat(x,p,r){const c=polishTones(p,lookOf(p))[1],k=Math.floor(r()*4);x.fillStyle=c;x.strokeStyle=c;x.lineWidth=2.2;
+  if(k===0)for(let j=0;j<10;j++)for(let i=0;i<7;i++){x.beginPath();x.arc(20+i*14+(j%2)*7,12+j*16,2.6,0,7);x.fill()}
+  else if(k===1)for(let i=-6;i<14;i++){x.beginPath();x.moveTo(i*12,170);x.lineTo(i*12+90,0);x.stroke()}
+  else if(k===2)for(let n=0;n<11;n++){const cx=20+r()*80,cy=15+r()*140,s=5+r()*5;x.beginPath();for(let v=0;v<10;v++){const t=v*.628-1.57,rr=v%2?s*.45:s;x.lineTo(cx+Math.cos(t)*rr,cy+Math.sin(t)*rr)}x.closePath();x.fill()}
+  else for(let n=0;n<14;n++){const cx=20+r()*80,cy=12+r()*146,s=4+r()*4;x.lineWidth=1.8;x.beginPath();x.ellipse(cx,cy,s,s*.75,r()*3,0,7);x.stroke();x.beginPath();x.arc(cx+r()*2-1,cy,s*.3,0,7);x.fill()}}
+// spec: {b base, t topper, tip, g gradient-to, st stamp}, all polishes
+function paintNail(x,sp,key){const r=seed(key),P=new Path2D(NAILP),matte=sp.b&&fins(sp.b).includes('matte');
+  x.save();x.shadowColor='rgba(36,22,64,.22)';x.shadowBlur=6;x.shadowOffsetY=2;x.fillStyle=sp.b?polishTones(sp.b,lookOf(sp.b))[1]:'#e9e2f5';x.fill(P);x.restore();
+  x.save();x.clip(P);
+  if(sp.b)paintPolish(x,sp.b,r);else{x.fillStyle='#efe9f7';x.fillRect(0,0,120,170)}
+  const over=(p,tip)=>{const o=document.createElement('canvas');o.width=x.canvas.width;o.height=x.canvas.height;const y=o.getContext('2d');y.setTransform(x.getTransform());y.clip(P);paintPolish(y,p,seed(key+'o'));
+    y.globalCompositeOperation='destination-in';if(tip){y.fillStyle='#000';y.fill(new Path2D(SMILE))}else{const g=y.createLinearGradient(0,150,0,10);g.addColorStop(.15,'rgba(0,0,0,0)');g.addColorStop(.75,'rgba(0,0,0,1)');y.fillStyle=g;y.fillRect(0,0,120,170)}
+    x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(o,0,0);x.restore()};
+  if(sp.g)over(sp.g,false);
+  if(sp.tip)over(sp.tip,true);
+  if(sp.st)stampPat(x,sp.st,r);
+  if(sp.t)paintPolish(x,sp.t,seed(key+'t'),true);
+  // a glossy top coat: soft streak down the left, a bright point near the tip, shade along the cuticle
+  if(!matte){let g=x.createLinearGradient(26,0,40,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g;x.beginPath();x.moveTo(30,30);x.bezierCurveTo(24,60,24,100,29,128);x.lineTo(36,126);x.bezierCurveTo(32,98,32,62,38,34);x.closePath();x.fill();
+    g=x.createRadialGradient(46,22,0,46,22,14);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,120,170)}
+  else{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,0,120,170)}
+  x.restore();x.lineWidth=1.2;x.strokeStyle='rgba(36,22,64,.18)';x.stroke(P)}
+// nails become <img> tags so they fit the html templates; when a photo has been read the picture updates itself
+const NAILC=new Map(),NAILS=new Map();
+const spKey=sp=>['b','t','tip','g','st'].map(k=>sp[k]?.id||'').join('|');
+function nailURL(kind,sp,w,h,key){const c=document.createElement('canvas'),k=Math.min(3,Math.max(1,devicePixelRatio||1));c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');
+  if(kind==='hand')paintHand(x,sp,w*k,h*k,key);else{x.scale(c.width/120,c.height/170);paintNail(x,sp,key)}return c.toDataURL('image/png')}
+function nailImg(sp,w,cls='',alt=''){const key='n'+w+'|'+spKey(sp);if(!NAILC.has(key))NAILC.set(key,nailURL('nail',sp,w,Math.round(w*170/120),key));NAILS.set(key,['nail',sp,w,Math.round(w*170/120)]);
+  return`<img class="rnail ${cls}" data-nk="${esc(key)}" src="${NAILC.get(key)}" width="${w}" height="${Math.round(w*170/120)}" alt="${esc(alt)}"${alt?'':' aria-hidden="true"'}>`}
+function nailRedraw(id){for(const[key,[kind,sp,w,h]]of NAILS){const ids=kind==='hand'?sp.flatMap(n=>Object.values(n).map(p=>p?.id)):Object.values(sp).map(p=>p?.id);if(!ids.includes(id))continue;
+    const els=document.querySelectorAll(`img[data-nk="${CSS.escape(key)}"]`);if(!els.length){NAILC.delete(key);NAILS.delete(key);continue}
+    const u=nailURL(kind,sp,w,h,key);NAILC.set(key,u);els.forEach(e=>e.src=u)}}
+// a hand: five nails, thumb to pinky
+const FING=[[.2,1.12,46,-16],[.39,.96,12,-6],[.58,1,0,0],[.77,.94,10,6],[.93,.78,34,14]];
+function paintHand(x,nails,W,H,key){const u=H/230;nails.forEach((sp,i)=>{const[cx,sc,dy,rot]=FING[i],w=96*sc*u;x.save();x.translate(W*cx,dy*u+10*u+w*170/120/2);x.rotate(rot*Math.PI/180);x.translate(-w/2,-w*170/120/2);x.scale(w/120,w/120);paintNail(x,sp,key+i);x.restore()})}
+function handImg(nails,w,cls='',alt=''){const h=Math.round(w*230/560),key='h'+w+'|'+nails.map(spKey).join('/');if(!NAILC.has(key))NAILC.set(key,nailURL('hand',nails,w,h,key));NAILS.set(key,['hand',nails,w,h]);
+  return`<img class="rhand ${cls}" data-nk="${esc(key)}" src="${NAILC.get(key)}" width="${w}" height="${h}" alt="${esc(alt)}"${alt?'':' aria-hidden="true"'}>`}
 function drawLab(){const b=LAB.base&&byId[LAB.base],t=LAB.top&&byId[LAB.top];
   const slot=(k,p,l)=>`<button class="slot${LAB.pick===k?' on':''}" data-slot="${k}">${p?`<span class="sb${CUT?.[p.id]?'':' ph'}">${bott(p,'ls'+k).h}</span><span><small>${l}</small><b>${esc(p.name)}</b><em>${esc(p.brand)}</em></span>`:`<span class="sb empty">+</span><span><small>${l}</small><b>Pick a polish</b></span>`}</button>`;
   let pick='';if(LAB.pick){const q=LAB.q.trim().toLowerCase();let L=LAB.pick==='top'?all.filter(isTopper):all.filter(p=>!isTopper(p)&&!fins(p).includes('base'));
@@ -1644,9 +1795,9 @@ function drawLab(){const b=LAB.base&&byId[LAB.base],t=LAB.top&&byId[LAB.top];
     pick=`<div class="lpick"><input type="search" id="labQ" placeholder="Search ${LAB.pick==='top'?'toppers':'bases'}" value="${esc(LAB.q)}" aria-label="Search">${!q&&sug.length?`<p class="sub">Best matches first</p>`:''}<div class="lgrid">${L.slice(0,60).map((p,i)=>`<button data-pk2="${esc(p.id)}" class="${CUT?.[p.id]?'':'ph'}" aria-label="${esc(p.name)}">${bott(p,'lp'+i).h}<small>${esc(p.name)}</small></button>`).join('')||'<p class="sub">No matches.</p>'}</div></div>`}
   const cs=COMBOS();
   $('scr').innerHTML=`<p class="lead">Pick a base and a topper to preview them together, then save the ones you love.</p>
-  <div class="labw"><div class="lnail">${nailSVG(b,t,'big')}</div><div class="lslots">${slot('base',b,'Base')}${slot('top',t,'Topper')}</div></div>${pick}
+  <div class="labw"><div class="lnail">${b||t?nailImg({b,t},130,'','Preview of '+[b?.name,t?.name].filter(Boolean).join(' with ')):nailSVG(b,t,'big')}</div><div class="lslots">${slot('base',b,'Base')}${slot('top',t,'Topper')}</div></div>${pick}
   ${b&&t?`<div class="lsave"><input id="labName" value="${esc(b.name+' + '+t.name)}" aria-label="Combo name"><button class="pri" id="labSave">Save combo</button></div>`:''}
-  <div class="combos"><h3>Your combos</h3>${cs.length?`<div class="cgrid">${cs.map(c=>{const B=byId[c.base],T=byId[c.top];return`<div class="combo"><button data-load="${esc(c.id)}">${nailSVG(B,T,'c'+c.id.slice(-6))}${(()=>{const pr=[B?.name,T?.name].filter(Boolean).join(' + ');return`<b>${esc(c.name)}</b>${pr&&pr!==c.name?`<small>${esc(pr)}</small>`:''}`})()}</button><button class="cx" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.name)}">×</button></div>`}).join('')}</div>`:'<p class="sub">No combos yet. Saved combos show up here.</p>'}</div>`;
+  <div class="combos"><h3>Your combos</h3>${cs.length?`<div class="cgrid">${cs.map(c=>{const B=byId[c.base],T=byId[c.top];return`<div class="combo"><button data-load="${esc(c.id)}">${B||T?nailImg({b:B,t:T},64):nailSVG(B,T,'c'+c.id.slice(-6))}${(()=>{const pr=[B?.name,T?.name].filter(Boolean).join(' + ');return`<b>${esc(c.name)}</b>${pr&&pr!==c.name?`<small>${esc(pr)}</small>`:''}`})()}</button><button class="cx" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.name)}">×</button></div>`}).join('')}</div>`:'<p class="sub">No combos yet. Saved combos show up here.</p>'}</div>`;
   if(LAB.pick)setTimeout(()=>{const i=$('labQ');if(i){i.oninput=()=>{LAB.q=i.value;const pos=i.selectionStart;drawLab();const j=$('labQ');j.focus();j.setSelectionRange(pos,pos)}}},0)}
 $('scr').addEventListener('click',async e=>{
   if(SCR==='lab'){const s=e.target.closest('[data-slot]');if(s){LAB.pick=LAB.pick===s.dataset.slot?null:s.dataset.slot;LAB.q='';drawLab();return}
@@ -1656,6 +1807,109 @@ $('scr').addEventListener('click',async e=>{
     const d=e.target.closest('[data-del]');if(d&&db){const c=DOCS.find(x=>x.id===d.dataset.del);await db.doc('polishes/'+d.dataset.del).delete().catch(()=>{});toast(`Deleted ${c?.name||'the combo'}.`);return}}
   if(SCR==='audit'){const f=e.target.closest('[data-fix]');if(f){const c=f.dataset.c;await upd(f.dataset.fix,{color:c,families:[famOf(c)]});toast('Color updated.');return}
     const o=e.target.closest('[data-ok]');if(o){await upd(o.dataset.ok,{auditOk:byId[o.dataset.ok]?.color||null});return}}
+},true);
+// ---------- designs: color combos, themes and nail art ideas ----------
+// saved as docs in the same collection with design:true {name, theme, tech, ps:[polish ids], top, notes, added}
+const TECH=[['solid','Solid','One color on every nail.'],['accent','Accent nail','One color, with the ring finger in another.'],['skittle','Skittle','A different color on each nail.'],['ombre','Ombre hand','Light to dark across the fingers.'],['gradient','Gradient','Sponged from one color into the next on every nail.'],['french','French tip','A base with a colored tip.'],['stamp','Stamping','A pattern stamped over a base.']];
+const TSLOT={solid:['Color'],accent:['Main','Accent'],skittle:['Color 1','Color 2','Color 3','Color 4','Color 5'],ombre:['Color 1','Color 2','Color 3','Color 4','Color 5'],gradient:['Bottom','Tip'],french:['Base','Tip'],stamp:['Base','Stamp']};
+const DESIGNS=()=>DOCS.filter(d=>d.design).sort((a,b)=>(b.added||0)-(a.added||0));
+function designNails(d){const P=(d.ps||[]).map(i=>byId[i]).filter(Boolean),t=d.top&&byId[d.top]||null,F=[0,1,2,3,4];
+  if(!P.length)return F.map(()=>({t}));const a=P[0],b=P[1]||P[0];
+  switch(d.tech){case'accent':return F.map(i=>({b:i===3?b:a,t}));
+    case'skittle':return F.map(i=>({b:P[i%P.length],t}));
+    case'ombre':{const S=[...P].sort((x,y)=>hsl(okHex(y.color))[2]-hsl(okHex(x.color))[2]);return F.map(i=>({b:S[Math.min(S.length-1,Math.floor(i*S.length/5))],t}))}
+    case'gradient':return F.map(()=>({b:a,g:P[1]||null,t}));
+    case'french':return F.map(()=>({b:a,tip:P[1]||null,t}));
+    case'stamp':return F.map(()=>({b:a,st:P[1]||null,t}));
+    default:return F.map(()=>({b:a,t}))}}
+// theme ideas, built from what's on your shelf
+const hIn=(h,a,b)=>a<=b?h>=a&&h<=b:h>=a||h<=b;
+const sl=(h,s,l,fx)=>p=>{const[H,Sa,L]=hsl(okHex(p.color));if(h&&!(Sa>.12&&hIn(H,h[0],h[1])))return 0;if(Sa<s[0]||Sa>s[1]||L<l[0]||L>l[1])return 0;let sc=1;if(fx)for(const f of fins(p))if(fx.includes(f))sc+=.6;return sc};
+const DTHEMES=[
+  {k:'winter',n:'Winter frost',d:'Icy blues and snowy whites with a little sparkle.',m:[12,1,2],tech:'skittle',s:[sl([180,245],[0,1],[.5,.95]),sl(null,[0,.22],[.68,1],['shimmer','metallic','holo']),sl([195,250],[.25,1],[.15,.5]),sl([170,260],[0,1],[.3,.9],['holo','flake','glitter','shimmer'])]},
+  {k:'holiday',n:'Holiday sparkle',d:'Red, green and gold, all dressed up.',m:[11,12],tech:'skittle',s:[sl([345,15],[.45,1],[.22,.6]),sl([95,165],[.3,1],[.15,.5]),sl([35,60],[.3,1],[.35,.75],['metallic','shimmer','glitter','holo'])],top:1},
+  {k:'love',n:'Love notes',d:'Reds and pinks with one sweet accent.',m:[1,2],tech:'accent',s:[sl([340,12],[.45,1],[.2,.55]),sl([310,350],[.3,1],[.55,.9])]},
+  {k:'spring',n:'Spring garden',d:'Blossom, mint, lilac and butter.',m:[3,4,5],tech:'skittle',s:[sl([320,15],[.2,1],[.68,.95]),sl([90,175],[.2,1],[.6,.92]),sl([250,300],[.15,1],[.6,.92]),sl([45,70],[.3,1],[.6,.92])]},
+  {k:'summer',n:'Summer brights',d:'Loud, juicy color on every finger.',m:[6,7,8],tech:'skittle',s:[sl([10,40],[.6,1],[.4,.7]),sl([315,345],[.6,1],[.4,.7]),sl([45,70],[.6,1],[.45,.75]),sl([160,200],[.5,1],[.35,.65]),sl([80,150],[.55,1],[.35,.65])]},
+  {k:'ocean',n:'Ocean day',d:'Shallow water out to the deep sea.',m:[5,6,7,8],tech:'ombre',s:[sl([170,200],[.3,1],[.55,.9]),sl([170,215],[.3,1],[.3,.6]),sl([200,245],[.3,1],[.15,.45]),sl([210,240],[.3,1],[.05,.3])]},
+  {k:'fall',n:'Fall harvest',d:'Rust, mustard, wine and olive.',m:[9,10,11],tech:'skittle',s:[sl([10,35],[.35,1],[.2,.5]),sl([38,55],[.4,1],[.3,.6]),sl([330,10],[.3,1],[.1,.35]),sl([55,100],[.2,.8],[.15,.45])]},
+  {k:'spooky',n:'Spooky season',d:'Black, pumpkin, potion purple and slime green.',m:[10],tech:'skittle',s:[sl(null,[0,1],[0,.12]),sl([15,38],[.6,1],[.35,.65]),sl([265,300],[.35,1],[.15,.5]),sl([75,130],[.5,1],[.3,.6])]},
+  {k:'galaxy',n:'Galaxy night',d:'A deep base under something that sparkles.',m:[],tech:'solid',s:[sl([220,300],[.2,1],[.04,.3])],top:1},
+  {k:'jewel',n:'Jewel box',d:'Emerald, sapphire, amethyst and ruby.',m:[],tech:'skittle',s:[sl([130,170],[.35,1],[.12,.42]),sl([210,240],[.4,1],[.12,.45]),sl([270,300],[.3,1],[.12,.45]),sl([335,10],[.45,1],[.12,.42])]},
+  {k:'neutral',n:'Quiet neutrals',d:'Nudes, taupes and soft browns for every day.',m:[],tech:'ombre',s:[sl([0,50],[0,.45],[.6,.9]),sl([0,50],[0,.45],[.35,.65]),sl([0,50],[0,.5],[.15,.4])]},
+  {k:'french',n:'Modern French',d:'A soft base with a bright tip.',m:[],tech:'french',s:[sl(null,[0,.6],[.72,.97]),sl(null,[.45,1],[.3,.7])]},
+  {k:'mono',n:'Shades of one',d:'One color family, light to dark.',m:[],gen:'mono'},
+  {k:'comp',n:'Opposites attract',d:'Two colors from across the color wheel.',m:[],gen:'comp'},
+  {k:'stamp',n:'Stamp it',d:'A light base with a dark stamping polish.',m:[],tech:'stamp',s:[sl(null,[0,1],[.6,.95]),sl(null,[0,1],[0,.2])]}];
+const THN=Object.fromEntries(DTHEMES.map(t=>[t.k,t.n]));
+function ideaFor(T,n){const r=seed(T.k+'|'+n+'|'+all.length),used=new Set(),bases=all.filter(p=>!isTopper(p)&&!fins(p).includes('base'));
+  const pick=f=>{const c=bases.filter(p=>!used.has(p.id)).map(p=>[f(p),p]).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,8);if(!c.length)return null;const p=c[Math.floor(r()*c.length)][1];used.add(p.id);return p};
+  let ps=[],tech=T.tech,top=null;
+  if(T.gen==='mono'){const fam={};bases.forEach(p=>{const f=fams(p)[0];(fam[f]||(fam[f]=[])).push(p)});const ok=Object.entries(fam).filter(([f,a])=>a.length>=3&&CHROMA.has(f));if(!ok.length)return null;
+    const a=ok[Math.floor(r()*ok.length)][1],S=[...a].sort((x,y)=>hsl(okHex(y.color))[2]-hsl(okHex(x.color))[2]),k=Math.min(5,S.length),o=Math.floor(r()*(S.length-k+1));
+    ps=[...new Set([...Array(k)].map((_,i)=>S[Math.round(i*(S.length-1)/(k-1))]))];if(S.length>k&&o)ps=S.slice(o,o+k);tech='ombre'}
+  else if(T.gen==='comp'){const A=bases.filter(p=>hsl(okHex(p.color))[1]>.4);for(let i=0;i<30&&!ps.length;i++){const a=A[Math.floor(r()*A.length)];if(!a)break;const ha=hsl(okHex(a.color))[0],B=A.filter(b=>hueD(hsl(okHex(b.color))[0],ha)>150);if(B.length)ps=[a,B[Math.floor(r()*B.length)]]}tech='accent'}
+  else for(const f of T.s){const p=pick(f);if(p)ps.push(p)}
+  if(T.top){const ts=all.filter(isTopper),sp=ts.filter(p=>fins(p).some(f=>['holo','flake','glitter'].includes(f)));const L=sp.length?sp:ts;if(L.length)top=L[Math.floor(r()*L.length)]}
+  if(ps.length<(TSLOT[tech].length===1?1:2)||(T.k==='galaxy'&&!top))return null;
+  return{theme:T.k,name:T.n,tech,ps:ps.map(p=>p.id),top:top?.id||null}}
+// what goes well with the colors picked so far
+function goesWith(sel,tech,n=8){const S=sel.filter(Boolean);if(!S.length)return[];const H=S.map(p=>hsl(okHex(p.color)));
+  return all.filter(p=>!isTopper(p)&&!S.includes(p)&&!fins(p).includes('base')).map(p=>{const[h,s,l]=hsl(okHex(p.color));let sc=0;
+    for(const[h2,s2,l2]of H){const d=hueD(h,h2),dl=Math.abs(l-l2);if(tech==='ombre'||tech==='gradient')sc+=(s>.15&&s2>.15?(d<30?1.4:d<60?.6:0):(s<.15&&s2<.15?1:0))+(dl>.08&&dl<.35?.6:0);
+      else if(tech==='french'||tech==='stamp')sc+=dl*2+(d>120?.4:0);
+      else sc+=(s>.15&&s2>.15?(d<35?.8:d>150?1.1:d>100?.7:.2):.6)+Math.min(.5,dl)}
+    return[sc/H.length,p]}).sort((a,b)=>b[0]-a[0]).slice(0,n).map(a=>a[1])}
+let DZ={ed:null,pick:null,q:'',n:{},f:'all',more:false};
+const dzNames=d=>[...(d.ps||[]).map(i=>byId[i]?.name),d.top&&byId[d.top]?.name].filter(Boolean).join(', ');
+const dzSub=d=>[THN[d.theme],TECH.find(t=>t[0]===d.tech)?.[1]].filter(Boolean).join(' · ');
+function drawDesigns(){if(DZ.ed)return drawDesignEd();
+  const ds=DESIGNS(),th=[...new Set(ds.map(d=>d.theme).filter(Boolean))],shown=DZ.f==='all'?ds:ds.filter(d=>d.theme===DZ.f),mo=new Date().getMonth()+1;
+  const ideas=[...DTHEMES].sort((a,b)=>(b.m.includes(mo)?1:0)-(a.m.includes(mo)?1:0)).map(T=>[T,ideaFor(T,DZ.n[T.k]||0)]).filter(a=>a[1]);
+  $('scr').innerHTML=`<p class="lead">Plan your next mani: color combos, themes and nail art ideas, painted with your own polishes.</p>
+  <button class="pri dznew" data-dnew>+ New design</button>
+  <section class="dzs"><h3>Your designs</h3>${ds.length?`${th.length>1?`<div class="moods dzf">${['all',...th].map(k=>`<button data-dflt="${esc(k)}" aria-pressed="${DZ.f===k}">${esc(k==='all'?'All':THN[k]||k)}</button>`).join('')}</div>`:''}
+    <div class="dgrid">${shown.map(d=>`<button class="dcard" data-dopen="${esc(d.id)}">${handImg(designNails(d),300,'','')}<b>${esc(d.name)}</b><small>${esc(dzSub(d))}</small><small class="dnm">${esc(dzNames(d))}</small></button>`).join('')}</div>`:'<p class="sub">No designs yet. Start one, or save an idea below.</p>'}</section>
+  <section class="dzs"><h3>Ideas from your shelf</h3><p class="sub">Made from polishes you own, in-season themes first. Shuffle for a new mix.</p>
+    <div class="dgrid">${ideas.slice(0,DZ.more?99:6).map(([T,d])=>`<div class="dcard idea">${handImg(designNails(d),300,'',`${T.n}: ${dzNames(d)}`)}<b>${esc(T.n)}</b><small>${esc(T.d)}</small><small class="dnm">${esc(dzNames(d))}</small><span class="dbtns"><button data-dshuf="${T.k}">Shuffle</button><button class="pri" data-duse="${T.k}">Use this</button></span></div>`).join('')}</div>${!DZ.more&&ideas.length>6?`<button class="dzmore" data-dmore>Show ${ideas.length-6} more ideas</button>`:''}</section>`}
+function drawDesignEd(){const ed=DZ.ed,labels=TSLOT[ed.tech]||TSLOT.solid,P=ed.ps.map(i=>byId[i]),t=ed.top&&byId[ed.top];
+  const nSlots=Math.min(labels.length,Math.max(labels.length>2?ed.ps.length+1:labels.length,1));
+  const slot=(k,p,l)=>`<span class="dsw"><button class="slot${DZ.pick===k?' on':''}" data-dsl="${k}">${p?`<span class="sb ph">${art(p,'ds'+k)}</span><span><small>${esc(l)}</small><b>${esc(p.name)}</b><em>${esc(p.brand)}</em></span>`:`<span class="sb empty">+</span><span><small>${esc(l)}</small><b>${k==='top'?'Add a topper':'Pick a polish'}</b>${k==='top'?'<em>Optional</em>':''}</span>`}</button>${p?`<button class="cx" data-drm="${k}" aria-label="Remove ${esc(p.name)}">×</button>`:''}</span>`;
+  let pick='';if(DZ.pick!==null){const top=DZ.pick==='top',q=DZ.q.trim().toLowerCase();let L=top?all.filter(isTopper):all.filter(p=>!isTopper(p)&&!fins(p).includes('base'));
+    const others=P.filter((p,i)=>p&&String(i)!==String(DZ.pick)),sug=top?(P[0]?bestToppers(P[0],8):[]):goesWith(others,ed.tech);
+    if(q)L=L.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(q));else if(sug.length)L=[...sug,...L.filter(p=>!sug.includes(p))];
+    pick=`<div class="lpick"><input type="search" id="dzQ" placeholder="Search ${top?'toppers':'your polishes'}" value="${esc(DZ.q)}" aria-label="Search">${!q&&sug.length?`<p class="sub">Goes well with your picks first</p>`:''}<div class="lgrid">${L.slice(0,80).map((p,i)=>`<button data-dpk="${esc(p.id)}" class="ph" aria-label="${esc(p.name)}">${art(p,'dp'+i)}<small>${esc(p.name)}</small></button>`).join('')||'<p class="sub">No matches.</p>'}</div></div>`}
+  const tc=TECH.find(x=>x[0]===ed.tech)||TECH[0];
+  $('scr').innerHTML=`<div class="dzed"><div class="dzprev">${handImg(designNails(ed),560,'','Preview of the design')}</div>
+  <label class="dzl"><span>Name</span><input id="dzName" value="${esc(ed.name)}" placeholder="Name this design" maxlength="60"></label>
+  <div class="dzl"><span>Style</span><div class="moods dzc">${TECH.map(([k,l])=>`<button data-dte="${k}" aria-pressed="${ed.tech===k}">${l}</button>`).join('')}</div><p class="sub">${esc(tc[2])}</p></div>
+  <div class="dzl"><span>Colors</span><div class="dslots">${[...Array(nSlots)].map((_,i)=>slot(String(i),P[i],labels[i])).join('')}${slot('top',t,'Topper on every nail')}</div></div>${pick}
+  <div class="dzl"><span>Theme</span><div class="moods dzc">${DTHEMES.map(T=>`<button data-dth="${T.k}" aria-pressed="${ed.theme===T.k}">${esc(T.n)}</button>`).join('')}</div></div>
+  <label class="dzl"><span>Notes</span><textarea id="dzNotes" rows="3" placeholder="Steps, stamping plate, nail art ideas" maxlength="600">${esc(ed.notes||'')}</textarea></label>
+  <div class="dzb"><button class="pri" data-dsave>Save design</button><button data-dcancel>Cancel</button>${ed.id?'<button class="dzdel" data-ddel>Delete</button>':''}</div></div>`;
+  $('dzName').oninput=e=>{ed.name=e.target.value};$('dzNotes').oninput=e=>{ed.notes=e.target.value};
+  const i=$('dzQ');if(i)i.oninput=()=>{DZ.q=i.value;const pos=i.selectionStart;drawDesignEd();const j=$('dzQ');j.focus();j.setSelectionRange(pos,pos)}}
+const dzTop=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+function dzOpen(d){DZ.ed={id:d.id||null,name:d.name||'',theme:d.theme||null,tech:d.tech||'solid',ps:[...(d.ps||[])].filter(i=>byId[i]),top:d.top&&byId[d.top]?d.top:null,notes:d.notes||'',added:d.added||null};DZ.pick=DZ.ed.ps.length?null:'0';DZ.q='';drawDesignEd();dzTop()}
+$('scr').addEventListener('click',async e=>{if(SCR!=='designs')return;const T=e.target,ed=DZ.ed,c=s=>T.closest(s);let b;
+  if(c('[data-dnew]')){dzOpen({});return}
+  if(b=c('[data-dopen]')){const d=DOCS.find(x=>x.id===b.dataset.dopen);if(d)dzOpen(d);return}
+  if(c('[data-dmore]')){DZ.more=true;drawDesigns();return}
+  if(b=c('[data-dflt]')){DZ.f=b.dataset.dflt;drawDesigns();return}
+  if(b=c('[data-dshuf]')){const k=b.dataset.dshuf;DZ.n[k]=(DZ.n[k]||0)+1;drawDesigns();const t=$('scr').querySelector(`[data-dshuf="${k}"]`);t?.focus({preventScroll:true});const im=t?.closest('.dcard')?.querySelector('img');if(im&&!reduce)im.animate([{opacity:.3,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE});return}
+  if(b=c('[data-duse]')){const Th=DTHEMES.find(x=>x.k===b.dataset.duse),d=Th&&ideaFor(Th,DZ.n[Th.k]||0);if(d){dzOpen(d);DZ.pick=null;drawDesignEd()}return}
+  if(!ed)return;
+  if(b=c('[data-drm]')){const k=b.dataset.drm;if(k==='top')ed.top=null;else ed.ps.splice(+k,1);DZ.pick=null;drawDesignEd();return}
+  if(b=c('[data-dsl]')){const k=b.dataset.dsl;DZ.pick=DZ.pick===k?null:k;DZ.q='';drawDesignEd();return}
+  if(b=c('[data-dpk]')){const id=b.dataset.dpk,k=DZ.pick;if(k==='top')ed.top=id;else{const i=Math.min(+k,ed.ps.length);ed.ps[i]=id;ed.ps=ed.ps.filter(Boolean)}
+    const max=(TSLOT[ed.tech]||[]).length;DZ.pick=k!=='top'&&ed.ps.length<Math.min(max,TSLOT[ed.tech].length>2?3:max)?String(ed.ps.length):null;DZ.q='';drawDesignEd();return}
+  if(b=c('[data-dte]')){ed.tech=b.dataset.dte;ed.ps=ed.ps.slice(0,TSLOT[ed.tech].length);DZ.pick=null;drawDesignEd();return}
+  if(b=c('[data-dth]')){ed.theme=ed.theme===b.dataset.dth?null:b.dataset.dth;drawDesignEd();return}
+  if(c('[data-dcancel]')){DZ.ed=null;DZ.pick=null;drawDesigns();dzTop();return}
+  if(c('[data-dsave]')&&db){if(!ed.ps.length){toast('Pick at least one polish first.');DZ.pick='0';drawDesignEd();return}
+    const id=ed.id||'design-'+Date.now().toString(36),name=ed.name.trim()||(ed.theme?THN[ed.theme]:ed.ps.map(i=>byId[i]?.name).join(' + '));
+    await db.doc('polishes/'+id).set({design:true,name,theme:ed.theme||null,tech:ed.tech,ps:ed.ps,top:ed.top||null,notes:(ed.notes||'').trim(),added:ed.added||Date.now()}).then(()=>{toast(ed.id?'Design updated.':'Design saved.');DZ.ed=null;DZ.pick=null;DZ.f='all';drawDesigns();dzTop()}).catch(err=>toast('Could not save: '+(err?.message||err)));return}
+  if(c('[data-ddel]')&&db&&ed.id){const d=DOCS.find(x=>x.id===ed.id);if(!d)return;const{id,...keep}=d;await db.doc('polishes/'+ed.id).delete().catch(()=>{});DZ.ed=null;DZ.pick=null;drawDesigns();dzTop();toast(`Deleted ${d.name}.`,()=>db.doc('polishes/'+id).set(keep));return}
 },true);
 // ---------- gift list ----------
 async function giftList(){if(!WISH.length){toast('Your wishlist is empty.');return}const cats=await allCats();
@@ -1672,6 +1926,7 @@ diary:{bg:'#ffd3e2',svg:'<rect x="17" y="13" width="66" height="56" rx="9" fill=
 map:{bg:'#241640',svg:'<path d="M43.0 13.9A27 27 0 0 1 57.0 13.9L53.4 27.4A13 13 0 0 0 46.6 27.4z" fill="hsl(0 85% 62%)"/><path d="M57.0 13.9A27 27 0 0 1 69.1 20.9L59.2 30.8A13 13 0 0 0 53.4 27.4z" fill="hsl(30 85% 62%)"/><path d="M69.1 20.9A27 27 0 0 1 76.1 33.0L62.6 36.6A13 13 0 0 0 59.2 30.8z" fill="hsl(60 85% 62%)"/><path d="M76.1 33.0A27 27 0 0 1 76.1 47.0L62.6 43.4A13 13 0 0 0 62.6 36.6z" fill="hsl(90 85% 62%)"/><path d="M76.1 47.0A27 27 0 0 1 69.1 59.1L59.2 49.2A13 13 0 0 0 62.6 43.4z" fill="hsl(120 85% 62%)"/><path d="M69.1 59.1A27 27 0 0 1 57.0 66.1L53.4 52.6A13 13 0 0 0 59.2 49.2z" fill="hsl(150 85% 62%)"/><path d="M57.0 66.1A27 27 0 0 1 43.0 66.1L46.6 52.6A13 13 0 0 0 53.4 52.6z" fill="hsl(180 85% 62%)"/><path d="M43.0 66.1A27 27 0 0 1 30.9 59.1L40.8 49.2A13 13 0 0 0 46.6 52.6z" fill="hsl(210 85% 62%)"/><path d="M30.9 59.1A27 27 0 0 1 23.9 47.0L37.4 43.4A13 13 0 0 0 40.8 49.2z" fill="hsl(240 85% 62%)"/><path d="M23.9 47.0A27 27 0 0 1 23.9 33.0L37.4 36.6A13 13 0 0 0 37.4 43.4z" fill="hsl(270 85% 62%)"/><path d="M23.9 33.0A27 27 0 0 1 30.9 20.9L40.8 30.8A13 13 0 0 0 37.4 36.6z" fill="hsl(300 85% 62%)"/><path d="M30.9 20.9A27 27 0 0 1 43.0 13.9L46.6 27.4A13 13 0 0 0 40.8 30.8z" fill="hsl(330 85% 62%)"/><circle cx="50" cy="40" r="10" fill="#241640"/><rect x="58" y="20" width="18" height="18" rx="4" fill="none" stroke="#fff" stroke-width="3" transform="rotate(12 67 29)"/><circle cx="50" cy="40" r="3" fill="#fff"/>'},
 lab:{bg:'#e6dcff',svg:'<defs><linearGradient id="xlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a3f5"/><stop offset="1" stop-color="#2c3f8f" stop-opacity="0"/></linearGradient></defs><path d="M28 70V35a14 14 0 0 1 28 0v35z" fill="#ff8fb5" transform="rotate(-12 42 70)"/><path d="M42 72V31a15 15 0 0 1 30 0v41z" fill="#2c3f8f"/><path d="M42 72V31a15 15 0 0 1 30 0v41z" fill="url(#xlg)" opacity=".55"/>'+[[50,30,'#ffd45c'],[62,38,'#ff8fb5'],[53,50,'#fff'],[64,58,'#ffd45c'],[49,64,'#ff8fb5'],[60,24,'#fff']].map(([x,y,c],i)=>'<path d="M'+x+' '+y+'l5 -2 -2 5z" fill="'+c+'" transform="rotate('+i*47+' '+x+' '+y+')"/>').join('')},
 value:{bg:'#cdeedd',svg:'<path d="M27 16h30l21 21-31 31-20-20z" fill="#fff"/><circle cx="38" cy="27" r="4.5" fill="#cdeedd"/><path d="M38 27C30 18 20 14 14 18" fill="none" stroke="#241640" stroke-width="2.5" stroke-linecap="round"/><text x="54" y="51" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-weight="800" font-size="22" fill="#1f9d6b">$</text><path d="M80 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd45c"/><path d="M20 56l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#ffd45c"/>'},
+designs:{bg:'#dff4ec',svg:'<rect x="12" y="58" width="76" height="20" rx="10" fill="#fff" opacity=".7"/>'+[[20,40,'#dc1f5b',-14],[34,30,'#ffd45c',-5],[50,27,'#3b6bd6',0],[66,30,'#b9a3f5',6],[80,40,'#1f9d6b',13]].map(([x,y,c,r],i)=>'<g transform="rotate('+r+' '+x+' '+(y+14)+')"><rect x="'+(x-6.5)+'" y="'+y+'" width="13" height="'+(i===0||i===4?22:28)+'" rx="6.5" fill="'+c+'"/><rect x="'+(x-3.5)+'" y="'+(y+4)+'" width="2.4" height="10" rx="1.2" fill="#fff" opacity=".55"/></g>').join('')+'<path d="M80 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#241640"/>'},
 audit:{bg:'#ffdcc7',svg:'<rect x="16" y="14" width="44" height="46" rx="9" fill="#dc1f5b"/><path d="M38 14h13a9 9 0 0 1 9 9v28a9 9 0 0 1-9 9H38z" fill="#3b6bd6"/><circle cx="62" cy="45" r="15" fill="#fff" fill-opacity=".35" stroke="#241640" stroke-width="6"/><path d="M73 56l11 11" stroke="#241640" stroke-width="8" stroke-linecap="round"/>'}};
 function drawExplore(){
   $('scr').innerHTML='<p class="lead">Fun ways to look at your collection.</p><div class="xgrid">'+EXPLORE.map(([k,l])=>{const a=XART[k]||{bg:'var(--well)',svg:''};return'<button class="xtile" data-x="'+k+'"><span class="xart" style="background:'+a.bg+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+a.svg+'</svg><b>'+esc(l)+'</b></span></button>'}).join('')+'</div>';
@@ -2272,7 +2527,7 @@ const tmo=setTimeout(()=>{if(!all.length){$('status').hidden=false;$('status').t
   $('restoreFile').onchange=e=>{const f=e.target.files[0];if(f)restore(f)};
   db.collection('polishes').onSnapshot(snap=>{
     if(!snap.metadata?.fromCache)clearTimeout(tmo);
-    const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.name);DOCS=docs;WISH=docs.filter(p=>p.wish);all=docs.filter(p=>!p.wish&&!p.combo);byId=Object.fromEntries(all.map(p=>[p.id,p]));
+    const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.name);DOCS=docs;WISH=docs.filter(p=>p.wish);all=docs.filter(p=>!p.wish&&!p.combo&&!p.design);byId=Object.fromEntries(all.map(p=>[p.id,p]));
     const seen=[];[...all].sort((a,b)=>(a.order??1e9)-(b.order??1e9)).forEach(p=>{if(!seen.includes(p.brand))seen.push(p.brand)});brandOrder=seen;
     if(!all.length){$('status').hidden=false;$('status').textContent=snap.metadata?.fromCache?'Loading…':'No polish yet. Add your first bottle.'}
     ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache){navRestore();fixPhotos()}
