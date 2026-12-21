@@ -403,12 +403,12 @@ function drawShade() {
   const co = own ? (x.own.coll ? [x.own.coll] : []) : x.co || [];
   setHTML(
     $('shInfo'),
-    `<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own ? x.own.name : tc(x.n))}</h2>${priceTag(x)}
+    `<div class="br">${esc(d.brand)}</div><div class="nmrow"><h2 id="shName">${esc(own ? x.own.name : tc(x.n))}</h2><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url ? ` href="${esc(x.url)}"` : ' hidden'}>Purchase</a></div>${priceTag(x)}
 <div class="palrow"><div class="chip still"><i style="background:${c}"></i><code><b>${esc(
       fams(p)
         .map(f => FAML[f]?.[1] || f)
         .join(' · '),
-    )}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url ? ` href="${esc(x.url)}"` : ' hidden'}>Purchase</a><button class="addc" id="shAdd"${own ? ' disabled' : ''}>${own ? 'On your shelf ✓' : '+ Add to collection'}</button>${
+    )}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><button class="addc" id="shAdd"${own ? ' disabled' : ''}>${own ? 'On your shelf ✓' : '+ Add to collection'}</button>${
       own
         ? ''
         : (() => {
