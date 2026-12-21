@@ -696,6 +696,15 @@ function tryOn(id) {
       all: () => all,
       byId: () => byId,
       docs: () => DOCS,
+      psrc,
+      fit: cpFit,
+      // every photo of a polish, as saved names: the ones on its page, then the shop photo behind your own
+      pics: async p => {
+        await shopItem(p);
+        const own = psrc(p.photo),
+          l = heroPics(p, shopNow(p) || null).map(h => /<img[^>]* src="([^"]+)"/.exec(h)?.[1]);
+        return [...new Set([...l.map(s => (s && s === own ? p.photo : s)), p.img, p.img2])].filter(s => s && psrc(s));
+      },
     });
   });
   return tryLoad.then(
