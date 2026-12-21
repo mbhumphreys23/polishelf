@@ -1265,7 +1265,7 @@ let CUT={};  // cut-outs retired in v31; kept empty so old checks fall through t
 function render(){
   drawMenu();
   const gs=groups();
-  if(gs.length&&S.group!=='All'&&!gs.some(g=>g.k===S.group))S.group='All';
+  if(gs.length&&S.group!=='All'&&!gs.some(g=>g.k===S.group)){const L=[...FAM,...FIN].find(x=>x[0]===S.group);gs.push({k:S.group,l:S.view==='brands'||!L?S.group:L[1],c:S.view==='palettes'&&L?L[2]:null,n:0})}
   $('gwrap').hidden=!gs.length;
   $('groups').innerHTML=gs.length?`<button aria-pressed="${S.group==='All'}" data-g="All">All <b>${all.length}</b></button>`+gs.map(g=>`<button aria-pressed="${S.group===g.k}" data-g="${esc(g.k)}">${g.c?`<i style="background:${g.c}"></i>`:''}${esc(g.l)} <b>${g.n}</b></button>`).join(''):'';
   $('q').value=S.q;
@@ -1308,9 +1308,12 @@ function drawTiles(){
 $('tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if(t.dataset.v==='newp'){openPicker('pkNew');return}if(t.dataset.v==='wish'){openPicker('pkWish');return}S.view=t.dataset.v;S.group='All';S.q='';keep();showColl(true)};
 let COLL=false;
 function showColl(on){
-  if(on===COLL){render();return}COLL=on;document.body.classList.toggle('coll',on);$('homeBack').hidden=!on;
+  if(on===COLL){render();return}
+  if(!on&&COLLFROM){const f=COLLFROM;COLLFROM=null;Object.assign(S,f.s);keep();POS.c=f.c;COLL=f.coll;document.body.classList.toggle('coll',COLL);$('homeBack').hidden=!COLL;SCR=f.scr;SCRUP=f.up;document.body.classList.add('scr');hPopped();render();backTo();
+    if(!reduce)$('scr').animate([...BACK].reverse(),{duration:DUR,easing:EASE});return}
+  savePos();COLL=on;document.body.classList.toggle('coll',on);$('homeBack').hidden=!on;
   if(on)hPush();else{hPopped();if(S.q){S.q='';keep()}}
-  render();scrollTo({top:0,behavior:'instant'});
+  render();if(on)scrollTo({top:0,behavior:'instant'});else backTo();
   if(reduce)return;
   if(on)$('coll').animate(FROM_ABOVE,{duration:DUR,easing:EASE});
   else['hello','home'].forEach(i=>{const el=$(i);el.style.transformOrigin='50% 0';el.animate([...BACK].reverse(),{duration:DUR,easing:EASE})})}
@@ -1396,13 +1399,18 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
 // ----- explore screens -----
 const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',explore:'Explore'};
 let SCR=null,SCRUP=null;
+// going back always lands where you left off: each screen remembers how far down you were
+const POS={},here=()=>SCR?'s:'+SCR:COLL?'c':'h';
+const savePos=()=>{POS[here()]=scrollY};
+function backTo(){const y=POS[here()]||0,go=()=>scrollTo({top:y,behavior:'instant'});go();requestAnimationFrame(go);setTimeout(()=>{if(Math.abs(scrollY-y)>2)go()},250)}
+let COLLFROM=null;  // a screen that opened the collection (brand binders): back returns to it
 function showScr(k){
   if(k===SCR){drawScr();return}
-  const was=SCR,up=was==='explore'&&k&&k!=='explore',down=k==='explore'&&SCRUP==='explore'&&was&&was!=='explore';
-  SCR=k;document.body.classList.toggle('scr',!!k);
+  const was=SCR,up=was==='explore'&&k&&k!=='explore',down=k==='explore'&&SCRUP==='explore'&&was&&was!=='explore',back=down||(!k&&!!was);
+  savePos();if(k)COLLFROM=null;SCR=k;document.body.classList.toggle('scr',!!k);
   if(k&&!was)hPush();else if(up){SCRUP='explore';hPush()}else if(down){SCRUP=null;hPopped()}
   if(!k&&was){hPopped();if(SCRUP){SCRUP=null;hPopped()}}
-  render();scrollTo({top:0,behavior:'instant'});
+  render();if(back)backTo();else scrollTo({top:0,behavior:'instant'});
   if(k&&!reduce)$('scr').animate(FROM_ABOVE,{duration:DUR,easing:EASE});
 }
 function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,designs:drawDesigns,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,explore:drawExplore})[SCR]()}
@@ -1535,21 +1543,24 @@ $('scr').onclick=e=>{
   const m=e.target.closest('[data-mode]');if(m){TH.mode=m.dataset.mode;saveTheme();drawSettings();return}
   if(e.target.closest('[data-reset]')){TH={id:'lilac',mode:'auto',c:null};saveTheme();drawSettings();toast('Back to the original colors.');return}
   const mm=e.target.closest('[data-m]');if(mm){let[Y,M]=DM;M+=+mm.dataset.m;if(M<0){M=11;Y--}if(M>11){M=0;Y++}DM=[Y,M];drawDiary();return}
-  const b=e.target.closest('.bnd');if(b){S.view='brands';S.group=b.dataset.b;S.q='';keep();SCR=null;document.body.classList.remove('scr');COLL=true;document.body.classList.add('coll');$('homeBack').hidden=false;render();scrollTo({top:0,behavior:'instant'});return}
+  const b=e.target.closest('.bnd');if(b){savePos();COLLFROM={scr:SCR,up:SCRUP,coll:COLL,s:{view:S.view,group:S.group,q:S.q},c:POS.c};S.view='brands';S.group=b.dataset.b;S.q='';keep();SCR=null;SCRUP=null;document.body.classList.remove('scr');COLL=true;document.body.classList.add('coll');$('homeBack').hidden=false;hPush();render();scrollTo({top:0,behavior:'instant'});return}
   const hu=e.target.closest('[data-h]');if(hu){MAPA=HUES[+hu.dataset.h][1];mapSlice();fillPicks(MAPA);return}
   const k=e.target.closest('[data-k]');if(k){openShade(k.dataset.k,k.dataset.i,SCRT[SCR]);return}
   const p=e.target.closest('[data-id]');if(p)openDetail(p.dataset.id)};
 // ----- bottom bar -----
 function tabSync(){const P=$('picker'),pick=!P.hidden&&!P.dataset.closing;const t=pick?(pkStack[0]==='pkWish'?'wish':'add'):SCR==='explore'||SCRUP==='explore'||EXPLORE.some(x=>x[0]===SCR)?'explore':COLL&&!SCR?'coll':!SCR?'home':null;
   $('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
-function goHome(){if($('dlg').open)return;if(!$('picker').hidden)closePicker();if(!$('detail').hidden)closeDetail();menuOpen(false);
-  if(SCR){SCR=null;document.body.classList.remove('scr');hPopped();if(SCRUP){SCRUP=null;hPopped()}}if(COLL)showColl(false);else render();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+function goHome(){if($('dlg').open)return;if(!$('picker').hidden)closePicker();if(!$('detail').hidden)closeDetail();menuOpen(false);COLLFROM=null;
+  if(SCR){savePos();if(COLL){COLL=false;document.body.classList.remove('coll');$('homeBack').hidden=true;hPopped();if(S.q){S.q='';keep()}}SCR=null;document.body.classList.remove('scr');hPopped();if(SCRUP){SCRUP=null;hPopped()}}if(COLL)showColl(false);else render();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 $('tabbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
   if(t==='home'){goHome();return}
   if(t==='explore'){if(!$('picker').hidden)closePicker();if(!$('detail').hidden)closeDetail();menuOpen(false);if(SCR==='explore'){scrollTo({top:0,behavior:'smooth'});return}
-    if(SCR&&SCRUP==='explore'){showScr('explore');return}if(SCR){SCR=null;document.body.classList.remove('scr');hPopped()}showScr('explore');return}
+    if(SCR&&SCRUP==='explore'){showScr('explore');return}if(SCR){savePos();SCR=null;document.body.classList.remove('scr');hPopped()}showScr('explore');return}
   if(t==='add'||t==='wish'){if(!$('detail').hidden)closeDetail();const P=$('picker');if(!P.hidden&&!P.dataset.closing){if(pkStack[0]===(t==='wish'?'pkWish':'pkBrands'))return;closePicker();setTimeout(()=>openPicker(t==='wish'?'pkWish':'pkBrands'),DUR)}else openPicker(t==='wish'?'pkWish':'pkBrands');setTimeout(tabSync,30);return}
-  if(t==='coll'){if(!$('picker').hidden)closePicker();if(!$('detail').hidden)closeDetail();if(SCR){SCR=null;document.body.classList.remove('scr');hPopped();if(SCRUP){SCRUP=null;hPopped()}}S.group='All';S.q='';keep();if(COLL)render();else showColl(true);scrollTo({top:0,behavior:'instant'})}};
+  if(t==='coll'){const P=$('picker'),over=(!P.hidden&&!P.dataset.closing)||(!$('detail').hidden&&!$('detail').dataset.closing);if(!P.hidden)closePicker();if(!$('detail').hidden)closeDetail();
+    if(COLL&&!SCR&&!over){S.group='All';S.q='';keep();render();scrollTo({top:0,behavior:'instant'});return}  // already here: start fresh
+    COLLFROM=null;if(SCR){savePos();SCR=null;document.body.classList.remove('scr');hPopped();if(SCRUP){SCRUP=null;hPopped()}}
+    if(COLL){render();if(!over)backTo()}else{const y=POS.c;showColl(true);POS.c=y;backTo()}}};
 
 // ===== v24: up next, color audit, shop alerts, collection value, gift list, layering lab, topper & stamping pairs, magnet notes, polish of the day, color challenge =====
 const money=n=>n==null?'':'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\.00$/,'');
@@ -2162,7 +2173,7 @@ function openDetail(id){
 }
 function closeDetail(){
   const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
-  if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto','unworn','queue'].includes(S.view))S.view='all';keep();render()}
+  render();  // stay in the view, color and search you were in, even if this polish no longer fits it
   document.body.style.overflow=$('detail').classList.contains('overpk')&&!$('picker').hidden?'hidden':'';
   const target=!COLL?null:$('grid').querySelector(`.lr[data-id="${CSS.escape(cur)}"]`);
   if(target){const r=target.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'});target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
