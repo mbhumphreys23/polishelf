@@ -851,7 +851,7 @@ body:not(.scr) #scr{display:none}
 .help .hf input,.help .hf textarea{font:500 16px var(--fb),system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}
 .help .hf input{min-height:46px;border-radius:999px}
 .help .hf input:focus,.help .hf textarea:focus{outline:none;border-color:var(--acc)}
-.help #hSend{margin-top:18px;border:0;min-height:46px}.help #hSend:disabled{opacity:.45;cursor:default}
+.help #hSend{margin-top:18px;border:0;min-height:46px}.help #hSend::after{content:none}.help #hSend:disabled{opacity:.45;cursor:default}
 .help .hnote{color:var(--soft);font-size:13px;margin-top:10px}
 html.themed body,html.themed .pks{background-image:radial-gradient(60vw 40vw at 100% 0,color-mix(in srgb,var(--acc) 12%,var(--bg)),transparent 70%),radial-gradient(50vw 36vw at 0 30vw,color-mix(in srgb,var(--lil) 14%,var(--bg)),transparent 70%)}
 
@@ -1412,7 +1412,7 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
 
 // ----- explore screens -----
 const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',themes:'Themes',help:'Help',explore:'Explore'};
-const APPV='54';  // keep in step with VERSION in sw.js
+const APPV='55';  // keep in step with VERSION in sw.js
 const SUBOF={themes:'settings',help:'settings'};
 let SCR=null,SCRUP=null;
 // going back always lands where you left off: each screen remembers how far down you were
@@ -1578,14 +1578,20 @@ function drawHelp(){
   <div class="modes" role="group" aria-label="What kind of note">${[['bug','Something’s wrong'],['idea','Idea or request']].map(([k,l])=>`<button data-hk="${k}" aria-pressed="${d.kind===k}">${l}</button>`).join('')}</div>
   <label class="hf"><span>Short summary</span><input id="hTitleIn" maxlength="120" value="${esc(d.title)}" placeholder="${d.kind==='bug'?'The color map won’t open':'Add a stamping plate list'}"></label>
   <label class="hf"><span>Details</span><textarea id="hText" rows="6" placeholder="${d.kind==='bug'?'What were you doing, and what happened?':'What would you like, and how would you use it?'}">${esc(d.text)}</textarea></label>
-  <button class="buy" id="hSend"${d.title.trim()||d.text.trim()?'':' disabled'}>Send to Matt</button>
-  <p class="hnote">Opens GitHub in your browser with your note filled in. You’ll need a free GitHub account to send it. The app version and phone type are added for you.</p></div></div>`;
+  <button class="buy" id="hSend"${d.title.trim()||d.text.trim()?'':' disabled'}>Submit</button>
+  <p class="hnote">Sent privately, right from the app. The app version and phone type are added for you.</p></div></div>`;
 }
-function helpSend(){
-  const d={kind:'bug',title:'',text:'',...helpGet()},th=TH.id==='custom'?'custom':TH.id;
-  const body=`${d.text.trim()||'(no details)'}\n\n---\nVarnish Vault version ${APPV} · theme ${th} · ${navigator.userAgent}`;
-  const u='https://github.com/mbhumphreys23/polishelf/issues/new?'+new URLSearchParams({title:(d.kind==='bug'?'Problem: ':'Request: ')+(d.title.trim()||d.text.trim().slice(0,60)),body,labels:d.kind==='bug'?'bug':'enhancement'});
-  window.open(u,'_blank','noopener');helpSet({kind:d.kind});toast('Opening GitHub to send your note.');drawHelp();
+// notes go to Matt's Google Form (Type, Summary, Details, App info)
+const HELPF='https://docs.google.com/forms/d/e/1FAIpQLSfW1HD0MLuvOD8v53WjG5CnbDlPWc9_MTPfoc5woC77Eo_10g/formResponse';
+const HELPE={kind:'entry.274572337',title:'entry.302760315',text:'entry.662814891',info:'entry.446276258'};
+let helpBusy=false;
+async function helpSend(){
+  if(helpBusy)return;const d={kind:'bug',title:'',text:'',...helpGet()};if(!d.title.trim()&&!d.text.trim())return;
+  const th=TH.id==='custom'?'custom':TH.id,btn=$('hSend');helpBusy=true;if(btn){btn.disabled=true;btn.textContent='Sending…'}
+  const f=new URLSearchParams({[HELPE.kind]:d.kind==='bug'?'Something’s wrong':'Idea or request',[HELPE.title]:d.title.trim(),[HELPE.text]:d.text.trim(),[HELPE.info]:`Version ${APPV} · theme ${th} · ${navigator.userAgent}`});
+  try{await fetch(HELPF,{method:'POST',mode:'no-cors',body:f});helpSet({kind:d.kind});toast('Thanks! Your note was sent.');drawHelp()}
+  catch(er){toast('Couldn’t send. Check your connection and try again.');if(btn){btn.disabled=false;btn.textContent='Submit'}}
+  finally{helpBusy=false}
 }
 $('scr').addEventListener('input',e=>{if(SCR!=='help')return;const t=e.target;if(t.id!=='hTitleIn'&&t.id!=='hText')return;const d=helpGet();d[t.id==='hText'?'text':'title']=t.value;helpSet(d);const b=$('hSend');if(b)b.disabled=!((d.title||'').trim()||(d.text||'').trim())});
 $('scr').addEventListener('input',e=>{const i=e.target.closest('input[data-c]');if(!i)return;TH.c={...(curCols()||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'}),[i.dataset.c]:i.value};if(TH.id!=='custom')TH.base=TH.id;TH.id='custom';saveTheme();i.parentElement.querySelector('code').textContent=i.value;
