@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tryon.css">
 <script>
 // put the saved theme on before the first paint (see applyTheme in js/themes.js)
 try{const b=JSON.parse(localStorage.getItem('varnish-vault-boot')||'null'),r=document.documentElement;if(b){r.style.cssText=b.css;r.className=b.cls;if(b.mode)r.dataset.theme=b.mode;
@@ -54,7 +55,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 <p id="count">Loading your polishes…</p>
 <div class="gwrap" id="gwrap"><button class="garr" id="gPrev" aria-label="Scroll filters left">‹</button><nav id="groups" aria-label="Filter"></nav><button class="garr" id="gNext" aria-label="Scroll filters right">›</button></div>
 
-<main id="grid" aria-label="Polishes"></main>
+<main id="grid" class="ix" aria-label="Polishes"></main>
 <div id="status" hidden></div>
 </section>
 </div>

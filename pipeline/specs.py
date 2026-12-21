@@ -13,7 +13,7 @@ FINW = [('holo', r'holo'), ('magnetic', r'magnet|cat ?eye'), ('matte', r'\bmatte
         ('metallic', r'metallic|\bfoil|chrome\b(?! shift)'), ('reflective', r'reflective'), ('thermal', r'thermal|solar|uv.reactive|photochrom|colou?r.chang|temperature|when (?:it\'s )?(?:cold|warm)'),
         ('glow', r'glow.in.the.dark')]
 
-# color words -> app color families (FAM in index.html)
+# color words -> app color families (FAM in js/core.js)
 COLW = [
     ('red', r'red|crimson|scarlet|cherry|burgundy|wine|oxblood|ruby|garnet|cranberry|brick|blood|merlot|maroon'),
     ('pink', r'pink|fuchsia|magenta|rose|blush|bubblegum|raspberry|berry|flamingo|mauve|watermelon|rosy'),
