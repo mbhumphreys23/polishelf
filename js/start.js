@@ -280,23 +280,17 @@ photosReady.then(() =>
     all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand);
     byId = Object.fromEntries(all.map(p => [p.id, p]));
     brandOrder = [...new Set([...all].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).map(p => p.brand))];
-    if (!all.length) {
-      $('status').hidden = false;
-      $('status').textContent = LocalDB.failed()
-        ? 'Could not load your collection. Check your connection and open the app again.'
-        : 'No polish yet. Add your first bottle.';
-    }
     alertsOld = true;
     // a polish or shop screen on top hides everything under it, so that part waits until it closes
     if (!$('detail').hidden || !$('picker').hidden) DIRTY = true;
     else render();
     if (all.length) {
       navRestore();
-      tourFirst();
       fixPhotos();
       fixOwn().catch(e => console.log('own fix', e));
       fixSpecs().catch(e => console.log('spec fix', e));
     }
+    if (!LocalDB.failed()) tourFirst();
     if (cur && !$('detail').hidden) {
       if (!byId[cur]) closeDetail();
       else if (NOTED !== cur) fillDetail(byId[cur]);

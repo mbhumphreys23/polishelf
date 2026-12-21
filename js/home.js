@@ -102,7 +102,7 @@ function openShade(k, id, back) {
 }
 function drawHome() {
   if (!all.length) {
-    setHTML($('home'), '');
+    setHTML($('home'), `<div class="none">${noneYet()}</div>`);
     return;
   }
   let h = '';
@@ -256,6 +256,7 @@ $('home').addEventListener(
   true,
 );
 $('home').onclick = e => {
+  if (addFirst(e)) return;
   const g = e.target.closest('[data-go]');
   if (g) {
     const v = g.dataset.go;
