@@ -3,7 +3,22 @@
 A nail polish collection app you can install on your phone from GitHub Pages.
 
 - The app itself (this page, its icons and fonts) is saved on the phone so it opens quickly.
-- Photos load from this site only while you look at them. The app does not keep them.
+- Photos load from this site only while you look at them. The app does not keep them. The last shop lists it loaded are kept, so they still open offline.
 - Your collection is saved on the phone. Use the ≡ menu to save a backup file, or to restore one on a new phone.
 - `polishes.json` is the starting collection a phone gets the first time it opens the app.
 - `catalog/` holds each brand's shop list and photos, including shades that are no longer sold.
+
+## Files
+
+- `index.html`: the page itself. `css/app.css`: all the styles.
+- `version.js`: the version number, in this one place. Raise it with every change, or phones keep the old copy.
+- `sw.js`: keeps the app on the phone. A new file in `js/` or `css/` must be added to its `SHELL` list.
+- `js/`, loaded in this order and sharing one set of names:
+  - `core.js`: saving, backups, photos, colors, search, and `setHTML`, which redraws only what changed
+  - `nav.js`: menu, back button, bottom bar, swiping
+  - `collection.js`: the list. `home.js`: the home page. `explore.js`: Explore and its screens. `themes.js`: settings and themes
+  - `nails.js`: painted nails, drawn one at a time so the screen never freezes. `studio.js`: layering lab and designs
+  - `detail.js`: one polish. `shop.js`: Add, shop shades, wishlist. `form.js`: the edit form. `colorcheck.js`: Check color
+  - `start.js`: starts the app and looks after updates. `tryon.js`: Try it on, loaded when first opened
+- `img/t/` holds small copies of `img/` for lists. `pipeline/thumbs.py` makes them, and the nightly refresh runs it.
+- `pipeline/refresh.sh` updates the shop lists.

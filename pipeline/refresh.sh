@@ -16,4 +16,5 @@ rm -rf "$REPO/pipeline/state/catalog"; cp -r out/catalog "$REPO/pipeline/state/c
 python3 pack.py
 python3 publist.py "$REPO/pipeline/state/pubhash.json" out/pub/catalog "$W/changed.txt"
 python3 cleanup.py "$REPO"
+python3 thumbs.py "$REPO"
 python3 summary.py "$W/before" out/catalog | tee "$W/summary.txt"

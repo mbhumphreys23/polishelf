@@ -1,45 +1,129 @@
-// Varnish Vault: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
-const VERSION = "61";
-const CACHE = "polishelf-" + VERSION;
-const SHELL = ["./", "index.html", "js/tryon.js", "css/tryon.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+// Varnish Vault: keeps the app itself on the phone, so it opens at once and works offline.
+// Photos are fetched while you look at them and never saved.
+importScripts('version.js');
+const VERSION = self.APPV; // set in version.js, the only place to raise it
+const APP = 'polishelf-' + VERSION; // the app's own files, one full set per version
+const FONTS = 'polishelf-fonts'; // kept across versions
+const DATA = 'polishelf-data'; // last good copy of the shop lists, used offline
+const SHELL = [
+  'index.html',
+  'version.js',
+  'css/app.css',
+  'css/tryon.css',
+  'js/core.js',
+  'js/nav.js',
+  'js/collection.js',
+  'js/home.js',
+  'js/explore.js',
+  'js/themes.js',
+  'js/nails.js',
+  'js/studio.js',
+  'js/detail.js',
+  'js/shop.js',
+  'js/form.js',
+  'js/colorcheck.js',
+  'js/start.js',
+  'js/tryon.js',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/maskable-512.png',
+  'icons/apple-touch-icon.png',
+];
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+// cache: "reload" skips the browser's own cache, so a new version never picks up an old file
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches
+      .open(APP)
+      .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("polishelf-") && k !== CACHE).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    (async () => {
+      const keep = [APP, FONTS, DATA];
+      for (const k of await caches.keys()) if (k.startsWith('polishelf-') && !keep.includes(k)) await caches.delete(k);
+      await self.clients.claim();
+      // open pages compare this with their own version and reload when it suits (js/start.js)
+      for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ version: VERSION });
+    })(),
+  );
 });
 
-const isPhoto = (u) => /\.(webp|jpe?g|png)$/i.test(u.pathname) && !u.pathname.includes("/icons/");
+// photos seen in the last few minutes, in memory only: going back to a screen doesn't download them again
+const seen = new Map();
+let seenBytes = 0;
+const SEEN_MAX = 24e6;
+async function photo(req) {
+  const hit = seen.get(req.url);
+  if (hit) {
+    seen.delete(req.url);
+    seen.set(req.url, hit); // most recent last
+    return new Response(hit);
+  }
+  const res = await fetch(req, { cache: 'no-store' });
+  if (res.status !== 200) return res;
+  const blob = await res.blob();
+  if (!seen.has(req.url)) {
+    seen.set(req.url, blob);
+    seenBytes += blob.size;
+    for (const [u, b] of seen) {
+      if (seenBytes <= SEEN_MAX) break;
+      seen.delete(u);
+      seenBytes -= b.size;
+    }
+  }
+  return new Response(blob);
+}
 
-self.addEventListener("fetch", (e) => {
+async function font(req) {
+  const c = await caches.open(FONTS);
+  const hit = await c.match(req);
+  const file = new URL(req.url).hostname === 'fonts.gstatic.com'; // font files never change; the style sheets that list them can
+  if (hit && file) return hit;
+  const fresh = fetch(req).then(res => {
+    if (res.ok || res.type === 'opaque') c.put(req, res.clone());
+    return res;
+  });
+  if (!hit) return fresh;
+  fresh.catch(() => {});
+  return hit;
+}
+
+// shop lists: the newest from the site, the saved copy when offline or when the connection hangs
+async function list(req) {
+  const c = await caches.open(DATA);
+  const fresh = fetch(req, { cache: 'no-cache' }).then(res => {
+    if (res.ok) c.put(req, res.clone());
+    return res;
+  });
+  const saved = () => c.match(req, { ignoreSearch: true });
+  const slow = new Promise(ok => setTimeout(ok, 6000)).then(saved);
+  try {
+    return (await Promise.race([fresh, slow])) || (await fresh);
+  } catch {
+    return (await saved()) || Response.error();
+  }
+}
+
+const isPhoto = u => /\.(webp|jpe?g|png)$/i.test(u.pathname) && !u.pathname.includes('/icons/');
+
+self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== "GET") return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Fonts: keep a copy so the app looks right offline
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(CACHE).then(async (c) => {
-      const hit = await c.match(req);
-      const fresh = fetch(req).then((res) => { if (res.ok || res.type === "opaque") c.put(req, res.clone()); return res; }).catch(() => hit);
-      return hit || fresh;
-    }));
-    return;
-  }
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(font(req));
   if (url.origin !== self.location.origin) return;
-
-  // Photos: straight from the site, not kept by the app or the browser cache
-  if (isPhoto(url)) { e.respondWith(fetch(req, { cache: "no-store" })); return; }
-
-  // The page, its code and shop lists: newest from the site, the saved copy when offline
-  if (req.mode === "navigate" || /\.(json|js|css)$/.test(url.pathname)) {
-    e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
-      if (res.ok && req.mode === "navigate") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
-      return res;
-    }).catch(() => caches.match(req.mode === "navigate" ? "index.html" : req, { ignoreSearch: true })));
-    return;
-  }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  if (isPhoto(url)) return e.respondWith(photo(req));
+  if (url.pathname.endsWith('.json')) return e.respondWith(list(req));
+  const key = req.mode === 'navigate' ? 'index.html' : req;
+  e.respondWith(
+    caches
+      .open(APP)
+      .then(c => c.match(key, { ignoreSearch: true }))
+      .then(hit => hit || fetch(req)),
+  );
 });
