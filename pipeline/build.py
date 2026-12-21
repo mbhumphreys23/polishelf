@@ -3,6 +3,7 @@ Merges with out/catalog/<key>.json from the last run so nothing ever drops off:
 items no longer listed are kept and marked a=0 (no longer sold).
 Run fetch.py first, then this, then imgs.py."""
 import json, re, html, os, datetime, unicodedata
+from specs import spec
 
 TODAY = datetime.date.today().isoformat()
 OUT = 'out/catalog'
@@ -113,6 +114,9 @@ def shop_items(key):
             if m:
                 coll.append(m.group(1))
         fin = finishes(name, ty, ' '.join(x for x in tags if x.startswith(('finish:', 'type:')) or x in ('creme', 'shimmer', 'holographic', 'glitter', 'jelly', 'matte', 'neon')), desc if key != 'holotaco' else '')
+        # specs read from the full description (finish, color families, coverage); the old guess is the fallback
+        sf, fm, cv = spec(name, txt(body), tags + (['finish:' + ty.lower()] if key == 'cirque' else []), title_spec=desc if key == 'maniology' else '')
+        fin = sf or fin
         pr, cp = shop_price(p['variants'])
         out.append(dict(n=name.strip(), d=desc, s=is_set, a=avail, u=p['handle'], co=coll, f=fin,
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
@@ -120,7 +124,7 @@ def shop_items(key):
                         tg=[x for x in tags if x.startswith('collection:')],
                         rel=(p.get('published_at') or p.get('created_at') or '')[:10],
                         cr=(p.get('created_at') or '')[:10],
-                        cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco')))
+                        cl=key == 'holotaco' and (ty == 'Base Coat' or p['handle'] == 'glossy-taco'), fm=fm, cv=cv))
     return out
 
 
@@ -139,6 +143,8 @@ def ilnp_items():
         attrs = {a['name']: [t['name'] for t in a['terms']] for a in p.get('attributes', [])}
         desc = txt(p.get('short_description'))
         fin = finishes(p['name'], desc, ' '.join(attrs.get('Primary Effect', [])), ' '.join(attrs.get('Opacity', [])))
+        sf, fm, cv = spec(html.unescape(p['name']), txt(p.get('description')), extra=desc, attrs=attrs)
+        fin = sf or fin
         pz = p.get('prices') or {}
         mu = 10 ** int(pz.get('currency_minor_unit', 2) or 2)
         try:
@@ -149,7 +155,7 @@ def ilnp_items():
         tagtxt = ' '.join(c for c in cats) + ' ' + ' '.join(t_['name'] for t_ in p.get('tags', []))
         out.append(dict(n=html.unescape(p['name']).strip(), d=desc, s=is_set, a=bool(p.get('is_in_stock')),
                         u=p['slug'], co=[], f=fin, src=p['images'][0]['src'], body=p.get('description') or '',
-                        pr=pr, cp=rg if pr and rg > pr else None, rt=bool(RETIRE.search(tagtxt))))
+                        pr=pr, cp=rg if pr and rg > pr else None, rt=bool(RETIRE.search(tagtxt)), fm=fm, cv=cv))
     return out
 
 
@@ -236,6 +242,10 @@ def build(key):
             r['cp'] = round(it['cp'], 2)
         if it.get('rt'):
             r['rt'] = 1
+        if it.get('fm') and not it['s']:  # color families named in the description
+            r['fm'] = it['fm']
+        if it.get('cv') and not it['s']:  # coverage, e.g. "Opaque in 2 coats"
+            r['cv'] = it['cv']
         if it.get('cl'):
             r['cl'] = 1
         if it.get('rel'):  # shop's release (published) and created dates: re-listed old shades aren't called new

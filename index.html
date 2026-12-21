@@ -2034,6 +2034,21 @@ $('scr').addEventListener('click',e=>{const x=e.target.closest('.xtile');if(x){e
 // one-time photo updates for shelf polishes (Dec 2026: Maniology hand photos). Never touches your own photos.
 const PHOTOFIX={'cirque-colors-acai-jelly':'img/cirque-colors-acai-jelly-h.webp','cirque-colors-amour-propre':'img/cirque-colors-amour-propre-h.webp','cirque-colors-anchors-away':'img/cirque-colors-anchors-away-h.webp','cirque-colors-belladonna':'img/cirque-colors-belladonna-h.webp','cirque-colors-berry-jelly':'img/cirque-colors-berry-jelly-h.webp','cirque-colors-bisou-bisou':'img/cirque-colors-bisou-bisou-h.webp','cirque-colors-blushing-queens':'img/cirque-colors-blushing-queens-h.webp','cirque-colors-fairy-floss':'img/cirque-colors-fairy-floss-h.webp','cirque-colors-foxglove':'img/cirque-colors-foxglove-h.webp','cirque-colors-hemlock':'img/cirque-colors-hemlock-h.webp','cirque-colors-hudson':'img/cirque-colors-hudson-h.webp','cirque-colors-jade-jelly':'img/cirque-colors-jade-jelly-h.webp','cirque-colors-la-rougeanne':'img/cirque-colors-la-rougeanne-h.webp','cirque-colors-maypole':'img/cirque-colors-maypole-h.webp','cirque-colors-mermaid-grotto':'img/cirque-colors-mermaid-grotto-h.webp','cirque-colors-mood-ring':'img/cirque-colors-mood-ring-h.webp','cirque-colors-nightshade':'img/cirque-colors-nightshade-h.webp','cirque-colors-palm-springs':'img/cirque-colors-palm-springs-h.webp','cirque-colors-pink-lemonade':'img/cirque-colors-pink-lemonade-h.webp','cirque-colors-robin':'img/cirque-colors-robin-h.webp','cirque-colors-shaka':'img/cirque-colors-shaka-h.webp','cirque-colors-sour-punch':'img/cirque-colors-sour-punch-h.webp','cirque-colors-succulent-garden':'img/cirque-colors-succulent-garden-h.webp','cirque-colors-tequila-sunrise':'img/cirque-colors-tequila-sunrise-h.webp','mooncat-access-denied':'img/mooncat-access-denied-h.webp','mooncat-banished-prince':'img/mooncat-banished-prince-h.webp','mooncat-breath-of-wind':'img/mooncat-breath-of-wind-h.webp','mooncat-cosmic-cowboy':'img/mooncat-cosmic-cowboy-h.webp','mooncat-curiosity-s-trap':'img/mooncat-curiosity-s-trap-h.webp','mooncat-dark-horse':'img/mooncat-dark-horse-h.webp','mooncat-deadly-nightshade':'img/mooncat-deadly-nightshade-h.webp','mooncat-death-s-trumpet':'img/mooncat-death-s-trumpet-h.webp','mooncat-dragon-scales':'img/mooncat-dragon-scales-h.webp','mooncat-fleur-sauvage':'img/mooncat-fleur-sauvage-h.webp','mooncat-flight-of-the-moncharchs':'img/mooncat-flight-of-the-moncharchs-h.webp','mooncat-freshly-bitten':'img/mooncat-freshly-bitten-h.webp','mooncat-highway-glow':'img/mooncat-highway-glow-h.webp','mooncat-house-of-hades':'img/mooncat-house-of-hades-h.webp','mooncat-jasmine-dragon':'img/mooncat-jasmine-dragon-h.webp','mooncat-kafkaesque':'img/mooncat-kafkaesque-h.webp','mooncat-koi-whiskers':'img/mooncat-koi-whiskers-h.webp','mooncat-la-petite-mort':'img/mooncat-la-petite-mort-h.webp','mooncat-manchineel-tree':'img/mooncat-manchineel-tree-h.webp','mooncat-melonberry':'img/mooncat-melonberry-h.webp','mooncat-my-cabbages':'img/mooncat-my-cabbages-h.webp','mooncat-neverland':'img/mooncat-neverland-h.webp','mooncat-plankton':'img/mooncat-plankton-h.webp','mooncat-raven':'img/mooncat-raven-h.webp','mooncat-spaceoddity':'img/mooncat-spaceoddity-h.webp','mooncat-spirit-water':'img/mooncat-spirit-water-h.webp','mooncat-tales-of-ba-sing-se':'img/mooncat-tales-of-ba-sing-se-h.webp','mooncat-the-avatar-state':'img/mooncat-the-avatar-state-h.webp','mooncat-the-doppelganger':'img/mooncat-the-doppelganger-h.webp','mooncat-velociraptor':'img/mooncat-velociraptor-h.webp','mooncat-weeping-willow':'img/mooncat-weeping-willow-h.webp','maniology-apple-crisp':'img/maniology-apple-crisp-h.webp','maniology-chrysanthemum':'img/maniology-chrysanthemum-h.webp','maniology-haunted':'img/maniology-haunted-h.webp','maniology-phantom':'img/maniology-phantom-h.webp','maniology-zero-gravity':'img/maniology-zero-gravity-h.webp','ilnp-amber':'img/ilnp-amber-h.webp','ilnp-black-orchid':'img/ilnp-black-orchid-h.webp','ilnp-canvas':'img/ilnp-canvas-h.webp','ilnp-caterpillar':'img/ilnp-caterpillar-h.webp','ilnp-cherry':'img/ilnp-cherry-h.webp','ilnp-dahlia':'img/ilnp-dahlia-h.webp','ilnp-dark-roast':'img/ilnp-dark-roast-h.webp','ilnp-drizzle':'img/ilnp-drizzle-h.webp','ilnp-headliner':'img/ilnp-headliner-h.webp','ilnp-lemon-cake':'img/ilnp-lemon-cake-h.webp','ilnp-lured':'img/ilnp-lured-h.webp','ilnp-mad-house':'img/ilnp-mad-house-h.webp','ilnp-nightshade':'img/ilnp-nightshade-h.webp','ilnp-olive-grove':'img/ilnp-olive-grove-h.webp','ilnp-playlist':'img/ilnp-playlist-h.webp','ilnp-poison':'img/ilnp-poison-h.webp','ilnp-raincoat':'img/ilnp-raincoat-h.webp','ilnp-snowkissed':'img/ilnp-snowkissed-h.webp','ilnp-until-midnight':'img/ilnp-until-midnight-h.webp'};
 let fixDone=false;
+// specs from the shop description (Matt, Dec 21): finishes + color families for every polish the shops list.
+// The first time, every matched polish takes them (old values kept in specOld). After that a polish only follows
+// the shop when you haven't changed its finishes or palettes yourself since (spec = what was last applied).
+let specDone=false;
+const SPECK='varnish-vault-specs-1';
+async function fixSpecs(){if(specDone||db!==LocalDB)return;specDone=true;const cats=await allCats();if(!cats.length)return;const first=!localStorage.getItem(SPECK);
+  const docs=LocalDB.all(),same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);let n=0;
+  for(const[id,p]of Object.entries(docs)){if(!p||!p.name||p.combo||p.design)continue;const x=matchShop(p,cats);if(!x||x.s)continue;
+    const want={};if(x.f?.length)want.finishes=x.f.slice(0,4);if(shopFams(x).length)want.families=shopFams(x);
+    if(!Object.keys(want).length)continue;const sig=JSON.stringify(want);if(p.spec===sig)continue;
+    if(p.spec){let last={};try{last=JSON.parse(p.spec)}catch{}if((last.finishes&&!same(p.finishes,last.finishes))||(last.families&&!same(p.families,last.families)))continue}
+    else if(first)p.specOld={finishes:p.finishes??null,families:p.families??null};
+    else{p.spec=sig;n++;continue}  // added since the first sync: keep what you picked, follow later shop changes only if it matches
+    Object.assign(p,want,{spec:sig});if(want.finishes&&!p.wish)p.finish=want.finishes[0];n++}
+  if(n)LocalDB.replace(docs);if(first)localStorage.setItem(SPECK,'1')}
 function fixPhotos(){if(fixDone||!db)return;fixDone=true;Object.entries(PHOTOFIX).forEach(([id,v])=>{const p=byId[id];if(p&&!p.photo&&!p.shop2&&p.img2!==v)db.doc('polishes/'+id).update({img2:v}).catch(e=>console.log('photo fix',e))})}
 
 // pairing
@@ -2125,7 +2140,7 @@ function fillDetail(p){
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
 ${detailExtras(p)}${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
-  shopItem(p).then(r=>{if(!r||cur!==p.id)return;const xs=xpics(r.k,r.x),t=skin(),tp=t?tpic(r.k,r.x,t):null;
+  shopItem(p).then(r=>{if(!r||cur!==p.id)return;if(r.x.cv&&!r.x.s){const tg=$('info').querySelector('.tags');if(tg&&!tg.querySelector('.cv'))tg.insertAdjacentHTML('beforeend',`<span class="cv">${esc(r.x.cv)}</span>`)}const xs=xpics(r.k,r.x),t=skin(),tp=t?tpic(r.k,r.x,t):null;
     if(tp){if(xs.length)xs[0]=tp;else if(!p.photo&&!p.shop2&&okImg(p.img2)){const h=galReal($('hero').querySelector('.hstrip'))[1];if(h){const c=galCur($('hero'));h.innerHTML=tp;h.querySelectorAll('img[data-pk]').forEach(fillPic);galLoop($('hero'),c)}}}
     galAdd($('hero'),xs)});
 }
@@ -2199,7 +2214,9 @@ async function loadCat(k){if(catCache[k])return catCache[k];const r=await fetch(
 // a catalog entry as a polish, ready for the form or the shelf
 // a set's collection name; curated bundles (best sellers, mystery, starter kits) aren't a collection
 const setColl=x=>/best ?sell|mystery|random|essential|starter|sampler|advent|favou?rite|top \d/i.test(x.n)?null:x.cn||tc(x.n);
-const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url:x.url||null,brand,color:c,finishes:x.f?.length?x.f.slice(0,4):['creme'],families:[famOf(c)],img:okImg(x.img)?x.img:null,img2:okImg(x.img2)?x.img2:null,coll:(x.co||[]).join(', ')||null,cat:x.id}};
+// shop specs read from the description: color families (x.fm) and finishes (x.f); the photo color is the fallback
+const shopFams=x=>(x.fm||[]).filter(k=>FAML[k]);
+const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url:x.url||null,brand,color:c,finishes:x.f?.length?x.f.slice(0,4):['creme'],families:shopFams(x).length?shopFams(x):[famOf(c)],img:okImg(x.img)?x.img:null,img2:okImg(x.img2)?x.img2:null,coll:(x.co||[]).join(', ')||null,cat:x.id}};
 // shop photos come in packs of 80 (catalog/<brand>-<n>.json, id -> data URI), fetched as they scroll into view
 const packs={};
 const getPack=(k,n)=>packs[k+'-'+n]??=fetch(`catalog/${k}-${n}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[k+'-'+n];throw e});
@@ -2313,7 +2330,7 @@ function drawShade(){
   const co=own?(x.own.coll?[x.own.coll]:[]):(x.co||[]);
   $('shInfo').innerHTML=`<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own?x.own.name:tc(x.n))}</h2>${priceTag(x)}
 <div class="palrow"><div class="chip still"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url?` href="${esc(x.url)}"`:' hidden'}>Purchase</a><button class="addc" id="shAdd"${own?' disabled':''}>${own?'On your shelf ✓':'+ Add to collection'}</button>${own?'':(()=>{const on=WISH.some(w=>w.id===wishId(pk.key,x.id));return`<button class="wishb" id="shWish" aria-pressed="${on}">${on?'♥ On wishlist':'♡ Wishlist'}</button>`})()}</span></div>
-<div class="tags">${co.map(n=>`<span>From the ${esc(n)} collection</span>`).join('')}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${x.a?'':'<span>No longer sold</span>'}${own&&(x.own.qty||1)>1?`<span>${x.own.qty|0} bottles</span>`:''}</div>
+<div class="tags">${co.map(n=>`<span>From the ${esc(n)} collection</span>`).join('')}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${x.cv?`<span>${esc(x.cv)}</span>`:''}${x.a?'':'<span>No longer sold</span>'}${own&&(x.own.qty||1)>1?`<span>${x.own.qty|0} bottles</span>`:''}</div>
 ${pairsHTML(p,c,'button')}`;
   if(own&&!x.url)showBuy($('shBuy'),x.own,()=>pk.shade===x.id);
 }
@@ -2568,7 +2585,7 @@ $('form').onsubmit=async e=>{
     if(pendingPhoto&&assets)photo=(await assets.upload(pendingPhoto)).id;
     const color=$('fColor').value,fmsel=[...$('fams').querySelectorAll('input:checked')].map(i=>i.value);
     const data={name,brand:b,color,finishes:fsel.length?fsel:['creme'],finish:fsel[0]||'creme',families:fmsel.length?fmsel:[famOf(color)],worn:worn(editing||{}),qty:Math.max(1,parseInt($('fQty').value)||1),photo,photoOld:editing?.photoOld||null,img:editing?editing.img||null:drafted?.img||null,img2:editing?editing.img2||null:drafted?.img2||null,coll:$('fColl').value.trim().replace(/\s+/g,' ')||null,cat:editing?editing.cat||null:drafted?.cat||null,fav:!!editing?.fav,
-      order:editing?.order??(Math.max(0,...all.map(p=>p.order||0))+1),added:editing?.added??Date.now()};
+      order:editing?.order??(Math.max(0,...all.map(p=>p.order||0))+1),added:editing?.added??Date.now(),spec:editing?.spec,specOld:editing?.specOld};
     const id=editing?.id||((b+'-'+name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36));
     await db.doc('polishes/'+id).set(data);
     closeDlg();
@@ -2602,7 +2619,7 @@ const tmo=setTimeout(()=>{if(!all.length){$('status').hidden=false;$('status').t
     const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p&&p.name);DOCS=docs;WISH=docs.filter(p=>p.wish);all=docs.filter(p=>!p.wish&&!p.combo&&!p.design);byId=Object.fromEntries(all.map(p=>[p.id,p]));
     const seen=[];[...all].sort((a,b)=>(a.order??1e9)-(b.order??1e9)).forEach(p=>{if(!seen.includes(p.brand))seen.push(p.brand)});brandOrder=seen;
     if(!all.length){$('status').hidden=false;$('status').textContent=snap.metadata?.fromCache?'Loading…':'No polish yet. Add your first bottle.'}
-    ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache){navRestore();fixPhotos()}
+    ALERTS=null;render();if(all.length&&!snap.metadata?.fromCache){navRestore();fixPhotos();fixSpecs().catch(e=>console.log('spec fix',e))}
     if(cur&&!$('detail').hidden){if(byId[cur])fillDetail(byId[cur]);else closeDetail()}
     if(!$('picker').hidden)pkRefresh();
   },err=>{clearTimeout(tmo);$('status').hidden=false;$('status').textContent='Could not load the collection: '+(err?.message||err)});
