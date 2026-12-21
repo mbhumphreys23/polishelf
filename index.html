@@ -1421,7 +1421,7 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
 
 // ----- explore screens -----
 const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',themes:'Themes',help:'Help',explore:'Explore'};
-const APPV='58';  // keep in step with VERSION in sw.js
+const APPV='59';  // keep in step with VERSION in sw.js
 const SUBOF={themes:'settings',help:'settings'};
 let SCR=null,SCRUP=null;
 // going back always lands where you left off: each screen remembers how far down you were
@@ -1554,7 +1554,7 @@ function applyTheme(){
   const fx=curFx();r.classList.toggle('fx',!!fx);['--fh','--fb','--lil','--pop'].forEach(v=>st.removeProperty(v));
   let xs=document.getElementById('thx');if(!xs){xs=document.createElement('style');xs.id='thx';document.head.append(xs)}
   if(fx){st.setProperty('--fh',`"${fx.fh}"`);st.setProperty('--fb',`"${fx.fb}"`);st.setProperty('--lil',fx.lil);st.setProperty('--pop',fx.pop);fontLink('thf',funURL(fx));
-    xs.textContent=`html.fx body,html.fx .pks{${funBg({...fx,c:{bg:'var(--bg)'}})};background-attachment:fixed}${fx.x||''}`}
+    xs.textContent=`html.fx body,html.fx .pks:not(#pkShade){${funBg({...fx,c:{bg:'var(--bg)'}})};background-attachment:fixed}${fx.x||''}`}
   else xs.textContent='';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim()||'#f6f2fb');
 }
