@@ -5142,6 +5142,18 @@ body.scr #vbar {
 .tbtns [data-tour='-1']:first-child {
   margin-right: auto;
 }
+@media (max-width: 350px) {
+  #tourCard {
+    padding: 16px 16px 14px;
+  }
+  #tourCard h2 {
+    font-size: 22px;
+  }
+  #tourCard p {
+    margin: 6px 0 12px;
+    line-height: 1.4;
+  }
+}
 
 /* About */
 .about {
