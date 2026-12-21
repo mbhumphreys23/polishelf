@@ -112,7 +112,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
   <form id="form" method="dialog">
     <h2 id="dTitle">Add polish</h2>
     <div id="prevArt"></div>
-    <label>Name<input id="fName" required autocomplete="off"></label>
+    <div class="nmin"><label>Name<input id="fName" required autocomplete="off"></label><a class="buy" id="fBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
     <div class="row">
       <label>Brand<input id="fBrand" list="brandList" required autocomplete="off"></label>
       <label>How many bottles<input id="fQty" type="number" min="1" max="20" value="1"></label>
@@ -121,7 +121,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
     <label>Collection (optional)<input id="fColl" autocomplete="off" placeholder="For example, Spooky Sweets"></label>
     <label>Shade<span style="display:flex;gap:10px;align-items:center"><input id="fColor" type="color" value="#ff2e88"><span id="hex">#ff2e88</span></span></label>
     <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Finish (pick all that apply)</div><div id="fins"></div></div>
-    <div id="famBox"><div class="palhead"><span>Color palette (pick all that apply)</span><a class="buy" id="fBuy" target="_blank" rel="noopener" hidden>Purchase</a></div><div id="fams"></div><span style="font-size:13px;color:var(--soft)">These decide which palette the polish shows up under.</span></div>
+    <div id="famBox"><div class="palhead"><span>Color palette (pick all that apply)</span></div><div id="fams"></div><span style="font-size:13px;color:var(--soft)">These decide which palette the polish shows up under.</span></div>
     <label>Photo of the bottle (optional)<input id="fPhoto" type="file" accept="image/*"></label>
     <span id="photoNote" style="font-size:13px;color:var(--soft)"></span>
     <div id="confirm" role="alert"><span>Delete this polish for good?</span><button type="button" id="yesDel">Delete</button><button type="button" id="noDel">Keep</button></div>
