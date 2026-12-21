@@ -38,9 +38,13 @@ box.innerHTML=`<div class="ty-tt"><button id="tyBack">← Back</button><h2 id="t
 <div class="ty-tl" id="tyList"></div>
 <div class="ty-tw" id="tyEd"><div class="ty-ts"><canvas id="tyC" tabindex="0" role="img"></canvas>
   <div class="ty-tf"><button id="tyUndo" aria-label="Undo">${ico('<path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>')}</button><button id="tyFull" aria-label="Show the whole photo">${ico('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button><button id="tyBare" aria-label="Hold to see your bare nails">${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button><button id="tySave" aria-label="Save this picture">${ico('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}</button></div>
+  <button class="ty-src" id="tySrc" hidden>${ico('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>')}<span></span></button>
   <div class="ty-tcap" id="tyCap" aria-live="polite"></div></div>
   <div class="ty-tp fit" id="tyFit"><p class="ty-th0" id="tyHint"></p><div class="ty-tr" id="tyNails"></div><div class="ty-tr ty-shp" id="tyShp"></div><div class="ty-tr" id="tyTools"></div></div>
   <div class="ty-tp paint" id="tyPaint"><div class="ty-tr" id="tyWho"></div><div class="ty-tr" style="overflow:visible"><input type="search" id="tyQ" placeholder="Search your polishes" aria-label="Search your polishes"></div><div class="ty-tr ty-fam" id="tyFam"></div><div class="ty-tg" id="tyG"></div></div></div>
+<div class="ty-pk" id="tyPick" hidden><p class="ty-th0" id="tyPkH"></p><div class="ty-pkb" id="tyPkB" tabindex="0" role="application" aria-label="Photo. Arrow keys move the circle."><img id="tyPkI" alt=""><span class="cpDot" id="tyPkD" hidden></span></div>
+  <div class="ty-tr ty-pkt" id="tyPkT"></div><label class="cpSize">Circle size<input type="range" id="tyPkZ" min="1.5" max="20" step=".25" value="5" disabled></label>
+  <div class="ty-pkf"><canvas id="tyPkN" width="120" height="156" aria-hidden="true"></canvas><button id="tyPkR">Usual paint</button><button class="pri" id="tyPkU" disabled>Use as paint</button></div></div>
 <input type="file" id="tyFile" accept="image/*" hidden><input type="file" id="tyCam" accept="image/*" capture="environment" hidden>`;
 document.body.append(box);
 const cv=$('tyC'),cx=cv.getContext('2d');
@@ -61,9 +65,43 @@ const LAY=new Map();
 const lin=(x,x0,y0,x1,y1,st)=>{const g=x.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
 const rad=(x,cx,cy,R,st)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,R);st.forEach(([o,c])=>g.addColorStop(o,c));return g};
 const SPEC=['#ff5a5a','#ffb03b','#fff04a','#5cf08a','#46d5ff','#6f7bff','#d766ff'];
+// ---------- paint taken from a photo ----------
+// p.paint = {s: which photo, x, y: middle of the circle, r: its size, n: half a nail's width in that photo}; x and y are shares of the photo's
+// width and height, r and n of its short side. The pixels in the circle become the paint.
+const TILES=new Map(),TW=360,TH=600,UN=2.4;  // a sheet of paint, 150 x 250 card units
+const shot=new Map();
+const photoOf=s=>{if(!shot.has(s)){const u=A.psrc(s);if(!u)return Promise.reject(new Error('no photo'));if(shot.size>5)shot.delete(shot.keys().next().value);const i=new Image();i.src=u;shot.set(s,i.decode().then(()=>i,e=>{shot.delete(s);throw e}))}return shot.get(s)};
+function makePaint(i,q){const m=Math.min(i.naturalWidth,i.naturalHeight),R=Math.max(2,q.r*m),N=clamp(Math.round(R*2),8,220),sz=N+N%2,c=document.createElement('canvas');c.width=c.height=sz;
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,q.x*i.naturalWidth-R,q.y*i.naturalHeight-R,R*2,R*2,0,0,sz,sz);
+  const D=x.getImageData(0,0,sz,sz),d=D.data,h=sz/2,inside=[],v=[];
+  for(let y=0;y<sz;y++)for(let a=0;a<sz;a++)if((a+.5-h)**2+(y+.5-h)**2<=h*h&&d[(y*sz+a)*4+3]>127){const o=(y*sz+a)*4;inside.push(o);v.push([1,(a+.5-h)/h,(y+.5-h)/h])}
+  if(inside.length<12)return null;
+  // the light across the circle (one side brighter than the other) would show as patches: take out the slope, keep the detail
+  const mean=[0,1,2].map(k=>inside.reduce((s,o)=>s+d[o+k],0)/inside.length);let sx=0,sy=0;for(const a of v){sx+=a[1]*a[1];sy+=a[2]*a[2]}
+  [0,1,2].forEach(k=>{let gx=0,gy=0;inside.forEach((o,j)=>{const e=d[o+k]-mean[k];gx+=e*v[j][1];gy+=e*v[j][2]});gx/=sx;gy/=sy;inside.forEach((o,j)=>{d[o+k]=d[o+k]-gx*v[j][1]-gy*v[j][2]})});
+  // a plain creme should come out plain: what is left there is glare and photo grain
+  const dev=Math.sqrt(inside.reduce((s,o)=>s+(d[o]-mean[0])**2+(d[o+1]-mean[1])**2+(d[o+2]-mean[2])**2,0)/inside.length/3);if(dev<9)for(const o of inside)for(let k=0;k<3;k++)d[o+k]=mean[k]+(d[o+k]-mean[k])*dev/9;
+  const mid=[0,1,2].map(k=>{const l=inside.map(o=>d[o+k]).sort((a,b)=>a-b);return l[l.length>>1]});
+  // round stamp with a soft rim
+  for(let y=0;y<sz;y++)for(let a=0;a<sz;a++)d[(y*sz+a)*4+3]=clamp((1-Math.hypot(a+.5-h,y+.5-h)/h)/.22,0,1)*255;
+  x.putImageData(D,0,0);
+  // lay stamps over a sheet, each turned its own way, at the size they have on a real nail
+  const S=document.createElement('canvas');S.width=TW;S.height=TH;const y=S.getContext('2d',{willReadFrequently:true}),r=seed(JSON.stringify(q)),dia=clamp(q.r/(q.n||q.r)*100,16,90)*UN,gap=dia*.5;y.fillStyle=`rgb(${mean.map(Math.round)})`;y.fillRect(0,0,TW,TH);y.imageSmoothingQuality='high';
+  const spots=[];for(let j=-1;j*gap*.86<TH+gap;j++)for(let a=-1;a*gap<TW+gap;a++)spots.push([a*gap+(j&1)*gap/2+(r()-.5)*gap*.4,j*gap*.86+(r()-.5)*gap*.4,r()]);spots.sort((a,b)=>a[2]-b[2]);
+  for(const[a,b]of spots){y.setTransform(1,0,0,1,a,b);y.rotate(r()*TAU);if(r()<.5)y.scale(-1,1);y.drawImage(c,-dia/2,-dia/2,dia,dia)}y.setTransform(1,0,0,1,0,0);
+  return{S,mean,mid}}
+// a topper goes over another color, so only the bits that stand out from its own background are kept
+function sparkOnly(t){if(t.top)return t.top;const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(t.S,0,0);const D=x.getImageData(0,0,TW,TH),d=D.data;
+  for(let i=0;i<d.length;i+=4)d[i+3]=clamp((Math.hypot(d[i]-t.mid[0],d[i+1]-t.mid[1],d[i+2]-t.mid[2])-14)/50,.06,1)*255;x.putImageData(D,0,0);return t.top=c}
+// the paint for a polish, or null while its photo loads (or when that photo is gone: then it is painted the usual way)
+function realPaint(p){const q=p?.paint;if(!q)return null;const k=JSON.stringify(q),t=TILES.get(k);if(t)return t.S?t:null;if(t===undefined){TILES.set(k,0);photoOf(q.s).then(i=>{TILES.set(k,makePaint(i,q)||{});if(TILES.size>40)TILES.delete(TILES.keys().next().value);if(top()==='paint'&&hand){compose();paint()}},()=>{TILES.set(k,{});setTimeout(()=>TILES.delete(k),15000)})}return null}
+function photoCoat(x,t,r,H,over){const w=TW/UN,h=Math.max(TH/UN,H+8),ox=-r()*(w-100),oy=-r()*(h-H),src=over?sparkOnly(t):t.S;x.save();if(r()<.5){x.translate(100,0);x.scale(-1,1)}x.imageSmoothingQuality='high';x.drawImage(src,ox,oy,w,h);x.restore();
+  if(over)return;const dk='#'+t.mean.map(v=>Math.round(v*.5).toString(16).padStart(2,'0')).join(''),f=g=>{x.fillStyle=g;x.fillRect(-4,-4,108,H+8)};
+  f(lin(x,0,0,100,0,[[0,rgba(dk,.6)],[.2,rgba(dk,.1)],[.38,rgba(dk,0)],[.66,rgba(dk,0)],[.85,rgba(dk,.12)],[1,rgba(dk,.6)]]));f(lin(x,0,H*.7,0,H,[[0,rgba(dk,0)],[1,rgba(dk,.25)]]))}
 // one coat of a polish on a card 100 wide and H tall (tip at the top). Finer than the Designs painter, because here it sits on a real photo.
 // Colors come from the same reading of the polish's own photos: body tones (dark, middle, light) and the sparkle in it.
-function coat(x,p,r,H,over){const L=lookOf(p),f=fins(p),has=k=>f.includes(k),[dk,md,lt]=polishTones(p,L),fl0=polishFlecks(p,L),A_=H/100,fd=L?.d??.15,dens=.45+Math.min(1,fd*2.5);
+function coat(x,p,r,H,over){const pt=realPaint(p);if(pt){photoCoat(x,pt,r,H,over);return}
+  const L=lookOf(p),f=fins(p),has=k=>f.includes(k),[dk,md,lt]=polishTones(p,L),fl0=polishFlecks(p,L),A_=H/100,fd=L?.d??.15,dens=.45+Math.min(1,fd*2.5);
   // the photo reading averages each color, which dulls sparkle and picks up some shadow: drop the shadows, brighten the rest
   const[mh,,ml]=A.hsl(md),lit=c=>{const[h,s,l]=A.hsl(c);return A.hslHex(h,Math.min(1,s>.08?s*1.2+.06:s),l<.45?l*1.2+.08:Math.min(.93,l+.04))},hd=h=>{const d=Math.abs(h-mh)%360;return d>180?360-d:d};
   let fl=fl0.filter(c=>{const[h,s,l]=A.hsl(c);return l>ml+.02||l>ml-.12&&s>.25&&hd(h)>22}).map(lit);if(!fl.length)fl=[lit(lt)];
@@ -115,7 +153,7 @@ function light(n,bx,by,bw,bh){const M=96,k=Math.min(1,M/Math.max(bw,bh)),W=Math.
 let expo=1;  // a dim photo gets a dimmer polish; read from the brightest parts, so skin tone doesn't matter
 function readExpo(){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data,l=[];for(let i=0;i<d.length;i+=4)l.push(Math.max(d[i],d[i+1],d[i+2]));l.sort((a,b)=>a-b);expo=clamp(l[Math.floor(l.length*.97)]/225,.62,1)}
 function nailLayer(n,i){const b=P(n.b),t=P(n.t);if(!b&&!t)return null;
-  const stamp=p=>p?p.id+pcol(p)+fins(p)+(lookOf(p)?1:0):'',key=[n.x,n.y,n.r,n.w,n.l,n.p,n.k,stamp(b),stamp(t)].join('|'),old=LAY.get(i);if(old?.key===key)return old;
+  const stamp=p=>p?p.id+pcol(p)+fins(p)+(p.paint?JSON.stringify(p.paint)+!!realPaint(p):lookOf(p)?1:0):'',key=[n.x,n.y,n.r,n.w,n.l,n.p,n.k,stamp(b),stamp(t)].join('|'),old=LAY.get(i);if(old?.key===key)return old;
   const segs=curve(n.p,n.k,n.w,n.l),[u0,u1,v0,v1]=extents(segs),cs=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(a=>toPhoto(n,...a)),xs=cs.map(a=>a[0]),ys=cs.map(a=>a[1]);
   const bx=Math.floor(Math.min(...xs))-3,by=Math.floor(Math.min(...ys))-3,bw=Math.ceil(Math.max(...xs))+3-bx,bh=Math.ceil(Math.max(...ys))+3-by;
   const mk=()=>{const c=document.createElement('canvas');c.width=bw;c.height=bh;return c},c=mk(),x=c.getContext('2d');
@@ -219,17 +257,18 @@ function addNail(a,b,before){const L=nails(),pv=L[L.length-1];let o;
   if(L.length>=5){adding=false;sel=0;zoomTo(L[0])}drawFit();paint()}
 
 // ---------- screens ----------
-function show(){const t=top();box.hidden=!t;if(!t)return;const ed=t==='paint'||t==='fit';
-  $('tyList').hidden=ed;$('tyEd').hidden=!ed;$('tyFit').hidden=t!=='fit';$('tyPaint').hidden=t!=='paint';$('tyHands').hidden=t!=='paint';$('tyDone').hidden=t!=='fit';$('tyBack').hidden=t==='fit';
-  $('tyT').textContent=t==='fit'?'Fit your nails':t==='list'?'Your hands':'Try it on';$('tyBare').hidden=$('tySave').hidden=t!=='paint';
+function show(){const t=top();box.hidden=!t;if(!t)return;const ed=t==='paint'||t==='fit',pk=t==='pick';
+  $('tyPick').hidden=!pk;$('tyList').hidden=ed||pk;$('tyEd').hidden=!ed;$('tyFit').hidden=t!=='fit';$('tyPaint').hidden=t!=='paint';$('tyHands').hidden=t!=='paint';$('tyDone').hidden=t!=='fit';$('tyBack').hidden=t==='fit';
+  $('tyT').textContent=t==='fit'?'Fit your nails':t==='list'?'Your hands':pk?'Pick the paint':'Try it on';$('tyBare').hidden=$('tySave').hidden=t!=='paint';
   cv.setAttribute('aria-label',t==='fit'?'Your hand photo with nail templates. Arrow keys move the selected nail.':'Your hand photo with polish on the nails');
+  if(pk){$('tyDone').hidden=$('tyHands').hidden=true;return}
   if(!ed){drawList();return}
   $('tyUndo').disabled=!undo.length;if(t==='fit'){comp&&0;drawFit()}else{compose();drawPaint()}paint()}
 const push=s=>{stack.push(s);hPush();show()};
 // leave the current step; the phone's back button lands here too
 function pop(){if(!stack.length)return;const was=stack.pop();hPopped();G=null;pinch=null;pts.clear();
   if(!stack.length){flush();clearTimeout(saveT);box.hidden=true;document.body.style.overflow=back?.ov||'';$('app').inert=false;hand=im=comp=null;pend=null;LAY.clear();back?.el?.focus?.({preventScroll:true});back=null;return}
-  if(was==='fit'){adding=false;pend=null;view=whole()}show();if(was==='fit')glide(whole())}
+  if(was==='fit'){adding=false;pend=null;view=whole()}const gy=was==='pick'?PK.gy:0;if(was==='pick'){PK.n++;PK.p=null}show();if(gy)$('tyG').scrollTop=gy;if(was==='fit')glide(whole())}
 // a phone or tablet opens its own camera app for the second file box; a computer would only show the file window again, so it gets one button
 const CAMERA=matchMedia('(any-pointer: coarse)').matches&&/Android|iPhone|iPad|iPod|Mobile|Macintosh/.test(navigator.userAgent);
 const addBtns=(cam,pick,pri)=>`<div class="ty-add">${CAMERA?`<button class="big${pri?' pri':''}" data-cam>${cam}</button><button class="big" data-new>${pick}</button>`:`<button class="big${pri?' pri':''}" data-new>${pick}</button>`}</div>`;
@@ -278,7 +317,11 @@ $('tyFit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 const targets=()=>picked.size?[...picked].filter(i=>nails()[i]):nails().map((_,i)=>i);
 function drawWho(){const n=nails().length;$('tyWho').innerHTML=!n?'<button data-fit class="pri">Place your nails</button>':`<button data-all aria-pressed="${!picked.size}">${picked.size?'All nails':'Painting all nails'}</button>${picked.size?`<button aria-pressed="true" data-none>${picked.size} picked</button>`:''}<button data-l="b" aria-pressed="${layer==='b'}">Color</button><button data-l="t" aria-pressed="${layer==='t'}">Topper</button><button data-fit>Fit nails</button>`;caption()}
 function caption(){const L=nails(),names=[...new Set(targets().flatMap(i=>[P(L[i].b)?.name,P(L[i].t)?.name]).filter(Boolean))];const c=$('tyCap');c.hidden=false;
-  c.textContent=!L.length?'No nails placed yet':names.length?names.slice(0,4).join(', ')+(names.length>4?` and ${names.length-4} more`:''):'Pick a polish below. Tap a nail to paint only that one.'}
+  c.textContent=!L.length?'No nails placed yet':names.length?names.slice(0,4).join(', ')+(names.length>4?` and ${names.length-4} more`:''):'Pick a polish below. Tap a nail to paint only that one.';
+  const s=srcFor();$('tySrc').hidden=!s||top()!=='paint';if(s)$('tySrc').lastElementChild.textContent=(s.paint?'Change paint spot':'Pick paint from photo')}
+// the polish whose paint can be picked: the one just used, else the first one on the nails being painted
+let last=null;
+const srcFor=()=>{const L=nails(),T=targets().map(i=>L[i]),ids=T.map(n=>n[layer]).filter(Boolean),any=T.flatMap(n=>[n.b,n.t]).filter(Boolean);const id=ids.includes(last)?last:ids.find(P)||any.find(P);return id?P(id):null};
 function choices(){const on=new Set(nails().map(n=>n[layer]).filter(Boolean)),s=q.trim().toLowerCase();let L=A.all().filter(p=>layer==='t'?isTopper(p):!isTopper(p)&&!fins(p).includes('base'));
   if(fam!=='all')L=L.filter(p=>fams(p).includes(fam));if(s)L=L.filter(p=>(p.name+' '+p.brand+' '+fins(p).join(' ')).toLowerCase().includes(s));
   L.sort((a,b)=>a.name.localeCompare(b.name));const base=layer==='t'&&!s&&fam==='all'&&P(nails()[targets()[0]]?.b),best=base?bestToppers(base,6):[],first=[...L.filter(p=>on.has(p.id)),...best.filter(p=>!on.has(p.id))];
@@ -287,13 +330,49 @@ function drawGrid(){const L=choices();$('tyG').innerHTML=`<button data-p="" aria
 function markGrid(){const L=nails(),on=new Set(targets().map(i=>L[i][layer]||''));$('tyG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',L.length>0&&on.has(b.dataset.p)))}
 function drawFam(){const has=new Set(A.all().flatMap(fams));$('tyFam').innerHTML=FAM.filter(f=>has.has(f[0])).map(([k,l,c])=>`<button data-f="${k}" style="background:${c}" aria-pressed="${fam===k}" aria-label="${esc(l)}" title="${esc(l)}"></button>`).join('')}
 function drawPaint(){drawWho();drawFam();drawGrid()}
-function apply(id,quiet){const T=targets();if(!nails().length){if(!quiet)toast('Place your nails first.');return}keepUndo();T.forEach(i=>nails()[i][layer]=id||null);compose();save();markGrid();caption();paint()}
+function apply(id,quiet){const T=targets();if(!nails().length){if(!quiet)toast('Place your nails first.');return}keepUndo();last=id||null;T.forEach(i=>nails()[i][layer]=id||null);compose();save();markGrid();caption();paint()}
 $('tyPaint').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('fit'in d){startFit();return}
   if('all'in d||'none'in d){picked.clear();drawWho();markGrid();paint();return}
   if(d.l){layer=d.l;q='';$('tyQ').value='';fam='all';drawPaint();return}
   if(d.f){const x=$('tyFam').scrollLeft;fam=fam===d.f?'all':d.f;drawFam();$('tyFam').scrollLeft=x;drawGrid();return}
   if('p'in d)apply(d.p)});
+
+// ---------- pick the paint from a photo ----------
+const PK={p:null,n:0,gy:0,s:null,im:null,sm:null,q:null,man:0,off:null,raf:0};
+$('tySrc').onclick=async()=>{const p=srcFor();if(!p)return;const my=++PK.n;$('toast').classList.remove('on');$('tySrc').disabled=true;let l=[];try{l=await A.pics(p)}catch(e){console.log('photos',e)}$('tySrc').disabled=false;
+  if(my!==PK.n||top()!=='paint')return;if(!l.length){toast('This polish has no photo to pick from.');return}
+  Object.assign(PK,{p,gy:$('tyG').scrollTop,man:0,q:null});$('tyPkR').hidden=!p.paint;$('tyPkT').hidden=l.length<2;
+  $('tyPkT').innerHTML=l.map((s,i)=>`<button data-s="${esc(s)}" aria-label="Photo ${i+1}"><img src="${esc(A.psrc(s))}" alt=""></button>`).join('');push('pick');
+  pkPhoto(p.paint&&l.includes(p.paint.s)?p.paint.s:l.includes(p.img2)&&!p.photo?p.img2:l[0],p.paint)};
+function pkPhoto(s,q){Object.assign(PK,{s,im:null,sm:null,q:null,man:0});$('tyPkT').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('tyPkI').src=A.psrc(s);$('tyPkI').alt=PK.p.name;pkDraw();const my=PK.n;
+  photoOf(s).then(i=>{if(my!==PK.n||PK.s!==s)return;const k=Math.min(1,200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
+    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);PK.sm=x.getImageData(0,0,c.width,c.height);PK.im=i;if(q&&q.s===s){PK.q={...q};PK.man=q.r}pkDraw()},()=>{if(my===PK.n&&PK.s===s)toast('That photo could not be opened. Check your internet connection.')})}
+// where the photo sits inside its box
+const pkBox=()=>{const b=$('tyPkB').getBoundingClientRect(),W=PK.im.naturalWidth,H=PK.im.naturalHeight,k=Math.min(b.width/W,b.height/H);return{l:b.left+(b.width-W*k)/2,t:b.top+(b.height-H*k)/2,w:W*k,h:H*k,ox:(b.width-W*k)/2,oy:(b.height-H*k)/2}};
+function pkPut(u,v,fresh){const s=PK.sm;u=clamp(u,0,1);v=clamp(v,0,1);
+  // the nail around the tap sets how big the sparkle is on your own nail; the circle starts at about half of it
+  const n=fresh||!PK.q?A.fit(s.data,s.width,s.height,u*(s.width-1),v*(s.height-1)):PK.q.n,r=PK.man||(fresh||!PK.q?clamp(n*.5,.02,.1):PK.q.r);PK.q={s:PK.s,x:+u.toFixed(4),y:+v.toFixed(4),r:+r.toFixed(4),n:+n.toFixed(4)};pkSoon()}
+const pkSoon=()=>{if(!PK.raf)PK.raf=requestAnimationFrame(()=>{PK.raf=0;pkDraw()})};
+function pkDraw(){if(top()!=='pick'||!PK.p)return;const q=PK.im&&PK.q,d=$('tyPkD'),c=$('tyPkN'),x=c.getContext('2d');$('tyPkH').textContent=q?'Drag the circle to a spot you like. The nail below shows the paint.':'Tap the polish in the photo. What is inside the circle becomes the paint.';
+  d.hidden=!q;$('tyPkZ').disabled=!q;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,120,156);const t=q?makePaint(PK.im,q):null;$('tyPkU').disabled=!t;c.style.opacity=t?1:.25;
+  const n={x:60,y:78,r:0,...newNail({w:96,l:144},'round')},path=nailPath(n);
+  if(q){const b=pkBox(),D=2*q.r*Math.min(b.w,b.h);d.style.left=b.ox+q.x*b.w+'px';d.style.top=b.oy+q.y*b.h+'px';d.style.width=d.style.height=Math.max(12,D)+'px';$('tyPkZ').value=q.r*100}
+  x.save();x.clip(path);if(t){x.translate(12,6);x.scale(.96,.96);photoCoat(x,t,seed(PK.p.id),150,false)}else{x.fillStyle='#999';x.fillRect(0,0,120,156)}x.restore()}
+{const b=$('tyPkB');let on=null,at0=null;
+  const uv=e=>{const a=pkBox();return[(e.clientX-a.l)/a.w,(e.clientY-a.t)/a.h,a]};
+  b.addEventListener('pointerdown',e=>{if(!PK.im||on!=null||e.button>0)return;on=e.pointerId;try{b.setPointerCapture(on)}catch{}const[u,v,a]=uv(e),q=PK.q;
+    // grabbing the circle moves it without jumping under the finger; a tap elsewhere puts it there
+    const near=q&&Math.hypot((u-q.x)*a.w,(v-q.y)*a.h)<Math.max(30,q.r*Math.min(a.w,a.h)+14);at0=near?[q.x-u,q.y-v]:[0,0];if(!near)pkPut(u,v,true)});
+  b.addEventListener('pointermove',e=>{if(on!==e.pointerId||!PK.im)return;const[u,v]=uv(e);pkPut(u+at0[0],v+at0[1])});
+  const end=e=>{if(on===e.pointerId)on=null};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);new ResizeObserver(()=>{if(top()==='pick')pkDraw()}).observe(b)}
+$('tyPkT').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.s!==PK.s)pkPhoto(b.dataset.s)};
+$('tyPkZ').oninput=e=>{if(!PK.q)return;PK.man=e.target.value/100;PK.q.r=PK.man;pkSoon()};
+async function setPaint(p,q){const was=p.paint||null,put=v=>A.db().doc('polishes/'+p.id).update({paint:v});try{await put(q)}catch(e){toast('Could not save: '+(e?.message||e));return}
+  if(q)try{TILES.set(JSON.stringify(q),makePaint(await photoOf(q.s),q)||{})}catch{}
+  const re=()=>{if(top()==='paint'){compose();caption();paint()}};if(top()==='pick')pop();re();
+  toast(q?'New paint saved.':'Usual paint is back.',async()=>{await put(was);setTimeout(re,0)})}
+$('tyPkU').onclick=()=>{if(PK.p&&PK.q)setPaint(PK.p,PK.q)};$('tyPkR').onclick=()=>{if(PK.p)setPaint(PK.p,null)};
 $('tyQ').oninput=()=>{q=$('tyQ').value;drawGrid()};
 $('tyUndo').onclick=()=>{if(!undo.length)return;hand.nails=JSON.parse(undo.pop());LAY.clear();sel=Math.min(sel,Math.max(0,nails().length-1));picked=new Set([...picked].filter(i=>nails()[i]));if(!nails().length&&top()==='fit')adding=true;save();$('tyUndo').disabled=!undo.length;if(top()==='fit')drawFit();else{compose();drawWho();markGrid()}paint()};
 $('tyFull').onclick=()=>glide(whole());
@@ -302,7 +381,7 @@ $('tyFull').onclick=()=>glide(whole());
 $('tySave').onclick=()=>{if(!nails().length||!comp)return;comp.toBlob(async b=>{if(!b){toast('Could not save the picture.');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='varnish-vault-try-on-'+new Date().toISOString().slice(0,10)+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);toast('Picture saved to your downloads.')},'image/jpeg',.93)};
 $('tyBack').onclick=()=>pop();$('tyDone').onclick=()=>pop();$('tyHands').onclick=()=>{flush();push('list')};
 addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pop();return}
-  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.stopImmediatePropagation();const n=nails()[sel];
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.stopImmediatePropagation();if(top()==='pick'){if(document.activeElement===$('tyPkB')&&PK.im){e.preventDefault();const k=e.shiftKey?.03:.005,o=PK.q||{x:.5,y:.5};pkPut(o.x+m[0]*k,o.y+m[1]*k)}return}const n=nails()[sel];
   if(top()==='fit'&&document.activeElement===cv&&n){e.preventDefault();if(!e.repeat)keepUndo();const k=(e.shiftKey?8:1.5)/view.s;n.x=clamp(n.x+m[0]*k,0,hand.w);n.y=clamp(n.y+m[1]*k,0,hand.h);save();paint()}},true);
 
 return{on:()=>stack.length>0,pop,

@@ -48,3 +48,20 @@
 @media(min-width:900px){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:390px;height:auto;border-top:0;border-left:1px solid var(--line)}#tryon .fit .ty-tr{flex-wrap:wrap}}
 @media(max-height:560px) and (orientation:landscape){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:46%;height:auto;overflow-y:auto;border-top:0;border-left:1px solid var(--line)}}
 #tryon .ty-add{display:grid;gap:10px}
+/* pick the paint from a photo */
+#tryon .ty-src{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 15px 0 11px;display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+#tryon .ty-src:not([hidden])~.ty-tcap{max-width:calc(100% - 222px)}
+#tryon .ty-src svg{width:21px;height:21px;fill:none;stroke:var(--acc);stroke-width:2.2}
+#tryon .ty-pk{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:640px;margin:0 auto;box-sizing:border-box;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+#tryon .ty-pkb{position:relative;flex:1 1 0;min-height:120px;border-radius:22px;overflow:hidden;background:var(--stage);touch-action:none;cursor:crosshair}
+#tryon .ty-pkb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tryon .ty-pkb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
+#tryon .ty-pkt button{width:58px;height:58px;padding:0;border-radius:14px;overflow:hidden}
+#tryon .ty-pkt{padding-top:5px;padding-bottom:5px}
+#tryon .ty-pkt button[aria-pressed=true]{background:var(--well);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+#tryon .ty-pkt img{width:100%;height:100%;object-fit:contain}
+#tryon .ty-pkf{flex:none;display:flex;align-items:center;gap:10px}
+#tryon .ty-pkf canvas{position:static;flex:none;width:60px;height:78px;margin-right:auto;touch-action:auto}
+#tryon .ty-pkf button{min-height:46px;padding:0 16px}
+#tryon .ty-pkf button:not(.pri){background:var(--card);border:1px solid var(--line);color:var(--ink)}
+@media(max-height:560px) and (orientation:landscape){#tryon .ty-pk{max-width:none}#tryon .ty-pkt{display:none}}
