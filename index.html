@@ -323,6 +323,7 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 #picker[hidden]{display:none}
 .pks{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transform-origin:50% 0;background:var(--bg);background-image:radial-gradient(60vw 40vw at 100% 0,light-dark(#ffe0ec,#2c1329),transparent 70%),radial-gradient(50vw 36vw at 0 30vw,light-dark(#fff1d6,#22121f),transparent 70%);background-repeat:no-repeat}
 .pks[hidden]{display:none}
+.pks,#detail{overflow-x:hidden}
 #pkTop{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:6;width:52px;height:52px;padding:0;border-radius:50%;background:var(--acc);border:1px solid var(--acc);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 14px 28px -12px color-mix(in srgb,var(--acc) 80%,transparent);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
 #pkTop.on{opacity:1;transform:none;pointer-events:auto}
 #pkTop:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -1412,7 +1413,7 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
 
 // ----- explore screens -----
 const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',themes:'Themes',help:'Help',explore:'Explore'};
-const APPV='55';  // keep in step with VERSION in sw.js
+const APPV='56';  // keep in step with VERSION in sw.js
 const SUBOF={themes:'settings',help:'settings'};
 let SCR=null,SCRUP=null;
 // going back always lands where you left off: each screen remembers how far down you were
@@ -1624,6 +1625,65 @@ $('tabbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=
     if(COLL&&!SCR&&!over){S.group='All';S.q='';keep();render();scrollTo({top:0,behavior:'instant'});return}  // already here: start fresh
     COLLFROM=null;if(SCR){savePos();SCR=null;document.body.classList.remove('scr');hPopped();if(SCRUP){SCRUP=null;hPopped()}}
     if(COLL){render();if(!over)backTo()}else{const y=POS.c;showColl(true);POS.c=y;backTo()}}};
+// swipe left or right: on a main page to its neighbor in the bottom bar (Home and Wishlist are the ends), on a polish to the
+// next one in the list it was opened from. Never where a sideways drag already does something (photo rows, carousel, color map, search).
+const TABS=['home','coll','add','explore','wish'];
+const pickOpen=()=>!$('picker').hidden&&!$('picker').dataset.closing;
+// what a swipe would move right now: what to drag, whether there is something on that side, and how to go there
+function swipeCtx(){
+  if($('dlg').open||!$('lbx').hidden||!$('cpick').hidden||!$('menu').hidden||XE.on||sideBusy)return null;
+  if(!$('detail').hidden){if($('detail').dataset.closing)return null;const l=detList(),i=l.indexOf(cur);
+    return{k:'d'+cur,els:[$('detail').querySelector('.dwrap')],has:d=>i>=0&&!!l[i+d],go:(d,off)=>swap(l[i+d],d,off)}}
+  const top=pkStack[pkStack.length-1];
+  if(pickOpen()&&top==='pkShade'){const i=SHNAV.indexOf(shKey(pk.key,pk.shade));
+    return{k:'s'+pk.key+pk.shade,els:[$('pkShade').querySelector('.dwrap')],has:d=>i>=0&&!!SHNAV[i+d],go:shStep}}
+  const i=pickOpen()?(pkStack.length>1?-1:top==='pkWish'?4:top==='pkBrands'?2:-1):SCR?(SCR==='explore'?3:-1):COLL?1:0;
+  return i<0?null:{k:'t'+i,els:pickOpen()?[$(top)]:['hello','home','scr','coll'].map($),has:d=>!!TABS[i+d],go:(d,off)=>swipeGo(i,d,off)}}
+function swipeOk(t){
+  if(!t.closest('#app,#picker,#detail')||t.closest('input,select,textarea'))return false;
+  if(t.closest('#hero,#shHero')?.querySelectorAll('.hp').length>1)return false;  // a polish with several photos: this flips the photos
+  for(let el=t;el&&el!==document.body;el=el.parentElement){const c=getComputedStyle(el);
+    if(c.touchAction==='none'||c.touchAction==='pan-y')return false;
+    if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(c.overflowX))return false}
+  return true}
+function swipeGo(from,d,off=0){
+  const to=TABS[from+d];if(!to)return;
+  const wasPick=pickOpen(),key={home:'h',coll:'c',explore:'s:explore'}[to],pane={add:'pkBrands',wish:'pkWish'}[to];
+  if(wasPick)POS['p:'+pkStack[0]]=$(pkStack[0]).scrollTop;
+  const y=key?(here()===key?scrollY:POS[key]||0):POS['p:'+pane]||0;
+  $('tabbar').querySelector(`[data-t="${to}"]`).click();
+  if(key){POS[key]=y;backTo()}else $(pane).scrollTop=y;
+  tabSync();
+  // same transitions as the bottom bar, turned sideways
+  const side=(x,o)=>({transform:`translateX(${x}%)`,opacity:o}),still={transform:'none',opacity:1},left={transform:`translateX(${off}px)`,opacity:1};
+  const turn=(el,k)=>el.getAnimations().forEach(a=>a.effect?.setKeyframes?.(k));
+  if(pane){turn($('picker'),[side(d*60,0),still]);turn($('app'),[left,side(-d*30,.25)])}
+  else{if(wasPick){turn($('picker'),[left,side(-d*60,0)]);turn($('app'),[side(d*30,.25),still])}
+    ['hello','home','scr','coll'].forEach(i=>wasPick?$(i).getAnimations().forEach(a=>a.cancel()):turn($(i),[side(d*60,0),still]))}
+}
+{let sw=null;
+const drop=ease=>{const s=sw;sw=null;if(!s?.on)return;s.els.forEach(el=>{const t=el.style.translate;el.style.translate='';if(ease&&!reduce&&t)el.animate([{translate:t},{translate:'0px'}],{duration:260,easing:EASE})})};
+document.addEventListener('touchstart',e=>{
+  if(e.touches.length>1){drop(true);return}
+  const t=e.touches[0],c=swipeCtx();sw=null;
+  // the very edge of the screen belongs to the phone's own back gesture
+  if(!c||t.clientX<24||t.clientX>innerWidth-24||(window.visualViewport?.scale||1)>1.02||!swipeOk(e.target))return;
+  sw={c,x:t.clientX,y:t.clientY,dx:0,on:false,els:c.els,off:0,h:[[e.timeStamp,t.clientX]]}},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.on){if(Math.hypot(dx,dy)<8)return;
+    if(Math.abs(dx)<Math.abs(dy)*1.3||!e.cancelable||XE.drag||XE.on){sw=null;return}
+    sw.on=true}
+  if(e.cancelable)e.preventDefault();
+  sw.dx=dx;sw.h.push([e.timeStamp,t.clientX]);if(sw.h.length>5)sw.h.shift();
+  const end=!sw.c.has(dx<0?1:-1);  // nothing past the ends: the page only gives a little
+  sw.off=reduce?0:dx*(end?.08:.45);if(!reduce)sw.els.forEach(el=>el.style.translate=sw.off+'px')},{passive:false});
+document.addEventListener('touchend',e=>{
+  if(!sw)return;if(!sw.on){sw=null;return}
+  const{c,dx,h,off}=sw,d=dx<0?1:-1,v=(h[h.length-1][1]-h[0][1])/Math.max(16,h[h.length-1][0]-h[0][0]);
+  const go=c.has(d)&&swipeCtx()?.k===c.k&&v*dx>=0&&(Math.abs(dx)>Math.min(110,innerWidth*.25)||Math.abs(dx)>30&&Math.abs(v)>.35);
+  drop(!go);if(go)c.go(d,off)},{passive:true});
+document.addEventListener('touchcancel',()=>drop(true),{passive:true})}
 
 // ===== v24: up next, color audit, shop alerts, collection value, gift list, layering lab, topper & stamping pairs, magnet notes, polish of the day, color challenge =====
 const money=n=>n==null?'':'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\.00$/,'');
@@ -2221,14 +2281,42 @@ $('info').addEventListener('click',async e=>{
   if(e.target.closest('#aFav')&&db){try{await db.doc('polishes/'+p.id).update({fav:!p.fav})}catch(err){console.log(err)}}
 });
 // moving between polishes: next fades in from above while the current one sinks back; previous plays it in reverse
-function swap(id,dir=1){const p=byId[id];if(!p)return;const d=$('detail'),w=d.querySelector('.dwrap');
+function swap(id,dir=1,off=null){const p=byId[id];if(!p)return;const d=$('detail'),w=d.querySelector('.dwrap');
+  if(off!=null){sideSwap(d,dir,off,()=>fillDetail(p));return}
   if(reduce){fillDetail(p);d.scrollTo({top:0});return}
   w.getAnimations().forEach(a=>a.cancel());w.style.transformOrigin=`50% ${d.scrollTop+innerHeight*.45}px`;
   const out=dir<0?{opacity:0,transform:'translateY(-56px) scale(1.04)'}:{opacity:0,transform:'scale(.92)'};
   w.animate([{opacity:1,transform:'none'},out],{duration:220,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}).onfinish=()=>{
     fillDetail(p);d.scrollTo({top:0});w.style.transformOrigin='50% 0';w.getAnimations().forEach(a=>a.cancel());
     w.animate([out.transform.startsWith('scale')?{opacity:0,transform:'translateY(-56px) scale(1.04)'}:{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:440,easing:EASE})}}
-function step(d){const l=shown.length?shown:all,i=l.findIndex(x=>x.id===cur);if(i<0)return;swap(l[(i+d+l.length)%l.length].id,d)}
+function step(d){const l=detList(),i=l.indexOf(cur);if(i<0)return;swap(l[(i+d+l.length)%l.length],d)}
+// a swipe slides the old one off to the side and the new one in from the other
+let sideBusy=false;
+function sideSwap(box,dir,off,fill){const w=box.querySelector('.dwrap');w.getAnimations().forEach(a=>a.cancel());
+  if(reduce){fill();box.scrollTo({top:0});return}
+  sideBusy=true;
+  w.animate([{opacity:1,transform:`translateX(${off}px)`},{opacity:0,transform:`translateX(${-dir*60}%)`}],{duration:170,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).onfinish=()=>{
+    sideBusy=false;fill();box.scrollTo({top:0});w.getAnimations().forEach(a=>a.cancel());
+    w.animate([{opacity:0,transform:`translateX(${dir*60}%)`},{opacity:1,transform:'none'}],{duration:380,easing:EASE})}}
+// next and previous follow the list the polish was opened from: the Collection as it is sorted and filtered, a row on Home,
+// the shades in a shop list, the wishlist. The list is read when the polish opens, so adding or un-favoriting doesn't shuffle it.
+let TAPPED=null,DETNAV=[],SHNAV=[];
+document.addEventListener('click',e=>{TAPPED=e.target},true);
+function rowOf(sel,key,want){  // the smallest block around the tapped item that holds more than one
+  const at=TAPPED?.closest?.(sel);if(!at||key(at)!==want)return[];
+  for(let b=at.parentElement;b&&!['home','app','picker','detail'].includes(b.id);b=b.parentElement){const l=[...new Set([...b.querySelectorAll(sel)].map(key))];if(l.length>1)return l}
+  return[]}
+function detNavSet(id){const c=shown.map(p=>p.id);
+  DETNAV=COLL&&!SCR&&$('picker').hidden&&c.includes(id)?c:rowOf('[data-id]',e=>e.dataset.id,id)}
+function detList(){for(const l of[DETNAV.filter(i=>byId[i]),shown.map(p=>p.id)])if(l.includes(cur))return l;return all.map(p=>p.id)}
+const shKey=(k,i)=>k+'|'+i;
+function shNavSet(){const under=pkStack[pkStack.length-2],me=shKey(pk.key,pk.shade);
+  if(under==='pkList'){const sets=new Set(pkItems().filter(x=>x.s).map(x=>x.id));SHNAV=[...$('pkGrid').querySelectorAll('.card')].filter(c=>!sets.has(c.dataset.i)).map(c=>shKey(pk.key,c.dataset.i))}
+  else if(under==='pkWish'||under==='pkNew')SHNAV=[...$(under).querySelectorAll('.card[data-k][data-i]')].filter(c=>c.dataset.k&&c.dataset.i).map(c=>shKey(c.dataset.k,c.dataset.i));
+  else SHNAV=rowOf('[data-k][data-i]',e=>shKey(e.dataset.k,e.dataset.i),me);
+  SHNAV=[...new Set(SHNAV)];if(!SHNAV.includes(me))SHNAV=[]}
+function shStep(d,off){const n=SHNAV[SHNAV.indexOf(shKey(pk.key,pk.shade))+d];if(!n)return;const j=n.indexOf('|'),k=n.slice(0,j),id=n.slice(j+1);
+  loadCat(k).then(()=>sideSwap($('pkShade'),d,off,()=>{pk.key=k;pk.shade=id;drawShade()})).catch(e=>toast('Could not open that shade: '+(e?.message||e)))}
 $('dPrev').onclick=()=>step(-1);$('dNext').onclick=()=>step(1);
 const EASE='cubic-bezier(.22,.8,.24,1)',DUR=480;
 const BACK=[{opacity:1,transform:'none'},{opacity:.25,transform:'scale(.92)'}];
@@ -2242,7 +2330,7 @@ function appBack(){const a=$('app');origin(a);appAnim?.cancel();appAnim=a.animat
 function appFront(){const a=$('app');a.inert=false;origin(a);const an=a.animate([...BACK].reverse(),{duration:reduce?1:DUR,easing:EASE,fill:'forwards'});appAnim?.cancel();appAnim=an;an.onfinish=()=>{if(appAnim===an){an.cancel();appAnim=null}}}
 function openDetail(id){
   const p=byId[id];if(!p)return;lastFocus=document.activeElement;menuOpen(false);hPush();
-  fillDetail(p);
+  detNavSet(id);fillDetail(p);
   const d=$('detail');d.getAnimations().forEach(a=>a.cancel());delete d.dataset.closing;
   d.hidden=false;d.scrollTop=0;d.style.transformOrigin='50% 0';
   appBack();document.body.style.overflow='hidden';
@@ -2307,7 +2395,7 @@ function pkItems(){
   items.forEach(x=>{if(x.s){x.mem=(x.m||[]).map(id=>byI[id]).filter(Boolean);x.left=x.mem.filter(m=>!m.own).length}});
   return items}
 function pkGo(id){
-  const nxt=$(id),prev=$(pkStack[pkStack.length-1]);pkStack.push(id);hPush();
+  const nxt=$(id),prev=$(pkStack[pkStack.length-1]);pkStack.push(id);hPush();if(id==='pkShade')shNavSet();
   nxt.getAnimations().forEach(a=>a.cancel());nxt.hidden=false;nxt.inert=false;nxt.scrollTop=0;nxt.style.transformOrigin='50% 0';
   if(prev){origin(prev);prev.getAnimations().forEach(a=>a.cancel());prev.animate(BACK,{duration:reduce?1:DUR,easing:EASE,fill:'forwards'});prev.inert=true}
   nxt.animate(FROM_ABOVE,{duration:reduce?1:DUR,easing:EASE}).onfinish=()=>nxt.querySelector('.pkBack')?.focus({preventScroll:true});
@@ -2323,7 +2411,7 @@ function pkPop(){
 async function openPicker(start='pkBrands'){
   menuOpen(false);lastFocus=document.activeElement;const P=$('picker');hPush();
   ['pkBrands','pkList','pkSet','pkShade','pkNew','pkWish'].forEach(i=>{$(i).getAnimations().forEach(a=>a.cancel());$(i).hidden=true});
-  const b=$(start);b.hidden=false;b.inert=false;b.scrollTop=0;pkStack=[start];
+  const b=$(start);b.hidden=false;b.inert=false;b.scrollTop=0;pkStack=[start];if(start==='pkShade')shNavSet();
   P.getAnimations().forEach(a=>a.cancel());delete P.dataset.closing;P.hidden=false;
   if(start==='pkBrands')drawBrands();appBack();tabSync();document.body.style.overflow='hidden';
   P.animate(FROM_ABOVE,{duration:reduce?1:DUR,easing:EASE}).onfinish=()=>$(start).querySelector('.pktop button')?.focus({preventScroll:true});
