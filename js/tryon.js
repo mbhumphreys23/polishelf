@@ -41,7 +41,7 @@ box.innerHTML=`<div class="ty-tt"><button id="tyBack">← Back</button><h2 id="t
   <div class="ty-tcap" id="tyCap" aria-live="polite"></div></div>
   <div class="ty-tp fit" id="tyFit"><p class="ty-th0" id="tyHint"></p><div class="ty-tr" id="tyNails"></div><div class="ty-tr ty-shp" id="tyShp"></div><div class="ty-tr" id="tyTools"></div></div>
   <div class="ty-tp paint" id="tyPaint"><div class="ty-tr" id="tyWho"></div><div class="ty-tr" style="overflow:visible"><input type="search" id="tyQ" placeholder="Search your polishes" aria-label="Search your polishes"></div><div class="ty-tr ty-fam" id="tyFam"></div><div class="ty-tg" id="tyG"></div></div></div>
-<input type="file" id="tyFile" accept="image/*" hidden>`;
+<input type="file" id="tyFile" accept="image/*" hidden><input type="file" id="tyCam" accept="image/*" capture="environment" hidden>`;
 document.body.append(box);
 const cv=$('tyC'),cx=cv.getContext('2d');
 
@@ -230,10 +230,13 @@ const push=s=>{stack.push(s);hPush();show()};
 function pop(){if(!stack.length)return;const was=stack.pop();hPopped();G=null;pinch=null;pts.clear();
   if(!stack.length){flush();clearTimeout(saveT);box.hidden=true;document.body.style.overflow=back?.ov||'';$('app').inert=false;hand=im=comp=null;pend=null;LAY.clear();back?.el?.focus?.({preventScroll:true});back=null;return}
   if(was==='fit'){adding=false;pend=null;view=whole()}show();if(was==='fit')glide(whole())}
+// a phone or tablet opens its own camera app for the second file box; a computer would only show the file window again, so it gets one button
+const CAMERA=matchMedia('(any-pointer: coarse)').matches&&/Android|iPhone|iPad|iPod|Mobile|Macintosh/.test(navigator.userAgent);
+const addBtns=(cam,pick,pri)=>`<div class="ty-add">${CAMERA?`<button class="big${pri?' pri':''}" data-cam>${cam}</button><button class="big" data-new>${pick}</button>`:`<button class="big${pri?' pri':''}" data-new>${pick}</button>`}</div>`;
 function drawList(){const hs=hands(),none=!hs.length;$('tyT').textContent=none?'Try it on':'Your hands';
-  $('tyList').innerHTML=none?`<p>Add a photo of your hand, fit a template to each nail, and see any polish you own on your own nails.</p><ul><li>Lay your hand flat with your fingers a little apart.</li><li>Use bright, even light, like a window.</li><li>Bare nails or one plain color work best.</li></ul><button class="pri big" data-new>Add a photo of my hand</button><p style="margin-top:14px">Your photo stays on this phone. It is only copied if you save a backup file.</p>`
-  :hs.map(h=>`<div class="ty-hc" data-h="${esc(h.id)}"><button class="go" data-go aria-label="Use ${esc(h.name)}">${PH[h.photo]?`<img src="${PH[h.photo]}" alt="">`:''}</button><div class="ty-hd"><input value="${esc(h.name)}" maxlength="40" aria-label="Name of this hand photo"><div class="ty-hb"><button data-go class="pri">Use</button><button data-del>Delete</button></div></div></div>`).join('')+`<button class="big" data-new>+ Add another photo</button>`}
-$('tyList').addEventListener('click',async e=>{if(e.target.closest('[data-new]')){$('tyFile').value='';$('tyFile').click();return}
+  $('tyList').innerHTML=none?`<p>Add a photo of your hand, fit a template to each nail, and see any polish you own on your own nails.</p><ul><li>Lay your hand flat with your fingers a little apart.</li><li>Use bright, even light, like a window.</li><li>Bare nails or one plain color work best.</li></ul>${addBtns('Take a photo of my hand','Choose a photo',true)}<p style="margin-top:14px">Your photo stays on this phone. It is only copied if you save a backup file.</p>`
+  :hs.map(h=>`<div class="ty-hc" data-h="${esc(h.id)}"><button class="go" data-go aria-label="Use ${esc(h.name)}">${PH[h.photo]?`<img src="${PH[h.photo]}" alt="">`:''}</button><div class="ty-hd"><input value="${esc(h.name)}" maxlength="40" aria-label="Name of this hand photo"><div class="ty-hb"><button data-go class="pri">Use</button><button data-del>Delete</button></div></div></div>`).join('')+addBtns('Take another photo','Choose another photo')}
+$('tyList').addEventListener('click',async e=>{const nb=e.target.closest('[data-new],[data-cam]');if(nb){const f=$('cam'in nb.dataset?'tyCam':'tyFile');f.value='';f.click();return}
   const c=e.target.closest('[data-h]');if(!c)return;const h=hands().find(x=>x.id===c.dataset.h);if(!h)return;
   if(e.target.closest('[data-go]')){if(hand?.id!==h.id)await use(h);if(!hand)return;stack=stack.length>1?stack:['list'];if(stack.length>1)pop();else{stack=['paint'];show()}return}
   const d=e.target.closest('[data-del]');if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='Delete'}},4000);return}
@@ -242,13 +245,13 @@ $('tyList').addEventListener('click',async e=>{if(e.target.closest('[data-new]')
     toast(`Deleted ${h.name}.`);if(hand?.id===h.id){hand=im=comp=null;const nx=hands()[0];if(nx)await use(nx)}
     if(!hand&&stack.length>1){stack=['list'];hPopped()}drawList()}});
 $('tyList').addEventListener('change',e=>{const c=e.target.closest('[data-h]');if(!c||e.target.tagName!=='INPUT')return;const v=e.target.value.trim(),h=hands().find(x=>x.id===c.dataset.h);if(!h)return;if(!v){e.target.value=h.name;return}if(hand?.id===h.id)hand.name=v;A.db().doc('polishes/'+h.id).update({name:v})});
-$('tyFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const btn=$('tyList').querySelector('[data-new]');if(btn)btn.disabled=true;
+$('tyFile').onchange=$('tyCam').onchange=async e=>{const f=e.target.files[0];if(!f)return;const btns=$('tyList').querySelectorAll('[data-new],[data-cam]');btns.forEach(b=>b.disabled=true);
   try{const src=await loadImg(f),blob=await shrink(src,1800);URL.revokeObjectURL(src.src);if(!blob)throw new Error('no picture');const id='idb:hand'+Date.now().toString(36);await IDB.put(id,blob);PH[id]=URL.createObjectURL(blob);
     const k=Math.min(1,1800/Math.max(src.naturalWidth,src.naturalHeight)),n=hands().length;flush();
     const h={id:'hand-'+Date.now().toString(36),hand:true,name:n?'My hand '+(n+1):'My hand',photo:id,w:Math.round(src.naturalWidth*k),h:Math.round(src.naturalHeight*k),nails:[],added:Date.now()};
     if(!await use(h))return;save(true);
     if(stack.length>1){stack.pop();hPopped()}else stack=['paint'];startFit()}
-  catch(err){console.log('hand photo',err);toast('That photo could not be opened. Try a JPG or PNG.')}finally{if(btn)btn.disabled=false}};
+  catch(err){console.log('hand photo',err);toast('That photo could not be opened. Try a JPG or PNG.')}finally{btns.forEach(b=>b.disabled=false)}};
 async function use(h){flush();const my=++loadN,u=PH[h.photo];const i=new Image();
   try{if(!u)throw 0;i.src=u;await i.decode()}catch{if(my===loadN)toast(`The photo for ${h.name} is missing from this phone. Delete it and add it again.`);return false}
   if(my!==loadN)return false;im=i;hand=JSON.parse(JSON.stringify(h));hand.used=Date.now();hand.nails??=[];LAY.clear();comp=null;undo=[];picked.clear();sel=0;adding=false;edge=false;readExpo();view=whole();return true}
