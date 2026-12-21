@@ -840,6 +840,19 @@ body:not(.scr) #scr{display:none}
 .modes{display:flex;gap:8px;flex-wrap:wrap}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .set .warn{color:var(--acc);font-size:14px;font-weight:600;margin-top:10px}
+.srows{display:grid;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 26px -18px var(--sh)}
+.srows button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:64px;color:var(--ink)}
+.srows button+button{border-top:1px solid var(--line)}
+.srows button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.srows span{flex:1}.srows b{display:block;font-size:17px}.srows small{display:block;color:var(--soft);font-size:13px}
+.srows .chev{width:9px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.appv{text-align:center;color:var(--soft);font-size:13px;margin:8px 0 24px}
+.help .hf{display:grid;gap:6px;margin:16px 0 0;font-weight:600;font-size:14px}
+.help .hf input,.help .hf textarea{font:500 16px var(--fb),system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;resize:vertical}
+.help .hf input{min-height:46px;border-radius:999px}
+.help .hf input:focus,.help .hf textarea:focus{outline:none;border-color:var(--acc)}
+.help #hSend{margin-top:18px;border:0;min-height:46px}.help #hSend:disabled{opacity:.45;cursor:default}
+.help .hnote{color:var(--soft);font-size:13px;margin-top:10px}
 html.themed body,html.themed .pks{background-image:radial-gradient(60vw 40vw at 100% 0,color-mix(in srgb,var(--acc) 12%,var(--bg)),transparent 70%),radial-gradient(50vw 36vw at 0 30vw,color-mix(in srgb,var(--lil) 14%,var(--bg)),transparent 70%)}
 
 /* v22: View by dropdown, drawers in the collection, draggable color map */
@@ -1398,7 +1411,9 @@ $('home').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const v=g.data
   const s=e.target.closest('[data-k]');if(s)openShade(s.dataset.k,s.dataset.i,'Home')};
 
 // ----- explore screens -----
-const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',explore:'Explore'};
+const SCRT={binders:'Brand binders',diary:'Mani diary',map:'Color map',lab:'Layering lab',designs:'Designs',value:'Collection value',audit:'Color audit',alerts:'Shop alerts',settings:'Settings',themes:'Themes',help:'Help',explore:'Explore'};
+const APPV='54';  // keep in step with VERSION in sw.js
+const SUBOF={themes:'settings',help:'settings'};
 let SCR=null,SCRUP=null;
 // going back always lands where you left off: each screen remembers how far down you were
 const POS={},here=()=>SCR?'s:'+SCR:COLL?'c':'h';
@@ -1407,14 +1422,14 @@ function backTo(){const y=POS[here()]||0,go=()=>scrollTo({top:y,behavior:'instan
 let COLLFROM=null;  // a screen that opened the collection (brand binders): back returns to it
 function showScr(k){
   if(k===SCR){drawScr();return}
-  const was=SCR,up=was==='explore'&&k&&k!=='explore',down=k==='explore'&&SCRUP==='explore'&&was&&was!=='explore',back=down||(!k&&!!was);
+  const was=SCR,up=!!(was&&k&&k!==was&&(was==='explore'&&k!=='explore'||SUBOF[k]===was)),down=!!(k&&SCRUP===k&&was&&was!==k),back=down||(!k&&!!was);
   savePos();if(k)COLLFROM=null;SCR=k;document.body.classList.toggle('scr',!!k);
-  if(k&&!was)hPush();else if(up){SCRUP='explore';hPush()}else if(down){SCRUP=null;hPopped()}
+  if(k&&!was)hPush();else if(up){SCRUP=was;hPush()}else if(down){SCRUP=null;hPopped()}
   if(!k&&was){hPopped();if(SCRUP){SCRUP=null;hPopped()}}
   render();if(back)backTo();else scrollTo({top:0,behavior:'instant'});
   if(k&&!reduce)$('scr').animate(FROM_ABOVE,{duration:DUR,easing:EASE});
 }
-function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,designs:drawDesigns,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,explore:drawExplore})[SCR]()}
+function drawScr(){if(!SCR)return;({binders:drawBinders,diary:drawDiary,map:drawMap,lab:drawLab,designs:drawDesigns,value:drawValue,audit:drawAudit,alerts:drawAlerts,settings:drawSettings,themes:drawThemes,help:drawHelp,explore:drawExplore})[SCR]()}
 function drawBinders(){
   const sold={};(CAT||[]).forEach(c=>sold[c.brand]=c.shades);if(!CAT)loadIndex().then(()=>SCR==='binders'&&drawBinders());
   $('scr').innerHTML=`<p class="lead">Each brand's binder shows what you own next to everything the shop sells. Tap one to see your shades.</p>`+brandOrder.map(b=>{const a=all.filter(p=>p.brand===b),cuts=a.filter(hasPic).slice(0,4),n=sold[b],pct=n?Math.min(100,Math.round(a.length/n*100)):null;
@@ -1536,7 +1551,7 @@ function applyTheme(){
 }
 const saveTheme=()=>{try{localStorage.setItem(TK,JSON.stringify(TH))}catch{}applyTheme()};
 applyTheme();
-function drawSettings(){
+function drawThemes(){
   fontLink('thfAll','https://fonts.googleapis.com/css2?'+[...new Set(FUN.flatMap(f=>funURL(f).split('?')[1].replace('&display=swap','').split('&')))].join('&')+'&display=swap');
   if(!document.getElementById('thxAll')){const st=document.createElement('style');st.id='thxAll';st.textContent=FUN.map(f=>`.thm[data-t="${f.k}"]{${funBg(f)}}`).join('');document.head.append(st)}
   const c=curCols()||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'};
@@ -1546,17 +1561,44 @@ function drawSettings(){
   <div class="sec"><h3>Simple colors</h3><p>Just the colors, with the original fonts.</p><div class="themes">${THEMES.filter(t=>!t[4]).map(([k,l,d,t])=>{const x=t||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'};return`<button class="thm" data-t="${k}" aria-pressed="${TH.id===k&&!TH.c}" style="background:${x.bg};color:${x.ink}"><span class="mini" style="background:${x.card}"><i style="width:40%;background:${x.ink}"></i><i style="width:22%;background:${x.acc}"></i></span><b>${l}</b><small>${d}</small></button>`}).join('')}</div></div>
   <div class="sec"><h3>Your own colors</h3><p>Change any of these to make a custom theme.</p><div class="cols">${[['bg','Background','Behind everything'],['ink','Text','Words and icons'],['acc','Accent','Buttons and highlights'],['card','Cards','Panels and the menu']].map(([k,l,d])=>`<label class="col"><input type="color" data-c="${k}" value="${c[k]}"><span><b>${l}</b><small>${d}</small></span><code>${c[k]}</code></label>`).join('')}</div>${low?'<p class="warn">The text color is hard to read on this background. Try a darker or lighter text color.</p>':''}</div>
   ${TH.c||TH.id!=='lilac'?'':`<div class="sec"><h3>Light or dark</h3><p>For the Lilac theme.</p><div class="modes" role="group" aria-label="Light or dark">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${TH.mode===k}">${l}</button>`).join('')}</div></div>`}
-  <div class="sec"><h3>Hand photos</h3><p>When a shop shows the polish on more than one hand, use hands with this skin tone. Mooncat has both for most shades.</p><div class="modes" role="group" aria-label="Hand photos">${[['','As they come'],['l','Light skin'],['d','Dark skin']].map(([k,l])=>`<button data-skin="${k}" aria-pressed="${skin()===k}">${l}</button>`).join('')}</div></div>
-  <div class="sec"><button data-reset="1"${TH.id==='lilac'&&!TH.c&&TH.mode==='auto'?' disabled':''}>Reset to the original colors</button></div><div class="sec"><h3>Your data</h3><p>Your polishes are saved on this phone. Keep a backup file somewhere safe, like Google Drive.</p><div class="modes"><button data-bk="backup">Save a backup file</button><button data-bk="restore">Restore from a backup</button></div></div></div>`;
+  <div class="sec"><button data-reset="1"${TH.id==='lilac'&&!TH.c&&TH.mode==='auto'?' disabled':''}>Reset to the original colors</button></div></div>`;
 }
+function drawSettings(){
+  $('scr').innerHTML=`<div class="set"><div class="sec"><div class="srows"><button data-sub="themes"><span><b>Themes</b><small>${esc((TH.id==='custom'?'Your own colors':(THEMES.find(t=>t[0]===TH.id)||THEMES[0])[1]))}</small></span>${CHEV}</button><button data-sub="help"><span><b>Help</b><small>Report a problem or ask for something new</small></span>${CHEV}</button></div></div>
+  <div class="sec"><h3>Hand photos</h3><p>When a shop shows the polish on more than one hand, use hands with this skin tone. Mooncat has both for most shades.</p><div class="modes" role="group" aria-label="Hand photos">${[['','As they come'],['l','Light skin'],['d','Dark skin']].map(([k,l])=>`<button data-skin="${k}" aria-pressed="${skin()===k}">${l}</button>`).join('')}</div></div>
+  <div class="sec"><h3>Your data</h3><p>Your polishes are saved on this phone. Keep a backup file somewhere safe, like Google Drive.</p><div class="modes"><button data-bk="backup">Save a backup file</button><button data-bk="restore">Restore from a backup</button></div></div>
+  <p class="appv">Varnish Vault · Version ${APPV}</p></div>`;
+}
+const HDK='varnish-vault-help';
+const helpGet=()=>{try{return JSON.parse(localStorage.getItem(HDK)||'{}')}catch{return{}}};
+const helpSet=d=>{try{localStorage.setItem(HDK,JSON.stringify(d))}catch{}};
+function drawHelp(){
+  const d={kind:'bug',title:'',text:'',...helpGet()};
+  $('scr').innerHTML=`<div class="set help"><div class="sec"><h3>Send a note to Matt</h3><p>Tell me what went wrong or what you'd love the app to do. Your note goes straight to Matt.</p>
+  <div class="modes" role="group" aria-label="What kind of note">${[['bug','Something’s wrong'],['idea','Idea or request']].map(([k,l])=>`<button data-hk="${k}" aria-pressed="${d.kind===k}">${l}</button>`).join('')}</div>
+  <label class="hf"><span>Short summary</span><input id="hTitleIn" maxlength="120" value="${esc(d.title)}" placeholder="${d.kind==='bug'?'The color map won’t open':'Add a stamping plate list'}"></label>
+  <label class="hf"><span>Details</span><textarea id="hText" rows="6" placeholder="${d.kind==='bug'?'What were you doing, and what happened?':'What would you like, and how would you use it?'}">${esc(d.text)}</textarea></label>
+  <button class="buy" id="hSend"${d.title.trim()||d.text.trim()?'':' disabled'}>Send to Matt</button>
+  <p class="hnote">Opens GitHub in your browser with your note filled in. You’ll need a free GitHub account to send it. The app version and phone type are added for you.</p></div></div>`;
+}
+function helpSend(){
+  const d={kind:'bug',title:'',text:'',...helpGet()},th=TH.id==='custom'?'custom':TH.id;
+  const body=`${d.text.trim()||'(no details)'}\n\n---\nVarnish Vault version ${APPV} · theme ${th} · ${navigator.userAgent}`;
+  const u='https://github.com/mbhumphreys23/polishelf/issues/new?'+new URLSearchParams({title:(d.kind==='bug'?'Problem: ':'Request: ')+(d.title.trim()||d.text.trim().slice(0,60)),body,labels:d.kind==='bug'?'bug':'enhancement'});
+  window.open(u,'_blank','noopener');helpSet({kind:d.kind});toast('Opening GitHub to send your note.');drawHelp();
+}
+$('scr').addEventListener('input',e=>{if(SCR!=='help')return;const t=e.target;if(t.id!=='hTitleIn'&&t.id!=='hText')return;const d=helpGet();d[t.id==='hText'?'text':'title']=t.value;helpSet(d);const b=$('hSend');if(b)b.disabled=!((d.title||'').trim()||(d.text||'').trim())});
 $('scr').addEventListener('input',e=>{const i=e.target.closest('input[data-c]');if(!i)return;TH.c={...(curCols()||{bg:'#f6f2fb',ink:'#241640',acc:'#dc1f5b',card:'#ffffff'}),[i.dataset.c]:i.value};if(TH.id!=='custom')TH.base=TH.id;TH.id='custom';saveTheme();i.parentElement.querySelector('code').textContent=i.value;
-  clearTimeout(i._t);i._t=setTimeout(()=>{const f=i.dataset.c;drawSettings();$('scr').querySelector(`input[data-c="${f}"]`)?.focus()},400)});
+  clearTimeout(i._t);i._t=setTimeout(()=>{const f=i.dataset.c;drawThemes();$('scr').querySelector(`input[data-c="${f}"]`)?.focus()},400)});
 $('scr').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(!b)return;try{b.dataset.skin?localStorage.setItem(SKK,b.dataset.skin):localStorage.removeItem(SKK)}catch(er){}b.parentElement.querySelectorAll('[data-skin]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
 $('scr').onclick=e=>{
+  const sub=e.target.closest('[data-sub]');if(sub){showScr(sub.dataset.sub);return}
+  const hk=e.target.closest('[data-hk]');if(hk){helpSet({...helpGet(),kind:hk.dataset.hk});drawHelp();return}
+  if(e.target.closest('#hSend')){helpSend();return}
   const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='backup')backup();else{$('restoreFile').value='';$('restoreFile').click()}return}
-  const t=e.target.closest('[data-t]');if(t){TH.id=t.dataset.t;TH.c=null;saveTheme();drawSettings();$('scr').querySelector(`[data-t="${TH.id}"]`)?.focus();return}
-  const m=e.target.closest('[data-mode]');if(m){TH.mode=m.dataset.mode;saveTheme();drawSettings();return}
-  if(e.target.closest('[data-reset]')){TH={id:'lilac',mode:'auto',c:null};saveTheme();drawSettings();toast('Back to the original colors.');return}
+  const t=e.target.closest('[data-t]');if(t){TH.id=t.dataset.t;TH.c=null;saveTheme();drawThemes();$('scr').querySelector(`[data-t="${TH.id}"]`)?.focus();return}
+  const m=e.target.closest('[data-mode]');if(m){TH.mode=m.dataset.mode;saveTheme();drawThemes();return}
+  if(e.target.closest('[data-reset]')){TH={id:'lilac',mode:'auto',c:null};saveTheme();drawThemes();toast('Back to the original colors.');return}
   const mm=e.target.closest('[data-m]');if(mm){let[Y,M]=DM;M+=+mm.dataset.m;if(M<0){M=11;Y--}if(M>11){M=0;Y++}DM=[Y,M];drawDiary();return}
   const b=e.target.closest('.bnd');if(b){savePos();COLLFROM={scr:SCR,up:SCRUP,coll:COLL,s:{view:S.view,group:S.group,q:S.q},c:POS.c};S.view='brands';S.group=b.dataset.b;S.q='';keep();SCR=null;SCRUP=null;document.body.classList.remove('scr');COLL=true;document.body.classList.add('coll');$('homeBack').hidden=false;hPush();render();scrollTo({top:0,behavior:'instant'});return}
   const hu=e.target.closest('[data-h]');if(hu){MAPA=HUES[+hu.dataset.h][1];mapSlice();fillPicks(MAPA);return}
