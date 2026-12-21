@@ -1030,6 +1030,18 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .pg.xtra{margin-top:22px}
 #aQueue.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wgift{margin:-6px 0 18px}
+/* explore tiles: hold to rearrange */
+.xhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin:6px 0 18px}
+#scr .xhead .lead{margin:0}
+#xDone{flex:none;min-height:40px;padding:0 20px}#xDone[hidden]{display:none}
+.xtile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.xedit .xtile{touch-action:none;animation:xjig .32s ease-in-out infinite alternate}
+.xedit .xtile:nth-child(2n){animation-delay:-.16s;animation-direction:alternate-reverse}
+.xedit .xtile:nth-child(3n){animation-duration:.36s}
+@keyframes xjig{from{rotate:-1.3deg}to{rotate:1.3deg}}
+.xedit .xtile:active{transform:none}
+.xtile.xdrag{position:relative;z-index:5;animation:none;scale:1.07;box-shadow:0 1px 0 var(--line),0 28px 40px -18px var(--sh);cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.xedit .xtile{animation:none;outline:2px dashed var(--line);outline-offset:3px}}
 /* explore tiles */
 .xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
 @media(min-width:760px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
@@ -1929,8 +1941,54 @@ value:{bg:'#cdeedd',svg:'<path d="M27 16h30l21 21-31 31-20-20z" fill="#fff"/><ci
 designs:{bg:'#dff4ec',svg:'<rect x="12" y="58" width="76" height="20" rx="10" fill="#fff" opacity=".7"/>'+[[20,40,'#dc1f5b',-14],[34,30,'#ffd45c',-5],[50,27,'#3b6bd6',0],[66,30,'#b9a3f5',6],[80,40,'#1f9d6b',13]].map(([x,y,c,r],i)=>'<g transform="rotate('+r+' '+x+' '+(y+14)+')"><rect x="'+(x-6.5)+'" y="'+y+'" width="13" height="'+(i===0||i===4?22:28)+'" rx="6.5" fill="'+c+'"/><rect x="'+(x-3.5)+'" y="'+(y+4)+'" width="2.4" height="10" rx="1.2" fill="#fff" opacity=".55"/></g>').join('')+'<path d="M80 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#241640"/>'},
 audit:{bg:'#ffdcc7',svg:'<rect x="16" y="14" width="44" height="46" rx="9" fill="#dc1f5b"/><path d="M38 14h13a9 9 0 0 1 9 9v28a9 9 0 0 1-9 9H38z" fill="#3b6bd6"/><circle cx="62" cy="45" r="15" fill="#fff" fill-opacity=".35" stroke="#241640" stroke-width="6"/><path d="M73 56l11 11" stroke="#241640" stroke-width="8" stroke-linecap="round"/>'}};
 function drawExplore(){
-  $('scr').innerHTML='<p class="lead">Fun ways to look at your collection.</p><div class="xgrid">'+EXPLORE.map(([k,l])=>{const a=XART[k]||{bg:'var(--well)',svg:''};return'<button class="xtile" data-x="'+k+'"><span class="xart" style="background:'+a.bg+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+a.svg+'</svg><b>'+esc(l)+'</b></span></button>'}).join('')+'</div>';
+  XE.on=false;XE.drag=null;
+  $('scr').innerHTML='<div class="xhead"><p class="lead" id="xHint">Fun ways to look at your collection. Hold a tile to move it.</p><button id="xDone" class="pri" hidden>Done</button></div><div class="xgrid">'+EXPLORE.map(([k,l])=>{const a=XART[k]||{bg:'var(--well)',svg:''};return'<button class="xtile" data-x="'+k+'"><span class="xart" style="background:'+a.bg+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+a.svg+'</svg><b>'+esc(l)+'</b></span></button>'}).join('')+'</div>';
 }
+
+// ---------- explore tiles: hold one to rearrange (like app icons) ----------
+const XOK='swatchbook-xorder';
+function xApply(){let o=[];try{o=JSON.parse(localStorage.getItem(XOK)||'[]')}catch{}
+  const pos=k=>{const i=o.indexOf(k);return i<0?999:i},base=EXPLORE.map(x=>x[0]);
+  EXPLORE.sort((a,b)=>pos(a[0])-pos(b[0])||base.indexOf(a[0])-base.indexOf(b[0]))}
+xApply();
+const XE={on:false,timer:0,drag:null,moved:false};
+const xGrid=()=>document.querySelector('#scr .xgrid');
+function xEdit(on){XE.on=on;const g=xGrid();if(!g)return;g.classList.toggle('xedit',on);$('xDone').hidden=!on;$('xHint').textContent=on?'Drag the tiles into any order. Tap Done when you are finished.':'Fun ways to look at your collection. Hold a tile to move it.';
+  if(!on){const ks=[...g.querySelectorAll('.xtile')].map(t=>t.dataset.x);localStorage.setItem(XOK,JSON.stringify(ks));xApply()}}
+function xFlip(g,f){const ts=[...g.querySelectorAll('.xtile')],r0=new Map(ts.map(t=>[t,t.getBoundingClientRect()]));f();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  ts.forEach(t=>{if(t===XE.drag?.el)return;const a=r0.get(t),b=t.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)t.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+function xPlace(){const d=XE.drag;if(!d)return;const el=d.el;el.style.translate='0 0';const r=el.getBoundingClientRect();
+  d.ox=r.left;d.oy=r.top;el.style.translate=`${d.x-d.gx-d.ox}px ${d.y-d.gy-d.oy}px`}
+function xMove(x,y){const d=XE.drag;if(!d)return;d.x=x;d.y=y;const el=d.el,g=xGrid();
+  el.style.translate=`${x-d.gx-d.ox}px ${y-d.gy-d.oy}px`;
+  const over=[...g.querySelectorAll('.xtile')].find(t=>{if(t===el)return false;const r=t.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom});
+  if(over){const ts=[...g.children],after=ts.indexOf(over)>ts.indexOf(el);xFlip(g,()=>over[after?'after':'before'](el));xPlace()}}
+function xStart(el,x,y){const r=el.getBoundingClientRect();XE.drag={el,x,y,gx:x-r.left,gy:y-r.top,ox:r.left,oy:r.top};el.classList.add('xdrag')}
+function xEnd(){const d=XE.drag;if(!d)return;XE.drag=null;const el=d.el;el.classList.remove('xdrag');
+  const t=el.style.translate;el.style.translate='';if(t&&t!=='0px 0px'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{translate:t},{translate:'0 0'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+  const ks=[...xGrid().querySelectorAll('.xtile')].map(t=>t.dataset.x);localStorage.setItem(XOK,JSON.stringify(ks))}
+const S_=$('scr');
+S_.addEventListener('pointerdown',e=>{const el=e.target.closest('.xtile');if(!el||e.button>0)return;XE.moved=false;XE.sx=e.clientX;XE.sy=e.clientY;
+  if(XE.on){e.preventDefault();xStart(el,e.clientX,e.clientY);el.setPointerCapture?.(e.pointerId);return}
+  clearTimeout(XE.timer);XE.timer=setTimeout(()=>{XE.timer=0;xEdit(true);navigator.vibrate?.(15);xStart(el,XE.sx,XE.sy);XE.moved=true;try{el.setPointerCapture(e.pointerId)}catch{}},480)});
+S_.addEventListener('pointermove',e=>{if(XE.timer&&Math.hypot(e.clientX-XE.sx,e.clientY-XE.sy)>10){clearTimeout(XE.timer);XE.timer=0}
+  if(XE.drag){XE.moved=true;xMove(e.clientX,e.clientY)}});
+const xUp=()=>{clearTimeout(XE.timer);XE.timer=0;xEnd()};
+S_.addEventListener('pointerup',xUp);S_.addEventListener('pointercancel',xUp);
+// once a tile is picked up, the finger moves the tile instead of scrolling the page
+S_.addEventListener('touchmove',e=>{if(XE.drag)e.preventDefault()},{passive:false});
+S_.addEventListener('contextmenu',e=>{if(e.target.closest('.xtile'))e.preventDefault()});
+// in edit mode a tap does not open the screen; the keyboard can move a tile with the arrow keys
+S_.addEventListener('click',e=>{if(e.target.closest('#xDone')){xEdit(false);return}const x=e.target.closest('.xtile');
+  if(x&&(XE.on||XE.moved)){e.stopImmediatePropagation();e.preventDefault();XE.moved=false}
+  else if(XE.on&&!x&&!e.target.closest('.xgrid'))xEdit(false)},true);
+S_.addEventListener('keydown',e=>{const el=e.target.closest?.('.xtile');if(!el)return;
+  if(!XE.on&&(e.key===' '||e.key==='Enter')&&e.altKey){e.preventDefault();xEdit(true);return}
+  if(!XE.on)return;if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();xEdit(false);el.focus();return}
+  const g=xGrid(),ts=[...g.children],i=ts.indexOf(el),cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;
+  const j={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-cols,ArrowDown:i+cols}[e.key];if(j==null)return;e.preventDefault();
+  if(j<0||j>=ts.length)return;xFlip(g,()=>j>i?ts[j].after(el):ts[j].before(el));el.focus();localStorage.setItem(XOK,JSON.stringify([...g.children].map(t=>t.dataset.x)))});
 
 
 // ---------- keep the open screen across a refresh ----------
