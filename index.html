@@ -678,6 +678,7 @@ button:hover{border-color:var(--ink)}
 /* v21: rails home, bottom bar, grouped menu, explore screens, settings */
 #wall,#tiles,#addBtn{display:none!important}
 #hello{max-width:1440px;margin:0 auto;padding:18px var(--gut) 0}
+#hello:empty{display:none}
 #hello h2{font:600 17px/1.3 Gabarito,system-ui,sans-serif;color:var(--soft);margin:0}
 #hello h2 b{color:var(--ink);font-weight:800}
 body.coll #hello,body.coll #home,body.scr #hello,body.scr #home,body.scr .addrow,body.scr #coll{display:none}
@@ -1362,7 +1363,6 @@ const shopTile=(k,brand,x,uid)=>{const keepK=pk.key;pk.key=k;const own=all.find(
 function openShade(k,id,back){loadCat(k).then(()=>{pk={key:k,chip:'all',q:'',set:null,shade:id};$('pkShadeBack').textContent='← '+back;drawShade();openPicker('pkShade')}).catch(e=>toast('Could not open that shade: '+(e?.message||e)))}
 function drawHome(){
   if(!all.length){$('home').innerHTML='';return}
-  $('hello').innerHTML=`<h2>${greet().replace(/([^?])$/,'$1.')} <b>${num(all.length)} polishes</b> in your vault from ${brandOrder.length} brand${brandOrder.length>1?'s':''}.</h2>`;
   let h='';
   const ws=all.filter(p=>worn(p).length).sort((a,b)=>lastWorn(b).localeCompare(lastWorn(a)));
   const on=ws[0]&&daysSince(lastWorn(ws[0]))<=10?ws[0]:null;
