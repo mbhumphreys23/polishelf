@@ -1,7 +1,7 @@
 // Varnish Vault: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
-const VERSION = "59";
+const VERSION = "60";
 const CACHE = "polishelf-" + VERSION;
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+const SHELL = ["./", "index.html", "js/tryon.js", "css/tryon.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -33,8 +33,8 @@ self.addEventListener("fetch", (e) => {
   // Photos: straight from the site, not kept by the app or the browser cache
   if (isPhoto(url)) { e.respondWith(fetch(req, { cache: "no-store" })); return; }
 
-  // The page and shop lists: newest from the site, the saved copy when offline
-  if (req.mode === "navigate" || url.pathname.endsWith(".json")) {
+  // The page, its code and shop lists: newest from the site, the saved copy when offline
+  if (req.mode === "navigate" || /\.(json|js|css)$/.test(url.pathname)) {
     e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
       if (res.ok && req.mode === "navigate") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
       return res;
