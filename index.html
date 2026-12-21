@@ -681,15 +681,16 @@ button:hover{border-color:var(--ink)}
 body.coll #hello,body.coll #home,body.scr #hello,body.scr #home,body.scr .addrow,body.scr #coll{display:none}
 body:not(.scr) #scr{display:none}
 #home{max-width:1440px;margin:0 auto;padding:18px 0 120px}
-.now{all:unset;box-sizing:border-box;cursor:pointer;margin:0 var(--gut) 26px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;width:calc(100% - 2 * var(--gut));max-width:560px}
+.now{all:unset;box-sizing:border-box;cursor:pointer;margin:0 var(--gut) 18px;border-radius:22px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 22%,var(--card)),var(--card) 75%);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;width:calc(100% - 2 * var(--gut));max-width:720px}
 .now:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.now .sw{width:68px;height:88px;border-radius:16px;display:grid;place-items:end center;overflow:hidden;flex:none}
-.now .sw img{height:82px;width:auto;object-fit:contain}
-.now .sw svg{height:86px}
-.now .sw.ph img{width:100%;height:100%;object-fit:cover}
-.now b{display:block;font-size:18px;line-height:1.2}
+.now .sw{position:relative;width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;background:var(--card);box-shadow:0 0 0 3px var(--tc)}
+.now .sw img,.now .sw svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.now .nt{flex:1;min-width:0}
+.now b{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now .k{font-size:13px;font-weight:700;color:var(--acc)}
-.now small{color:var(--soft);font-size:14px}
+.now small{color:var(--soft);font-size:13px}
+.now .days{display:flex;gap:3px;flex:none}
+.now .days i{width:6px;height:18px;border-radius:3px;background:var(--line)}.now .days i.on{background:var(--tc)}
 .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 var(--gut) 10px}
 .rh h3{font:400 22px/1.1 "Bagel Fat One",Georgia,serif}
 .rh button{all:unset;cursor:pointer;color:var(--acc);font-weight:700;font-size:14px;padding:4px 0}
@@ -702,7 +703,8 @@ body:not(.scr) #scr{display:none}
 .ri:hover .ph{transform:translateY(-3px)}
 .ri .ph img{height:118px;width:auto;object-fit:contain;display:block}
 .ri .ph.full{padding:0;place-items:stretch}
-.ri .ph.full img,.ri .ph.full svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ri .ph.full img,.ri .ph.full svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ri b .cd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .ri .ph svg{height:120px;width:auto}
 .ri b{display:block;font-size:14px;line-height:1.25;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ri small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -877,7 +879,7 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .moods button{all:unset;flex:none;cursor:pointer;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);transition:background .2s,color .2s}
 .moods button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .moods button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.spec{max-width:calc(720px + 2 * var(--gut));margin-bottom:30px}
+.spec{max-width:calc(1180px + 2 * var(--gut));margin-bottom:30px}
 .spec .rib{all:unset;cursor:pointer;display:flex;height:64px;margin:0 var(--gut);border-radius:18px;overflow:hidden;width:calc(100% - 2 * var(--gut));box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
 .spec .rib:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .spec .rib i{flex:1;min-width:1px;transition:flex .3s var(--ease)}
@@ -893,7 +895,7 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .chal .cx{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--well)}
 .chal .cx img,.chal .cx svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .chal small{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-@media (min-width:900px){#home .pick,#home .chal{margin-left:var(--gut)}}
+@media (min-width:900px){#home .duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;padding:0 var(--gut);max-width:1180px;margin-bottom:30px;align-items:stretch}#home .duo>.pick,#home .duo>.chal{margin:0;max-width:none}#home .chal{align-content:start}#home .pick .pp{max-height:300px}}
 .tcard.ch{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card) 70%)}
 .tpic{all:unset;cursor:pointer;flex:none;width:86px;display:grid;place-items:end center;border-radius:16px}
 .tpic img{height:132px;width:auto;object-fit:contain}.tpic svg{height:130px}
@@ -1286,7 +1288,7 @@ const bott=(p,uid)=>({cut:0,h:art(p,uid)});
 const tintBg=p=>`color-mix(in srgb,${pcol(p)} 24%,var(--card))`;
 const lastWorn=p=>worn(p)[0]||'';
 const daysSince=s=>{const[y,m,d]=s.split('-').map(Number),t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(y,m-1,d))/864e5)};
-const railItem=(p,sub,uid,main)=>{const b=main?{cut:0,h:art(p,uid)}:bott(p,uid);return`<button class="ri" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${esc(sub)}"><div class="ph${b.cut?'':' full'}" style="background:${tintBg(p)}">${b.h}</div><b>${esc(p.name)}</b><small>${esc(sub)}</small></button>`};
+const railItem=(p,sub,uid,main)=>{const b=main?{cut:0,h:art(p,uid)}:bott(p,uid);return`<button class="ri" data-id="${esc(p.id)}" aria-label="${esc(p.name)}, ${esc(sub)}"><div class="ph${b.cut?'':' full'}" style="background:${hasPic(p)?'var(--well)':tintBg(p)}">${b.h}</div><b><i class="cd" style="background:${pcol(p)}"></i>${esc(p.name)}</b><small>${esc(sub)}</small></button>`};
 function greet(){const h=new Date().getHours();return h<5?'Up late?':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 // new shop shades for the home rail, loaded once per visit
 let NEWS=null,newsBusy=false;
@@ -1317,17 +1319,17 @@ function drawHome(){
   let h='';
   const ws=all.filter(p=>worn(p).length).sort((a,b)=>lastWorn(b).localeCompare(lastWorn(a)));
   const on=ws[0]&&daysSince(lastWorn(ws[0]))<=10?ws[0]:null;
-  if(on){const n=daysSince(lastWorn(on)),b=bott(on,'hn');h+=`<button class="now" data-id="${esc(on.id)}"><span class="sw${b.cut?'':' ph'}" style="background:${tintBg(on)}">${b.h}</span><span><span class="k">${n===0?'Painted today':'On your nails, day '+(n+1)}</span><b>${esc(on.name)}</b><small>${esc(on.brand)}, ${esc((FINL[fins(on)[0]]||fins(on)[0]).toLowerCase())}</small></span></button>`}
-  h=todayHTML()+h;
+  let nowH='';if(on){const n=daysSince(lastWorn(on)),c=pcol(on);nowH=`<button class="now" data-id="${esc(on.id)}" style="--tc:${c}"><span class="sw">${art(on,'hn')}</span><span class="nt"><span class="k">${n===0?'On your nails since today':'On your nails, day '+(n+1)}</span><b>${esc(on.name)}</b><small>${esc(on.brand)}, ${esc((FINL[fins(on)[0]]||fins(on)[0]).toLowerCase())}</small></span><span class="days" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span></button>`}
+  h=nowH+todayHTML()+h;
   if(ALERTS===null)loadAlerts();else if(ALERTS.length){const n=ALERTS.length;h+=`<button class="acard" data-scr="alerts"><span class="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg></span><span><b>${n} shop alert${n>1?'s':''}</b><small>${esc([...new Set(ALERTS.map(a=>a.t))].map(x=>({sale:'On sale',back:'Back in stock',rt:'Retiring',off:'Sold out'})[x]).join(', '))}</small></span>${CHEV}</button>`}
   const rail=(id,title,more,items)=>`<div class="rh"><h3 id="${id}">${title}</h3>${more||''}</div><div class="rail" role="list" aria-labelledby="${id}">${items}</div>`;
   const qd=queued();if(qd.length)h+=rail('rQueue','Up next','<button data-go="queue">See all</button>',qd.slice(0,14).map((p,i)=>railItem(p,'Added '+ago(new Date(p.queue).toISOString().slice(0,10)),'rq'+i)).join(''));
-  h+=rail('rJump','Jump back in',ws.length?'<button data-go="used">See all</button>':'',ws.length?ws.slice(on?1:0,13).map((p,i)=>railItem(p,ago(lastWorn(p)),'rj'+i)).join(''):'<p class="empty">Open a polish and tap “Used it today”. Your recent manis will line up here.</p>');
+  const jb=ws.slice(on?1:0,13);if(jb.length)h+=rail('rJump','Jump back in','<button data-go="used">See all</button>',jb.map((p,i)=>railItem(p,ago(lastWorn(p)),'rj'+i)).join(''));
   const favs=all.filter(p=>p.fav).sort((a,b)=>cmp(rainbow(a),rainbow(b)));
   if(favs.length)h+=rail('rFav','Favorites','<button data-go="favorites">See all</button>',favs.slice(0,20).map((p,i)=>railItem(p,p.brand,'rf'+i)).join(''));
   // never worn first, then the longest since last worn; shuffled a little each day so it stays fresh
   const r=seed(today()),dust=all.map(p=>[lastWorn(p)?daysSince(lastWorn(p)):1e5,r(),p]).filter(a=>a[0]>=45).sort((a,b)=>(b[0]>=1e5)-(a[0]>=1e5)||a[1]-b[1]).map(a=>a[2]);
-  h+=rail('rDust','Gathering dust',`<button disabled style="cursor:default;color:var(--soft);font-weight:500">${num(dust.length)} waiting</button>`,dust.slice(0,14).map((p,i)=>railItem(p,lastWorn(p)?'Since '+fmtD(lastWorn(p)):'Never worn','rd'+i,1)).join('')||'<p class="empty">You have worn everything lately. Nice.</p>');
+  h+=rail('rDust',ws.length?'Gathering dust':'Never worn yet',dust.length&&dust.length<all.length?`<button data-go="unworn">${num(dust.length)} waiting</button>`:'<button data-go="unworn">See all</button>',dust.slice(0,14).map((p,i)=>railItem(p,lastWorn(p)?'Since '+fmtD(lastWorn(p)):'Never worn','rd'+i,1)).join('')||'<p class="empty">You have worn everything lately. Nice.</p>');
   let nh='';
   if(NEWS)nh=NEWS.slice(0,14).map(({k,brand,x,kinds},i)=>{const t=shopTile(k,brand,x,'rn'+i);return`<button class="ri" data-k="${esc(k)}" data-i="${esc(x.id)}" aria-label="${esc(tc(x.n))}, ${esc(brand)}"><div class="ph full" style="background:var(--well)">${t.h}<span class="ukind k-${kinds[0]}">${esc(UPL[kinds[0]])}</span></div><b>${esc(tc(x.n))}</b><small>${t.own?'On your shelf':esc(brand)}</small></button>`}).join('')||'<p class="empty">No changes in the shops lately. Shop lists are checked every night.</p>';
   else{nh='<p class="empty">Checking the shops…</p>';loadNews()}
@@ -1567,11 +1569,12 @@ function todayHTML(){const p=potd(),ch=challenge();if(!p&&!ch)return'';let h='';
   if(p){const c=pcol(p),light=lt(c),hr=new Date().getHours(),f=fins(p)[0],wt=worn(p).includes(today());
     const md=MOOD&&MOODS.find(x=>x[0]===MOOD);
     h+=`<div class="moods" role="group" aria-label="Pick by mood"><span>In the mood for</span>${MOODS.map(([k,l])=>`<button data-mood="${k}" aria-pressed="${MOOD===k}">${l}</button>`).join('')}</div>`;
-    h+=`<div class="pick${light?' lt':''}" style="--tc:${c};--tc2:${mix(c,light?'#ffffff':'#000000',.38)}"><div class="pt"><span class="k">${md?md[2]:hr>=17||hr<5?'Tonight’s pick':'Today’s pick'}</span><h3><button data-id="${esc(p.id)}">${esc(p.name)}</button></h3><small>${esc(p.brand)}, ${esc((FINL[f]||f).toLowerCase())}</small><p>${esc(potdFact(p))}</p></div>
+    h+=`<div class="duo"><div class="pick${light?' lt':''}" style="--tc:${c};--tc2:${mix(c,light?'#ffffff':'#000000',.38)}"><div class="pt"><span class="k">${md?md[2]:hr>=17||hr<5?'Tonight’s pick':'Today’s pick'}</span><h3><button data-id="${esc(p.id)}">${esc(p.name)}</button></h3><small>${esc(p.brand)}, ${esc((FINL[f]||f).toLowerCase())}</small><p>${esc(potdFact(p))}</p></div>
     <button class="pp" data-id="${esc(p.id)}" aria-label="Open ${esc(p.name)}">${art(p,'pd')}</button>
     <div class="tb"><button data-wear="${esc(p.id)}"${wt?' disabled':''}>${wt?'Wearing it ✓':'Wear it today'}</button><button data-q="${esc(p.id)}">${p.queue?'✓ Up next':'+ Up next'}</button><button class="roll" data-roll aria-label="Show me another polish" title="Show me another"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></button></div></div>`}
+  if(!p)h+='<div class="duo">';
   if(ch)h+=`<div class="chal"><div class="ch1"><span class="k">This week’s challenge</span><b>${esc(ch.t)}</b>${ch.done?`<p class="done">Done with ${esc(ch.done.name)} ✓</p>`:'<p>Wear one of these before Sunday. Tap “Used it today” on it and it counts.</p>'}</div><div class="cp">${ch.picks.map(x=>`<button data-id="${esc(x.id)}" aria-label="${esc(x.name)}"><span class="cx">${art(x,'cp'+x.id)}</span><small>${esc(x.name)}</small></button>`).join('')}</div></div>`;
-  h+=spectrumHTML();
+  h+='</div>'+spectrumHTML();
   return h}
 // the whole collection as one ribbon of color, plus a few plain facts about it
 function spectrumHTML(){if(all.length<6)return'';const ord=[...all].sort((a,b)=>cmp(rainbow(a),rainbow(b)));
