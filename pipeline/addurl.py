@@ -1,6 +1,6 @@
 """Add each shade's shop page as `url` (run after build.py, before pack.py)."""
 import json,os
-base={'cirque':'https://www.cirquecolors.com','holotaco':'https://holotaco.com','mooncat':'https://mooncat.com','maniology':'https://maniology.com','atomic':'https://atomicpolish.com'}
+base={'cirque':'https://www.cirquecolors.com','holotaco':'https://holotaco.com','mooncat':'https://mooncat.com','maniology':'https://maniology.com','atomic':'https://atomicpolish.com','cracked':'https://crackedpolish.com'}
 for f in os.listdir('out/catalog'):
     if f=='index.json':continue
     k=f[:-5];p='out/catalog/'+f;d=json.load(open(p));n=0
