@@ -162,12 +162,12 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 </style>
 <div id="app">
 <header class="bar">
-  <button id="homeBack" aria-label="Back to my shelf" hidden>←</button>
+  <button id="homeBack" aria-label="Back" hidden>←</button>
   <div class="vw">
     <button id="viewBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Views and sorting"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     <div id="menu" role="menu" hidden></div>
   </div>
-  <h1 id="hTitle">My Shelf</h1>
+  <h1 id="hTitle">My Vault</h1>
   <svg class="logo" viewBox="56 24 88 152" aria-hidden="true"><defs><linearGradient id="pvv" x1="0" x2="1"><stop offset="0" stop-color="#290e33"/><stop offset=".3" stop-color="#4a1a5c"/><stop offset=".55" stop-color="#896a95"/><stop offset=".8" stop-color="#4a1a5c"/><stop offset="1" stop-color="#290e33"/></linearGradient>
 <linearGradient id="cvv" x1="0" x2="1"><stop offset="0" stop-color="#826b39"/><stop offset=".35" stop-color="#ead5a7"/><stop offset=".6" stop-color="#d9b25f"/><stop offset="1" stop-color="#826b39"/></linearGradient>
 <clipPath id="kvv"><path d="M76 92H124Q138 92 138 106V158Q138 172 124 172H76Q62 172 62 158V106Q62 92 76 92z"/></clipPath></defs><path d="M88 28H112Q116 28 116 32V88Q116 92 112 92H88Q84 92 84 88V32Q84 28 88 28z" fill="url(#cvv)"/><path d="M88.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M92.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M96.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M100.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M104.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M108.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M112.0 31V89" stroke="#000" stroke-opacity=".2" stroke-width=".9"/><path d="M76 92H124Q138 92 138 106V158Q138 172 124 172H76Q62 172 62 158V106Q62 92 76 92z" fill="url(#pvv)"/><g clip-path="url(#kvv)"><rect x="62" y="160" width="76" height="12" fill="#fff" fill-opacity=".28"/><rect x="62" y="160" width="76" height="1.2" fill="#fff" fill-opacity=".5"/><rect x="62" y="92" width="76" height="14.4" fill="#fff" fill-opacity=".12"/></g><path d="M72.6 109.6V150.4" stroke="#fff" stroke-opacity=".6" stroke-width="4.6" stroke-linecap="round"/><path d="M128.9 112.0v11.2" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/><path d="M76 92H124Q138 92 138 106V158Q138 172 124 172H76Q62 172 62 158V106Q62 92 76 92z" fill="none" stroke="#290e33" stroke-opacity=".5" stroke-width="1"/><rect x="78" y="86" width="44" height="8" rx="3" fill="#a38647"/></svg>
@@ -313,7 +313,7 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 @media(max-width:760px){.dwrap{grid-template-columns:1fr}:is(#hero,#shHero){max-width:460px;width:100%;margin:0 auto}.mani{display:none}}
 </style>
 <section id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dName">
-  <div class="dtop"><button id="dBack">← My shelf</button><div><button id="dPrev" aria-label="Previous polish">‹</button><button id="dNext" aria-label="Next polish">›</button></div></div>
+  <div class="dtop"><button id="dBack">← Back</button><div><button id="dPrev" aria-label="Previous polish">‹</button><button id="dNext" aria-label="Next polish">›</button></div></div>
   <div class="dwrap"><div id="hero" aria-label="Polish photos"></div><div class="info" id="info"></div></div>
 </section>
 
@@ -386,7 +386,7 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
 </style>
 <section id="picker" hidden role="dialog" aria-modal="true" aria-label="Add polish">
   <div class="pks" id="pkBrands">
-    <div class="pktop"><button id="pkClose">← My shelf</button></div>
+    <div class="pktop"><button id="pkClose">← Back</button></div>
     <div class="pkin"><h1 id="pkH">Which brand?</h1><p class="lead">Pick one to see every shade from its shop.</p><div class="brands" id="pkBrandList"></div></div>
   </div>
   <div class="pks" id="pkList" hidden>
@@ -401,11 +401,11 @@ body:not(.coll) #ixRail,body.scr #ixRail{display:none}
     <div class="pkin setw"><div id="setHero"></div><div id="setInfo"></div></div>
   </div>
   <div class="pks" id="pkNew" hidden>
-    <div class="pktop"><button id="pkNewClose">← My shelf</button></div>
+    <div class="pktop"><button id="pkNewClose">← Back</button></div>
     <div class="pkin"><h1>Shop updates</h1><p class="lead" id="newLead">Checking the shop lists…</p><div class="pkchips" id="newBrands" role="group" aria-label="Brand"></div><div class="pkchips" id="newChips" role="group" aria-label="Show"></div><div id="newList"></div></div>
   </div>
   <div class="pks" id="pkWish" hidden>
-    <div class="pktop"><button id="pkWishClose">← My shelf</button></div>
+    <div class="pktop"><button id="pkWishClose">← Back</button></div>
     <div class="pkin"><h1>Wishlist</h1><p class="lead" id="wishLead"></p><p class="wgift"><button id="giftBtn">Share as a gift list</button></p><div id="wishList"></div></div>
   </div>
   <div class="pks" id="pkShade" hidden>
@@ -1276,7 +1276,7 @@ function render(){
   const bot=(p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${CUT?.[p.id]?`<img src="${CUT[p.id]}" alt="">`:bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`,half=Math.ceil(favs.length/2);
   $('shelfRow').innerHTML=favs.length?favs.slice(0,half).map(bot).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
   $('shelfRow2').innerHTML=favs.slice(half).map((p,i)=>bot(p,i+half)).join('');
-  drawTiles();$('hTitle').textContent=SCR?SCRT[SCR]:COLL?'Collection':'My Shelf';
+  drawTiles();$('hTitle').textContent=SCR?SCRT[SCR]:COLL?'Collection':'My Vault';
   const vc=k=>k==='all'||k==='drawers'?all.length:k==='brands'||k==='palettes'||k==='finishes'?'':all.filter(p=>{const o=S.view;S.view=k;const r=inGroup(p);S.view=o;return r}).length;
   if(COLL&&!SCR)$('viewSel').innerHTML=VGRP.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>{const n=vc(k);return`<option value="${k}"${S.view===k?' selected':''}>${esc(VIEWS.find(v=>v[0]===k)[1])}${n!==''?` (${n})`:''}</option>`}).join('')}</optgroup>`).join('');$('homeBack').hidden=!(COLL||SCR);
   if(SCR)drawScr();else if(!COLL)drawHome();tabSync();
@@ -1362,7 +1362,7 @@ const shopTile=(k,brand,x,uid)=>{const keepK=pk.key;pk.key=k;const own=all.find(
 function openShade(k,id,back){loadCat(k).then(()=>{pk={key:k,chip:'all',q:'',set:null,shade:id};$('pkShadeBack').textContent='← '+back;drawShade();openPicker('pkShade')}).catch(e=>toast('Could not open that shade: '+(e?.message||e)))}
 function drawHome(){
   if(!all.length){$('home').innerHTML='';return}
-  $('hello').innerHTML=`<h2>${greet().replace(/([^?])$/,'$1.')} <b>${num(all.length)} polishes</b> on your shelf from ${brandOrder.length} brand${brandOrder.length>1?'s':''}.</h2>`;
+  $('hello').innerHTML=`<h2>${greet().replace(/([^?])$/,'$1.')} <b>${num(all.length)} polishes</b> in your vault from ${brandOrder.length} brand${brandOrder.length>1?'s':''}.</h2>`;
   let h='';
   const ws=all.filter(p=>worn(p).length).sort((a,b)=>lastWorn(b).localeCompare(lastWorn(a)));
   const on=ws[0]&&daysSince(lastWorn(ws[0]))<=10?ws[0]:null;
@@ -1381,9 +1381,10 @@ function drawHome(){
   if(NEWS)nh=NEWS.slice(0,14).map(({k,brand,x,kinds},i)=>{const t=shopTile(k,brand,x,'rn'+i);return`<button class="ri" data-k="${esc(k)}" data-i="${esc(x.id)}" aria-label="${esc(tc(x.n))}, ${esc(brand)}"><div class="ph full" style="background:var(--well)">${t.h}<span class="ukind k-${kinds[0]}">${esc(UPL[kinds[0]])}</span></div><b>${esc(tc(x.n))}</b><small>${t.own?'On your shelf':esc(brand)}</small></button>`}).join('')||'<p class="empty">No changes in the shops lately. Shop lists are checked every night.</p>';
   else{nh='<p class="empty">Checking the shops…</p>';loadNews()}
   h+=rail('rNew','Shop updates','<button data-go="newp">See all</button>',nh);
-  $('home').innerHTML=h;watchPics($('home'));
+  const hm=$('home'),keepX={};hm.querySelectorAll('.moods,.rail').forEach(el=>{if(el.scrollLeft)keepX[el.getAttribute('aria-labelledby')||'moods']=el.scrollLeft});
+  hm.innerHTML=h;hm.querySelectorAll('.moods,.rail').forEach(el=>{const x=keepX[el.getAttribute('aria-labelledby')||'moods'];if(x)el.scrollLeft=x});watchPics(hm);
 }
-$('home').addEventListener('click',e=>{const mb=e.target.closest('[data-mood]');if(mb){e.stopImmediatePropagation();const k=mb.dataset.mood;MOOD=MOOD===k?null:k;POTDN=0;const sx=$('home').querySelector('.moods')?.scrollLeft||0;drawHome();const mr=$('home').querySelector('.moods');if(mr)mr.scrollLeft=sx;const pk=$('home').querySelector('.pick');if(pk&&!reduce)pk.animate([{transform:'translateY(10px) scale(.97)',opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:EASE});$('home').querySelector(`[data-mood="${k}"]`)?.focus({preventScroll:true});return}
+$('home').addEventListener('click',e=>{const mb=e.target.closest('[data-mood]');if(mb){e.stopImmediatePropagation();const k=mb.dataset.mood;MOOD=MOOD===k?null:k;POTDN=0;drawHome();const pk=$('home').querySelector('.pick');if(pk&&!reduce)pk.animate([{transform:'translateY(10px) scale(.97)',opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:EASE});$('home').querySelector(`[data-mood="${k}"]`)?.focus({preventScroll:true});return}
   if(e.target.closest('[data-roll]')){e.stopImmediatePropagation();POTDN++;drawHome();const k=$('home').querySelector('.pick');if(k&&!reduce)k.animate([{transform:'rotate(-1.5deg) scale(.96)',opacity:.4},{transform:'none',opacity:1}],{duration:420,easing:EASE});$('home').querySelector('[data-roll]')?.focus({preventScroll:true});return}
   const w=e.target.closest('[data-wear]');if(w){e.stopImmediatePropagation();const p=byId[w.dataset.wear];if(p)upd(p.id,{worn:[...new Set([...worn(p),today()])].sort(),...(p.queue?{queue:null}:{})})?.then(()=>toast(`Wearing ${p.name} today.`));return}
   const q=e.target.closest('[data-q]');if(q){e.stopImmediatePropagation();const p=byId[q.dataset.q];if(p)upd(p.id,{queue:p.queue?null:Date.now()});return}
@@ -1628,7 +1629,7 @@ function spectrumHTML(){if(all.length<6)return'';const ord=[...all].sort((a,b)=>
   const cnt=(arr)=>{const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   const fam=cnt(all.map(p=>fams(p)[0]))[0],fin=cnt(all.flatMap(p=>fins(p)).filter(f=>!['creme','base','topper','stamping'].includes(f)))[0],nw=all.filter(p=>!worn(p).length).length;
   const facts=[fam&&`Mostly ${esc(FAML[fam[0]][1].replace(/ &.*/,'').toLowerCase())}, ${fam[1]} of them.`,fin&&`${esc(FINL[fin[0]])} is your thing, with ${fin[1]} bottles.`,nw?(nw===all.length?'None worn yet, so everything is fair game.':`${nw} still waiting for their first wear.`):'Every one of them has been worn. Impressive.'].filter(Boolean);
-  return`<div class="spec"><div class="rh"><h3 id="rSpec">Your shelf in color</h3><button data-go="palettes">By color</button></div><button class="rib" data-go="palettes" aria-label="See your polishes by color">${ord.map(p=>`<i style="background:${pcol(p)}"></i>`).join('')}</button><p>${facts.join(' ')}</p></div>`}
+  return`<div class="spec"><div class="rh"><h3 id="rSpec">Your vault in color</h3><button data-go="palettes">By color</button></div><button class="rib" data-go="palettes" aria-label="See your polishes by color">${ord.map(p=>`<i style="background:${pcol(p)}"></i>`).join('')}</button><p>${facts.join(' ')}</p></div>`}
 
 // ---------- shop alerts ----------
 let ALERTS=null,alertsBusy=false;
@@ -2309,7 +2310,7 @@ $('shHero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a)g
 async function addShade(m,brand,coll,i=0){const p=asPolish(m,brand);
   const now=Date.now()+i,order=Math.max(0,...all.map(q=>q.order||0))+1+i,id=(p.brand+'-'+p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+now.toString(36);
   await db.doc('polishes/'+id).set({name:p.name,brand:p.brand,color:p.color,finishes:p.finishes,finish:p.finishes[0],families:p.families,worn:[],qty:1,photo:null,img:p.img,img2:p.img2,coll:coll||p.coll,cat:p.cat,fav:false,order,added:now});return id}
-$('shInfo').addEventListener('click',async e=>{const sg=e.target.closest('.sug[data-id]');if(sg){$('detail').classList.add('overpk');openDetail(sg.dataset.id);const db0=$('dBack');db0.dataset.t??=db0.innerHTML;db0.innerHTML=db0.dataset.t.replace('My shelf',esc($('shName')?.textContent||'Back'));return}const wb=e.target.closest('#shWish');if(wb){if(!db)return;const d=catCache[pk.key],x=d?.byId[pk.shade];if(!x)return;const id=wishId(pk.key,x.id),on=WISH.some(w=>w.id===id);
+$('shInfo').addEventListener('click',async e=>{const sg=e.target.closest('.sug[data-id]');if(sg){$('detail').classList.add('overpk');openDetail(sg.dataset.id);const db0=$('dBack');db0.dataset.t??=db0.innerHTML;db0.innerHTML=db0.dataset.t.replace('Back',esc($('shName')?.textContent||'Back'));return}const wb=e.target.closest('#shWish');if(wb){if(!db)return;const d=catCache[pk.key],x=d?.byId[pk.shade];if(!x)return;const id=wishId(pk.key,x.id),on=WISH.some(w=>w.id===id);
     try{if(on){await db.doc('polishes/'+id).delete();toast(`Took ${tc(x.n)} off your wishlist.`)}else{const p=asPolish(x,d.brand);await db.doc('polishes/'+id).set({wish:true,name:p.name,brand:p.brand,bk:pk.key,cat:x.id,color:p.color,finishes:p.finishes,families:p.families,url:x.url||null,added:Date.now()});toast(`Added ${tc(x.n)} to your wishlist.`)}}catch(err){toast('Could not update the wishlist: '+(err?.message||err))}return}
   const b=e.target.closest('#shAdd');if(!b||b.disabled)return;
   if(!db){toast('The collection is not connected.');return}
