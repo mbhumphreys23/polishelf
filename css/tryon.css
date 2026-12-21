@@ -1,0 +1,49 @@
+/* Try it on: polish on a photo of your own hand (js/tryon.js) */
+#tryon{position:fixed;inset:0;z-index:26;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);animation:cpIn .32s var(--ease,ease) both}
+#tryon[hidden],#tryon [hidden]{display:none!important}
+#tryon .ty-tt{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+#tryon .ty-tt h2{flex:1;min-width:0;font:400 23px/1.1 var(--fh),Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tryon .ty-tt button{background:var(--card);border:1px solid var(--line);min-height:42px;padding:0 15px}
+#tryon .ty-tt button.pri{background:var(--acc);border-color:var(--acc)}
+#tryon .ty-tw{flex:1;min-height:0;display:flex;flex-direction:column}
+#tryon .ty-ts{position:relative;flex:1 1 0;min-height:180px;background:var(--stage);overflow:hidden}
+#tryon canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;outline-offset:-3px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tryon .ty-tf{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+#tryon .ty-tf button{width:44px;min-height:44px;height:44px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+#tryon .ty-tf svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tryon .ty-tf button:disabled{opacity:.45}
+#tryon .ty-tcap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:14px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.3;pointer-events:none}
+#tryon .ty-tp{flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+#tryon .ty-tp.paint{height:min(44%,390px)}
+#tryon .ty-tr{flex:none;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
+#tryon .ty-tr::-webkit-scrollbar{display:none}
+#tryon .ty-tr button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--well);font-size:14px;font-weight:700}
+#tryon .ty-tr button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tryon .ty-tr button:disabled{opacity:.45;cursor:default}
+#tryon :is(.ty-tr,.ty-tg) button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tryon .ty-shp button{flex-direction:column;gap:2px;border-radius:14px;padding:7px 10px 6px;min-width:62px;font-size:12px}
+#tryon .ty-shp svg{width:24px;height:33px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#tryon .ty-fam button{min-width:34px;min-height:34px;width:34px;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+#tryon .ty-fam button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+#tryon .ty-tp input{flex:1;min-width:0;box-sizing:border-box;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
+#tryon .ty-tg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));grid-auto-rows:max-content;gap:10px 6px;align-content:start;padding:3px}
+#tryon .ty-tg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;border-radius:12px;padding:3px 0;min-width:0}
+#tryon .ty-tg .ty-pi{position:relative;width:60px;height:60px;border-radius:14px;overflow:hidden;background:var(--well);display:grid;place-items:center;font-size:24px;color:var(--soft)}
+#tryon .ty-tg .ty-pi :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#tryon .ty-tg button[aria-pressed=true] .ty-pi{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+#tryon .ty-tg small{font-size:12px;font-weight:600;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+#tryon .ty-tg p{grid-column:1/-1;color:var(--soft);font-size:14px;margin:6px 4px}
+#tryon .ty-th0{color:var(--soft);font-size:14px;line-height:1.35;margin:0}
+#tryon .ty-tl{flex:1;overflow-y:auto;padding:8px 18px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:640px;box-sizing:border-box;margin:0 auto}
+#tryon .ty-tl>p{color:var(--soft);font-size:15px;line-height:1.45;margin:4px 0 16px}
+#tryon .ty-tl ul{margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.6}
+#tryon .ty-tl .big{width:100%;min-height:52px;font-size:16px}
+#tryon .ty-hc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;margin-bottom:12px}
+#tryon .ty-hc .go{all:unset;cursor:pointer;flex:none;width:92px;height:92px;border-radius:16px;background:var(--well);overflow:hidden}
+#tryon .ty-hc .go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tryon .ty-hc img{width:100%;height:100%;object-fit:contain;display:block}
+#tryon .ty-hc .ty-hd{flex:1;min-width:0;display:grid;gap:8px}
+#tryon .ty-hc input{width:100%;box-sizing:border-box;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:700}
+#tryon .ty-hc .ty-hb{display:flex;gap:8px;flex-wrap:wrap}#tryon .ty-hc .ty-hb button{min-height:40px;padding:0 14px}
+@media(min-width:900px){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:390px;height:auto;border-top:0;border-left:1px solid var(--line)}#tryon .fit .ty-tr{flex-wrap:wrap}}
+@media(max-height:560px) and (orientation:landscape){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:46%;height:auto;overflow-y:auto;border-top:0;border-left:1px solid var(--line)}}
