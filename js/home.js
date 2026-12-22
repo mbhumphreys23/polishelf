@@ -187,10 +187,28 @@ function drawHome() {
     if (el.scrollLeft) keepX[el.getAttribute('aria-labelledby') || 'moods'] = el.scrollLeft;
   });
   setHTML(hm, h);
+  watchPick();
   hm.querySelectorAll('.moods,.rail').forEach(el => {
     const x = keepX[el.getAttribute('aria-labelledby') || 'moods'];
     if (x) el.scrollLeft = x;
   });
+}
+// Today's pick: a word in the name is never split. The name shrinks until its longest word fits beside the photo.
+function fitPick() {
+  const h = $('home').querySelector('.pick h3');
+  if (!h || !h.clientWidth) return;
+  h.style.fontSize = '';
+  const wide = Math.max(...[...h.querySelectorAll('span')].map(s => s.offsetWidth));
+  if (wide > h.clientWidth) h.style.fontSize = Math.floor(((parseFloat(getComputedStyle(h).fontSize) * (h.clientWidth - 1)) / wide) * 10) / 10 + 'px';
+}
+// the words are watched too, because a font that loads late or a new theme changes their width
+const pickSize = new ResizeObserver(fitPick);
+function watchPick() {
+  pickSize.disconnect();
+  $('home')
+    .querySelectorAll('.pick .pt, .pick h3 span')
+    .forEach(el => pickSize.observe(el));
+  fitPick();
 }
 $('home').addEventListener(
   'click',
@@ -427,7 +445,11 @@ function todayHTML() {
       wt = worn(p).includes(today());
     const md = MOOD && MOODS.find(x => x[0] === MOOD);
     h += `<div class="moods" role="group" aria-label="Pick by mood"><span>In the mood for</span>${MOODS.map(([k, l]) => `<button data-mood="${k}" aria-pressed="${MOOD === k}">${l}</button>`).join('')}</div>`;
-    h += `<div class="duo"><div class="pick${light ? ' lt' : ''}" style="--tc:${c};--tc2:${mix(c, light ? '#ffffff' : '#000000', 0.38)}"><div class="pt"><span class="k">${md ? md[2] : hr >= 17 || hr < 5 ? 'Tonight’s pick' : 'Today’s pick'}</span><h3><button data-id="${esc(p.id)}">${esc(p.name)}</button></h3><small>${esc(p.brand)}, ${esc((FINL[f] || f).toLowerCase())}</small><p>${esc(potdFact(p))}</p></div>
+    h += `<div class="duo"><div class="pick${light ? ' lt' : ''}" style="--tc:${c};--tc2:${mix(c, light ? '#ffffff' : '#000000', 0.38)}"><div class="pt"><span class="k">${md ? md[2] : hr >= 17 || hr < 5 ? 'Tonight’s pick' : 'Today’s pick'}</span><h3><button data-id="${esc(p.id)}">${p.name
+      .trim()
+      .split(/\s+/)
+      .map(w => `<span>${esc(w)}</span>`)
+      .join(' ')}</button></h3><small>${esc(p.brand)}, ${esc((FINL[f] || f).toLowerCase())}</small><p>${esc(potdFact(p))}</p></div>
     <button class="pp" data-id="${esc(p.id)}" aria-label="Open ${esc(p.name)}">${art(p, 'pd')}</button>
     <div class="tb"><button data-wear="${esc(p.id)}"${wt ? ' disabled' : ''}>${wt ? 'Wearing it ✓' : 'Wear it today'}</button><button data-q="${esc(p.id)}">${p.queue ? '✓ Up next' : '+ Up next'}</button><button class="roll" data-roll aria-label="Show me another polish" title="Show me another"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></button></div></div>`;
   }
