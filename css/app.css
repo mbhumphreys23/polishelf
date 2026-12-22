@@ -3806,7 +3806,14 @@ body.scr #vbar {
     Georgia,
     serif;
   margin: 6px 0 6px;
-  overflow-wrap: anywhere;
+}
+/* words never split: fitPick() in js/home.js shrinks the name until its longest word fits */
+.pick .pt {
+  min-width: 0;
+}
+.pick h3 span {
+  display: inline-block;
+  white-space: nowrap;
 }
 .pick h3 button {
   all: unset;
