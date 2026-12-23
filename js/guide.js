@@ -223,11 +223,14 @@ const ABOUT = [
   [
     'Explore',
     [
-      ['Try it on', 'Add a photo of your hand, fit a shape to each nail, then paint them with any polish you own.'],
+      [
+        'Try it on',
+        'Add a photo of your hand, fit a shape to each nail, then paint them with any polish you own. The paint comes from the nail in its swatch photo.',
+      ],
       ['Brand binders', 'See how much of each brand you own. Tap a brand to see your shades.'],
       ['Mani diary', 'A calendar of what you wore, filled in from the dates you log.'],
       ['Color map', 'Your polishes on a color wheel. Drag around it to find gaps, with shades in stock that would fill them.'],
-      ['Layering lab', 'Put a topper over a base to preview the two together, and save the combos you like.'],
+      ['Layering lab', 'Put a topper over a base to preview the two together on a real swatched nail, and save the combos you like.'],
       ['Designs', 'Plan a full set of nails, or start from an idea made with your own polishes.'],
       ['Collection value', 'What your bottles would cost at today’s full shop prices.'],
       ['Color audit', 'Finds polishes whose saved color doesn’t match their photo, so you can fix them.'],

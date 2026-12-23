@@ -4418,7 +4418,7 @@ body.scr #vbar {
   margin-bottom: 14px;
 }
 .lnail {
-  width: 130px;
+  width: 150px;
   flex: none;
   filter: drop-shadow(0 14px 18px rgba(36, 22, 64, 0.18));
 }

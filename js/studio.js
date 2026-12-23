@@ -37,7 +37,7 @@ function drawLab() {
   const pick = LAB.pick ? pickBox('labQ', 'Search ' + (LAB.pick === 'top' ? 'toppers' : 'bases'), LAB.q, labHits(b, t)) : '';
   const cs = COMBOS();
   scrHTML(`<p class="lead">Pick a base and a topper to preview them together, then save the ones you love.</p>
-  <div class="labw"><div class="lnail">${b || t ? nailImg({ b, t }, 130, '', 'Preview of ' + [b?.name, t?.name].filter(Boolean).join(' with ')) : nailSVG(b, t, 'big')}</div><div class="lslots">${slot('base', b, 'Base')}${slot('top', t, 'Topper')}</div></div>${pick}
+  <div class="labw"><div class="lnail">${nailImg({ b, t }, 150, '', b || t ? 'Preview of ' + [b?.name, t?.name].filter(Boolean).join(' with ') : '')}</div><div class="lslots">${slot('base', b, 'Base')}${slot('top', t, 'Topper')}</div></div>${pick}
   ${b && t ? `<div class="lsave"><input id="labName" value="${esc(b.name + ' + ' + t.name)}" aria-label="Combo name"><button class="pri" id="labSave">Save combo</button></div>` : ''}
   <div class="combos"><h3>Your combos</h3>${
     cs.length
@@ -45,7 +45,7 @@ function drawLab() {
           .map(c => {
             const B = byId[c.base],
               T = byId[c.top];
-            return `<div class="combo"><button data-load="${esc(c.id)}">${B || T ? nailImg({ b: B, t: T }, 64) : nailSVG(B, T, 'c' + c.id.slice(-6))}${(() => {
+            return `<div class="combo"><button data-load="${esc(c.id)}">${nailImg({ b: B, t: T }, 64)}${(() => {
               const pr = [B?.name, T?.name].filter(Boolean).join(' + ');
               return `<b>${esc(c.name)}</b>${pr && pr !== c.name ? `<small>${esc(pr)}</small>` : ''}`;
             })()}</button><button class="cx" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.name)}">×</button></div>`;

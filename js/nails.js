@@ -1,33 +1,6 @@
 // ---------- layering lab + combos ----------
 let LAB = { base: null, top: null, pick: null, q: '' };
 const COMBOS = () => DOCS.filter(d => d.combo).sort((a, b) => (b.added || 0) - (a.added || 0));
-function nailSVG(base, top, uid) {
-  const bc = base ? pcol(base) : '#e9e2f5';
-  let fx = '';
-  if (top) {
-    const r = seed(top.id + '|' + (base?.id || '')),
-      tc_ = pcol(top),
-      [th, ts, tl] = hsl(tc_),
-      f = fins(top),
-      cols = [
-        tc_,
-        hslHex((th + 30) % 360, Math.max(0.5, ts), Math.min(0.8, tl + 0.15)),
-        hslHex((th + 330) % 360, Math.max(0.5, ts), Math.min(0.85, tl + 0.25)),
-        '#ffffff',
-      ];
-    const n = f.includes('flake') ? 26 : f.includes('glitter') ? 70 : 40;
-    for (let i = 0; i < n; i++) {
-      const x = 22 + r() * 76,
-        y = 30 + r() * 118,
-        c = cols[Math.floor(r() * cols.length)];
-      fx += f.includes('flake')
-        ? `<path d="M${x} ${y} l${4 + r() * 7} ${-2 + r() * 4} l${-1 + r() * 3} ${4 + r() * 6} z" fill="${c}" opacity="${0.65 + r() * 0.35}"/>`
-        : `<circle cx="${x}" cy="${y}" r="${0.8 + r() * (f.includes('glitter') ? 2 : 1.4)}" fill="${c}" opacity="${0.6 + r() * 0.4}"/>`;
-    }
-  }
-  const hol = (top && fins(top).includes('holo')) || (base && fins(base).includes('holo'));
-  return `<svg viewBox="0 0 120 170" aria-hidden="true"><defs><clipPath id="nc${uid}"><path d="M14 64C14 26 34 8 60 8s46 18 46 56v86c0 8-6 14-14 14H28c-8 0-14-6-14-14z"/></clipPath><linearGradient id="ng${uid}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>${hol ? `<linearGradient id="nh${uid}" x1="0" x2="1"><stop offset="0" stop-color="#ff6ad5" stop-opacity=".25"/><stop offset=".33" stop-color="#ffe86a" stop-opacity=".2"/><stop offset=".66" stop-color="#6affd8" stop-opacity=".22"/><stop offset="1" stop-color="#6a8bff" stop-opacity=".25"/></linearGradient>` : ''}</defs><g clip-path="url(#nc${uid})"><rect width="120" height="170" fill="${bc}"/>${fx}${hol ? `<rect width="120" height="170" fill="url(#nh${uid})"/>` : ''}<rect width="120" height="170" fill="url(#ng${uid})"/></g><path d="M14 64C14 26 34 8 60 8s46 18 46 56v86c0 8-6 14-14 14H28c-8 0-14-6-14-14z" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/></svg>`;
-}
 // ---------- realistic nails: color, shading and sparkle read from each polish's own photos ----------
 // A "look" is worked out once per photo and kept on the phone: three tones of the polish body (shadow, middle, light)
 // and the colors of the bits that sparkle (flakes, glitter, shimmer), with how much of the polish they cover.
@@ -562,10 +535,7 @@ function nailURL(kind, sp, w, h, key) {
   c.height = Math.round(h * k);
   const x = c.getContext('2d');
   if (kind === 'hand') paintHand(x, sp, w * k, h * k, key);
-  else {
-    x.scale(c.width / 120, c.height / 170);
-    paintNail(x, sp, key);
-  }
+  else paintReal(x, sp, c.width, c.height);
   return c.toDataURL('image/png');
 }
 let nqOn = false;
@@ -586,7 +556,7 @@ function nqPump() {
       if (!NAILC.has(key)) NAILS.delete(key);
       continue;
     }
-    if (now >= due || !spPols(n[0], n[1]).some(p => LQ[p.id])) {
+    if (now >= due || !spPols(n[0], n[1]).some(p => LQ[p.id] || PIXQ[p.id])) {
       next = key;
       break;
     }
@@ -609,12 +579,13 @@ function nailTag(kind, sp, w, h, key, cls, alt) {
   const has = NAILC.has(key);
   NAILS.set(key, [kind, sp, w, h]);
   if (!has) {
-    spPols(kind, sp).forEach(lookOf);
+    // the lab cuts its nails from photos; only polishes without one are drawn from their look
+    spPols(kind, sp).forEach(p => (kind === 'nail' && nailPix(p) ? pixOf(p) : lookOf(p)));
     nailLater(key);
   }
   return `<img class="${kind === 'hand' ? 'rhand' : 'rnail'} ${cls}" data-nk="${esc(key)}" src="${has ? NAILC.get(key) : BLANK}" width="${w}" height="${h}" alt="${esc(alt)}"${alt ? '' : ' aria-hidden="true"'}>`;
 }
-const nailImg = (sp, w, cls = '', alt = '') => nailTag('nail', sp, w, Math.round((w * 170) / 120), 'n' + w + '|' + spKey(sp), cls, alt);
+const nailImg = (sp, w, cls = '', alt = '') => nailTag('nail', sp, w, labNailH(w), 'n' + w + '|' + spKey(sp), cls, alt);
 // a polish's photo was just read: repaint the nails on screen that wear it
 function nailRedraw(id) {
   TRY?.look(id);
@@ -688,6 +659,11 @@ function tryOn(id) {
       hsl,
       hslHex,
       lookOf,
+      nailPix,
+      pixReady,
+      realCard,
+      sheerCard,
+      cutCard,
       loadImg,
       shrink,
       hPush,
