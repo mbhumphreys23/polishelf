@@ -75,6 +75,11 @@ def finishes(*parts):
 
 
 RETIRE = re.compile(r'last.chance|chopping.?block|retir|discontinu|final.sale|farewell', re.I)
+# Cirque Colors leaves its "Retired Colors" tag on shades it brings back or keeps selling, so there the tag
+# isn't a last chance to buy: it sets rc (retired color) instead of rt (retiring)
+RETIRED_TAG = {'cirque': 'retired colors'}
+# re-releases marked by hand (catalog ids), for shops that say so only on the photo
+RERELEASE = {'cirque': {'witching-hour'}}
 
 
 def shop_price(vs):
@@ -168,9 +173,10 @@ def shop_items(key):
                 tg = ['collection:' + co]
                 coll.append(co)
         pr, cp = shop_price(p['variants'])
+        rc = RETIRED_TAG.get(key) in tags
         out.append(dict(n=name.strip(), d=desc, s=is_set, a=avail, u=p['handle'], co=coll, f=fin,
                         src=p['images'][0]['src'], body=body, pr=pr, cp=cp,
-                        rt=bool(RETIRE.search(' '.join(tags) + ' ' + t)),
+                        rt=bool(RETIRE.search(' '.join(x for x in tags if x != RETIRED_TAG.get(key)) + ' ' + t)), rc=rc,
                         tg=tg,
                         rel=(p.get('published_at') or p.get('created_at') or '')[:10],
                         cr=(p.get('created_at') or '')[:10],
@@ -303,13 +309,17 @@ def build(key):
         old = prev.pop(it['id'], {})
         r = dict(id=it['id'], n=it['n'], d=it['d'][:140], a=1 if it['a'] else 0, u=it['u'],
                  f=it['f'], co=it['co'], src=it['src'], first=old.get('first', TODAY), last=TODAY)
-        # price (USD), sale price, retiring tag; dates a shade came back in stock or sold out
+        # price (USD), sale price, retiring / retired color / re-release marks; dates a shade came back in stock or sold out
         if it.get('pr'):
             r['pr'] = round(it['pr'], 2)
         if it.get('cp'):
             r['cp'] = round(it['cp'], 2)
         if it.get('rt'):
             r['rt'] = 1
+        if it.get('rc'):
+            r['rc'] = 1
+        if it['id'] in RERELEASE.get(key, ()):
+            r['rr'] = 1
         if it.get('fm') and not it['s']:  # color families named in the description
             r['fm'] = it['fm']
         if it.get('cv') and not it['s']:  # coverage, e.g. "Opaque in 2 coats"

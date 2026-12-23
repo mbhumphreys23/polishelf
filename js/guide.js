@@ -213,6 +213,10 @@ const ABOUT = [
     [
       ['Wishlist', 'Tap “♡ Wishlist” on any shop shade you don’t own. “Share as a gift list” sends the whole list to someone.'],
       ['Shop updates', 'New shades, restocks, sales, retiring and sold out shades. Find it on Home or in the ≡ menu under Shop.'],
+      [
+        'Retired color',
+        'Cirque Colors calls some shades retired but still sells them. Those say “Retired color, in stock now” and don’t set off alerts.',
+      ],
       ['Shop alerts', 'Only the changes that matter to you: shades on your wishlist, plus favorites and Up next polishes that are retiring.'],
     ],
   ],
