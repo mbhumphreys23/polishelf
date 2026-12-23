@@ -211,7 +211,7 @@ async function fixSpecs() {
     const x = matchShop(p, cats);
     if (!x || x.s) continue;
     const want = {};
-    if (x.f?.length) want.finishes = x.f.slice(0, 4);
+    if (x.f?.length) want.finishes = shopFins(x);
     if (shopFams(x).length) want.families = shopFams(x);
     if (!Object.keys(want).length) continue;
     const sig = JSON.stringify(want);

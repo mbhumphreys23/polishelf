@@ -3,7 +3,7 @@
 // A hand is saved with the collection as {hand:true, name, photo:'idb:…', w, h, nails:[…], added}.
 // A nail is {x,y (middle, in photo pixels), r (turn), w, l, p (10 outline points in a -.5….5 box, tip at the top), k (how round each point is), s (shape), b (polish id), t (topper id)}.
 window.initTryOn=A=>{
-const{$,esc,IDB,PH,toast,seed,fins,art,pcol,fams,FAM,isTopper,bestToppers,polishTones,polishFlecks,rgba,lookOf,loadImg,shrink,hPush,hPopped}=A;
+const{$,esc,IDB,PH,toast,seed,fins,art,pcol,fams,FAM,isTopper,bestToppers,polishTones,polishFlecks,rgba,lookOf,nailPix,pixReady,realCard,sheerCard,cutCard,loadImg,shrink,hPush,hPopped}=A;
 const TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- shapes ----------
@@ -112,6 +112,16 @@ function rounded(draw,H,px,half,turn){const W=Math.max(24,Math.round(100*px)),h=
 // half the width of an outline at a height (0 tip, 1 cuticle), as a share of its widest part; the ends keep most of it, because a tip is cut, not bent
 function halfWidth(segs,[u0,u1,v0,v1]){const N=40,R=new Float32Array(N+1);for(const[p,q,r,s]of segs)for(let t=0;t<1;t+=.02){const m=1-t,f=i=>m*m*m*p[i]+3*m*m*t*q[i]+3*m*t*t*r[i]+t*t*t*s[i],j=Math.round((f(1)-v0)/(v1-v0)*N);if(j>=0&&j<=N)R[j]=Math.max(R[j],Math.abs(f(0)-(u0+u1)/2)/((u1-u0)/2))}
   for(let j=1;j<=N;j++)if(!R[j])R[j]=R[j-1];return v=>{const z=clamp(v,0,1)*N,j=Math.min(N-1,z|0);return Math.max(.8,lerp(R[j],R[j+1],z-j))}}
+// the painted nail from the polish's own swatch photo (realnail.js), bent to this nail's outline. null while a photo is loading or when there is none.
+// The slice of the photo differs a little from nail to nail, so five nails don't carry the same flakes in the same places.
+const fromPhoto=(b,t)=>{const l=[b,t].filter(Boolean);return!l.some(p=>p.paint)&&l.some(nailPix)&&l.filter(nailPix).map(pixReady).every(Boolean)};
+function photoNail(b,t,segs,[u0,u1,v0,v1],px,i){const W=Math.max(24,Math.round((u1-u0)*px)),H=Math.max(24,Math.round((v1-v0)*px)),L=new Float32Array(H).fill(1e9),R=new Float32Array(H).fill(-1e9);
+  for(const[p,q,r,s]of segs)for(let k=0;k<=400;k++){const z=k/400,m=1-z,f=a=>m*m*m*p[a]+3*m*m*z*q[a]+3*m*z*z*r[a]+z*z*z*s[a],j=clamp(Math.floor((f(1)-v0)*px),0,H-1),x=(f(0)-u0)*px;if(x<L[j])L[j]=x;if(x>R[j])R[j]=x}
+  for(let j=1;j<H;j++)if(R[j]<0){L[j]=L[j-1];R[j]=R[j-1]}
+  const r=seed('slice'+i),long=H/W/1.56,w=Math.min(.9,.98/long),h=w*long,least=W*.62;  // a short nail shows less of the length, so flakes keep their shape
+ 
+  // the ends of a nail are cut off, not squeezed to a point
+  return cutCard(b?realCard(b,t):sheerCard(t),W,H,0,H,j=>{let a=L[j],z=R[j];if(z<0)return null;const g=(least-(z-a))/2;if(g>0){a-=g;z+=g}return[a,z]},[r()*(1-w),w,r()*(1-h),h])}
 // one coat of a polish on a card 100 wide and H tall (tip at the top). Finer than the Designs painter, because here it sits on a real photo.
 // Colors come from the same reading of the polish's own photos: body tones (dark, middle, light) and the sparkle in it.
 function coat(x,p,r,H,over){const pt=realPaint(p);if(pt){photoCoat(x,pt,r,H,over);return}
@@ -167,15 +177,17 @@ function light(n,bx,by,bw,bh){const M=96,k=Math.min(1,M/Math.max(bw,bh)),W=Math.
 let expo=1;  // a dim photo gets a dimmer polish; read from the brightest parts, so skin tone doesn't matter
 function readExpo(){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data,l=[];for(let i=0;i<d.length;i+=4)l.push(Math.max(d[i],d[i+1],d[i+2]));l.sort((a,b)=>a-b);expo=clamp(l[Math.floor(l.length*.97)]/225,.62,1)}
 function nailLayer(n,i){const b=P(n.b),t=P(n.t);if(!b&&!t)return null;
-  const stamp=p=>p?p.id+pcol(p)+fins(p)+(p.paint?JSON.stringify(p.paint)+!!realPaint(p):lookOf(p)?1:0):'',key=[n.x,n.y,n.r,n.w,n.l,n.p,n.k,stamp(b),stamp(t)].join('|'),old=LAY.get(i);if(old?.key===key)return old;
+  const stamp=p=>p?p.id+pcol(p)+fins(p)+(p.paint?JSON.stringify(p.paint)+!!realPaint(p):nailPix(p)&&pixReady(p)?2:lookOf(p)?1:0):'',key=[n.x,n.y,n.r,n.w,n.l,n.p,n.k,stamp(b),stamp(t)].join('|'),old=LAY.get(i);if(old?.key===key)return old;
   const segs=curve(n.p,n.k,n.w,n.l),[u0,u1,v0,v1]=extents(segs),cs=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(a=>toPhoto(n,...a)),xs=cs.map(a=>a[0]),ys=cs.map(a=>a[1]);
   const bx=Math.floor(Math.min(...xs))-3,by=Math.floor(Math.min(...ys))-3,bw=Math.ceil(Math.max(...xs))+3-bx,bh=Math.ceil(Math.max(...ys))+3-by;
   const mk=()=>{const c=document.createElement('canvas');c.width=bw;c.height=bh;return c},c=mk(),x=c.getContext('2d');
   const S=(u1-u0)/100,H=(v1-v0)/S;x.save();x.translate(n.x-bx,n.y-by);x.rotate(n.r);x.translate(u0,v0);x.scale(S,S);
-  const raw=!!realPaint(b||t),path=nailPath(n),flat=x=>{if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,!!b||!realPaint(t))};
+  const real=fromPhoto(b,t),raw=real||!!realPaint(b||t),path=nailPath(n),flat=x=>{if(b)coat(x,b,seed(b.id+i),H);if(t)coat(x,t,seed(t.id+i+'t'),H,!!b||!realPaint(t))};
   // paint picked from a photo only gets the curve of a nail; the usual paint gets the shade, shine and edge below
-  if(raw){x.imageSmoothingQuality='high';x.drawImage(rounded(flat,H,Math.min(4,S*1.25),halfWidth(segs,[u0,u1,v0,v1]),n.r),0,0,100,H)}else flat(x);x.restore();
-  x.globalAlpha=1;x.imageSmoothingQuality='high';if(!raw){x.globalCompositeOperation='source-atop';
+  if(real){x.imageSmoothingQuality='high';x.drawImage(photoNail(b,t,segs,[u0,u1,v0,v1],clamp(300/(u1-u0),1,1.5),i),0,0,100,H)}
+  else if(raw){x.imageSmoothingQuality='high';x.drawImage(rounded(flat,H,Math.min(4,S*1.25),halfWidth(segs,[u0,u1,v0,v1]),n.r),0,0,100,H)}else flat(x);x.restore();
+  x.globalAlpha=1;x.imageSmoothingQuality='high';if(real&&expo<1){x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(0,0,0,${1-expo})`;x.fillRect(0,0,bw,bh)}
+  if(!raw){x.globalCompositeOperation='source-atop';
   if(expo<1){x.fillStyle=`rgba(0,0,0,${1-expo})`;x.fillRect(0,0,bw,bh)}
   const li=light(n,bx,by,bw,bh),matte=b&&fins(b).includes('matte')&&!t;
   if(li)x.drawImage(li.shade,0,0,bw,bh);
@@ -186,7 +198,7 @@ function nailLayer(n,i){const b=P(n.b),t=P(n.t);if(!b&&!t)return null;
   x.globalCompositeOperation='source-atop';x.save();x.translate(-bx,-by);x.lineWidth=Math.max(1.5,n.w*.05);x.strokeStyle='rgba(20,5,15,.2)';x.stroke(path);x.restore()}
   const m=mk(),y=m.getContext('2d');if('filter'in y)y.filter=`blur(${clamp(n.w*.007,.4,1.4)}px)`;y.translate(-bx,-by);y.fill(path);
   x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);
-  const o={key,c,bx,by,path,full:!!b&&!raw,w:n.w};LAY.set(i,o);return o}
+  const o={key,c,bx,by,path,full:!!b&&(real||!raw),w:n.w};LAY.set(i,o);return o}
 function compose(){if(!im||!hand)return;comp??=document.createElement('canvas');if(comp.width!==hand.w||comp.height!==hand.h){comp.width=hand.w;comp.height=hand.h}
   const x=comp.getContext('2d');x.drawImage(im,0,0,hand.w,hand.h);
   nails().forEach((n,i)=>{const o=nailLayer(n,i);if(!o)return;

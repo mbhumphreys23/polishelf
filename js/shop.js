@@ -73,6 +73,12 @@ const loadCat = k =>
 const setColl = x => (/best ?sell|mystery|random|essential|starter|sampler|advent|favou?rite|top \d/i.test(x.n) ? null : x.cn || tc(x.n));
 // shop specs read from the description: color families (x.fm) and finishes (x.f); the photo color is the fallback
 const shopFams = x => (x.fm || []).filter(k => FAML[k]);
+// Holo Taco's toppers are the ones named Taco or Unicorn Skin, but its descriptions don't always say topper
+const TOPNAME = /\btaco\b|unicorn skin|^unicorn no\. ?1$|^twilight shimmer$/i;
+const shopFins = x => {
+  const f = x.f || [];
+  return TOPNAME.test(x.n) && !f.includes('topper') && !f.includes('base') ? [...f.slice(0, 3), 'topper'] : f.slice(0, 4);
+};
 const asPolish = (x, brand) => {
   const c = okHex(x.c || '#ff2e88');
   return {
@@ -80,7 +86,7 @@ const asPolish = (x, brand) => {
     url: x.url || null,
     brand,
     color: c,
-    finishes: x.f?.length ? x.f.slice(0, 4) : ['creme'],
+    finishes: x.f?.length ? shopFins(x) : ['creme'],
     families: shopFams(x).length ? shopFams(x) : [famOf(c)],
     img: okImg(x.img) ? x.img : null,
     img2: okImg(x.img2) ? x.img2 : null,
