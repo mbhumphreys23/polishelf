@@ -655,12 +655,23 @@ const money = n =>
   n == null
     ? ''
     : '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '');
+// rt = last chance to buy; rc = the shop calls it retired but still sells it; rr = brought back
+const stockTag = (x, rt) =>
+  !x.a
+    ? ''
+    : x.rt
+      ? ` <span class="badge rt">${rt}</span>`
+      : x.rr
+        ? ' <span class="badge">Re-release, in stock now</span>'
+        : x.rc
+          ? ' <span class="badge">Retired color, in stock now</span>'
+          : '';
 const priceTag = x =>
   !x || !x.pr
     ? ''
     : x.cp && x.a
-      ? `<p class="price"><b>${money(x.pr)}</b> <s>${money(x.cp)}</s> <span class="badge sale">On sale</span>${x.rt && x.a ? ' <span class="badge rt">Retiring</span>' : ''}</p>`
-      : `<p class="price"><b>${money(x.pr)}</b>${x.rt && x.a ? ' <span class="badge rt">Retiring, last chance</span>' : ''}${!x.a ? ' <span class="badge off">Sold out</span>' : ''}</p>`;
+      ? `<p class="price"><b>${money(x.pr)}</b> <s>${money(x.cp)}</s> <span class="badge sale">On sale</span>${stockTag(x, 'Retiring')}</p>`
+      : `<p class="price"><b>${money(x.pr)}</b>${stockTag(x, 'Retiring, last chance')}${!x.a ? ' <span class="badge off">Sold out</span>' : ''}</p>`;
 const isTopper = p => {
   const f = fins(p);
   return (
