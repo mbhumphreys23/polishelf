@@ -113,13 +113,13 @@ $('scr').addEventListener(
       const f = e.target.closest('[data-fix]');
       if (f) {
         const c = f.dataset.c;
-        await upd(f.dataset.fix, { color: c, families: [famOf(c)], own: true });
+        await upd(f.dataset.fix, { color: c, families: [famOf(c)], own: true, okC: true });
         toast('Color updated.');
         return;
       }
       const o = e.target.closest('[data-ok]');
       if (o) {
-        await upd(o.dataset.ok, { auditOk: byId[o.dataset.ok]?.color || null });
+        await upd(o.dataset.ok, { auditOk: byId[o.dataset.ok]?.color || null, okC: true });
         return;
       }
     }

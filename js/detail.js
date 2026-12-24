@@ -266,6 +266,7 @@ async function newPhoto(file) {
       photo: p.photo ?? null,
       color: p.color,
       own: p.own ?? null,
+      okC: p.okC ?? null,
       families: p.families ?? null,
       finishes: p.finishes ?? null,
       finish: p.finish ?? null,
@@ -286,14 +287,23 @@ async function newPhoto(file) {
     busy('Reading the color…');
     const color = localColor(img),
       ch = { photo: up.id };
-    if (color) {
+    const mine = revC(p); // colors you reviewed stay as you set them
+    if (color && !mine) {
       ch.color = color;
       ch.own = null;
       ch.families = [famOf(color)];
+      ch.okC = false; // read by the app, so it waits for a review
     }
     heroBusy = null;
     await db.doc('polishes/' + id).update(ch);
-    toast(color ? 'New photo saved. Updated the color and palette from it.' : 'New photo saved.', () => db.doc('polishes/' + id).update(before));
+    toast(
+      mine
+        ? 'New photo saved. Kept the colors you reviewed.'
+        : color
+          ? 'New photo saved. Updated the color and palette from it.'
+          : 'New photo saved.',
+      () => db.doc('polishes/' + id).update(before),
+    );
   } catch (e) {
     heroBusy = null;
     if (cur === id && byId[id]) fillDetail(byId[id]);
@@ -416,6 +426,15 @@ const galDots = el => {
 );
 
 $('heroFile').onchange = e => newPhoto(e.target.files[0]);
+// finishes and colors the app filled in wait here until you say they're right or change them
+const reviewHTML = p => {
+  const f = revF(p),
+    c = revC(p);
+  if (f && c) return '<p class="rvok">✓ Finishes and colors reviewed</p>';
+  const row = (k, l, ok) =>
+    `<div><b>${l}</b>${ok ? '<span>✓ Reviewed</span>' : `<button data-rvc="${k}" aria-label="Change ${l.toLowerCase()}">Change</button><button class="ok" data-rv="${k}" aria-label="${l} look right">Looks right</button>`}</div>`;
+  return `<div class="rv" role="group" aria-label="Review the details"><p>Filled in for you. Do these look right?</p>${row('okF', 'Finishes', f)}${row('okC', 'Colors', c)}</div>`;
+};
 const pairsHTML = (p, c, tag) => {
   const gs = pairs(p);
   return gs.length
@@ -462,6 +481,7 @@ function fillDetail(p) {
       .join(
         '',
       )}${(p.qty || 1) > 1 ? `<span>${p.qty | 0} bottles</span>` : ''}${r?.x.cv && !r.x.s ? `<span class="cv">${esc(r.x.cv)}</span>` : ''}</div>
+${reviewHTML(p)}
 <div class="acts"><button id="aFav" class="${p.fav ? 'on' : ''}" aria-pressed="${!!p.fav}">${p.fav ? '♥ Favorite' : '♡ Favorite'}</button><button id="aQueue" class="${p.queue ? 'on' : ''}" aria-pressed="${!!p.queue}">${p.queue ? '✓ Up next' : '+ Up next'}</button>${fins(p).includes('base') ? '' : '<button id="aTry">Try it on</button>'}<button id="aEdit">Edit</button><button id="aPhoto">Change photo</button></div>
 ${!hasPic(p) ? `<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand + ' ' + p.name + ' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>` : ''}
 ${(() => {
@@ -488,6 +508,18 @@ $('info').addEventListener('click', e => {
   if (!p) return;
   if (e.target.closest('#aEdit')) openForm(p);
   if (e.target.closest('#aPal')) openForm(p);
+  const rv = e.target.closest('[data-rv]');
+  if (rv) {
+    const k = rv.dataset.rv;
+    upd(p.id, { [k]: true })?.then(() => toast(k === 'okF' ? 'Finishes reviewed.' : 'Colors reviewed.', () => upd(p.id, { [k]: false })));
+  }
+  const rc = e.target.closest('[data-rvc]');
+  if (rc) {
+    openForm(p);
+    const at = $(rc.dataset.rvc === 'okF' ? 'fins' : 'famBox');
+    // openForm scrolls to the top on the next frame, so go to the right part after that
+    requestAnimationFrame(() => requestAnimationFrame(() => at.scrollIntoView({ block: 'center' })));
+  }
   if (e.target.closest('#aCheck')) cpOpen(p);
   if (e.target.closest('#aTry')) tryOn(p.id);
   const setW = w => {

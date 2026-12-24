@@ -17,6 +17,8 @@ function inView(p, v) {
       return !worn(p).length;
     case 'nophoto':
       return !hasPic(p);
+    case 'review':
+      return !reviewed(p);
     case 'queue':
       return !!p.queue;
     case 'stamping':
@@ -130,11 +132,13 @@ function render() {
           ? 'No favorites yet. Open a polish and tap the heart.'
           : S.view === 'unworn'
             ? 'You have worn every polish at least once.'
-            : S.view === 'queue'
-              ? 'Nothing up next. Open a polish and tap + Up next.'
-              : S.q.trim()
-                ? `Nothing in ${wideView() ? 'this view' : 'your collection'} matches “${esc(S.q.trim())}”.<br><button data-clear>${wideView() ? 'Search everything instead' : 'Clear the search'}</button>`
-                : 'Nothing here yet.',
+            : S.view === 'review' && !S.q.trim()
+              ? 'All reviewed. Every polish has finishes and colors you’ve checked.'
+              : S.view === 'queue'
+                ? 'Nothing up next. Open a polish and tap + Up next.'
+                : S.q.trim()
+                  ? `Nothing in ${wideView() ? 'this view' : 'your collection'} matches “${esc(S.q.trim())}”.<br><button data-clear>${wideView() ? 'Search everything instead' : 'Clear the search'}</button>`
+                  : 'Nothing here yet.',
     );
 }
 const wideView = () => S.group !== 'All' || !['all', 'brands', 'palettes', 'finishes', 'drawers'].includes(S.view);

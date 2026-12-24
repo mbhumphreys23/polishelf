@@ -190,7 +190,7 @@ const PHOTOFIX = {
 let fixDone = false;
 // specs from the shop description (Matt, Dec 21): finishes + color families for every polish the shops list.
 // The first time, every matched polish takes them (old values kept in specOld). After that a polish only follows
-// the shop when you haven't changed its finishes or palettes yourself since (spec = what was last applied).
+// the shop when you haven't reviewed or changed its finishes or palettes yourself since (spec = what was last applied).
 let specDone = false;
 const SPECK = 'varnish-vault-specs-1';
 async function fixSpecs() {
@@ -221,13 +221,23 @@ async function fixSpecs() {
       try {
         last = JSON.parse(p.spec);
       } catch {}
-      if ((last.finishes && !same(p.finishes, last.finishes)) || (last.families && !same(p.families, last.families))) continue;
+      if ((last.finishes && !revF(p) && !same(p.finishes, last.finishes)) || (last.families && !revC(p) && !same(p.families, last.families)))
+        continue;
     } else if (first) p.specOld = { finishes: p.finishes ?? null, families: p.families ?? null };
     else {
       docs[id] = { ...p, spec: sig };
       n++;
       continue;
     } // added since the first sync: keep what you picked, follow later shop changes only if it matches
+    // what you reviewed stays yours, and is marked so it still counts after spec moves on
+    if (revF(p)) {
+      delete want.finishes;
+      p.okF = true;
+    }
+    if (revC(p)) {
+      delete want.families;
+      p.okC = true;
+    }
     Object.assign(p, want, { spec: sig });
     if (want.finishes && !p.wish) p.finish = want.finishes[0];
     docs[id] = p;
