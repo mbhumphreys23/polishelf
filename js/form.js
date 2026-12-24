@@ -3,9 +3,11 @@ $('fams').innerHTML = FAM.map(([k, l, c]) => `<label><input type="checkbox" valu
 let famTouched = false;
 $('fams').addEventListener('change', () => {
   famTouched = true;
+  $('fOkC').checked = true;
   preview();
 });
 $('fColor').addEventListener('input', () => {
+  $('fOkC').checked = true;
   if (!famTouched)
     $('fams')
       .querySelectorAll('input')
@@ -48,6 +50,9 @@ function openForm(p, photo, draft) {
   $('fins')
     .querySelectorAll('input')
     .forEach(i => (i.checked = fs.includes(i.value)));
+  // changing something ticks its Reviewed box; a new polish starts unticked
+  $('fOkF').checked = !!p && revF(p);
+  $('fOkC').checked = !!p && revC(p);
   famTouched = false;
   const fm = src ? fams(src) : [famOf($('fColor').value)];
   $('fams')
@@ -72,7 +77,10 @@ function formTop() {
   });
 }
 ['fName', 'fBrand', 'fColor'].forEach(i => $(i).addEventListener('input', preview));
-$('fins').addEventListener('change', preview);
+$('fins').addEventListener('change', () => {
+  $('fOkF').checked = true;
+  preview();
+});
 $('fPhoto').onchange = e => {
   const f = e.target.files[0];
   if (pendingURL) URL.revokeObjectURL(pendingURL);
@@ -121,6 +129,8 @@ $('form').onsubmit = async e => {
       finishes: fsel.length ? fsel : ['creme'],
       finish: fsel[0] || 'creme',
       families: fmsel.length ? fmsel : [famOf(color)],
+      okF: $('fOkF').checked,
+      okC: $('fOkC').checked,
       worn: worn(editing || {}),
       qty: Math.max(1, parseInt($('fQty').value) || 1),
       photo,

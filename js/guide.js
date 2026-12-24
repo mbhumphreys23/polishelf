@@ -191,6 +191,10 @@ const ABOUT = [
         'Check color',
         'If a color looks off, tap “Check color”, then tap a painted nail in the photo. The app reads the color from inside the circle.',
       ],
+      [
+        'Review finishes and colors',
+        'The app fills these in for you. Tap “Looks right” to confirm them, or “Change” to set your own. Once reviewed, new shop details or photos won’t change them. “Needs review” under “View by” lists the rest.',
+      ],
       ['Edit', 'Change the name, brand, finishes, color palettes or number of bottles. You can delete a polish here too.'],
       ['Change photo', 'Use your own picture of the bottle or your nails.'],
       [

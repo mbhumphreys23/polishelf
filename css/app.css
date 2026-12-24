@@ -5241,3 +5241,73 @@ body.scr #vbar {
 .about .appv {
   margin-top: 20px;
 }
+
+/* finishes and colors waiting for a review, on a polish's page; and the Reviewed boxes in the edit form */
+.rv {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: grid;
+  gap: 8px;
+}
+.rv p,
+.rvok {
+  color: var(--soft);
+  font-size: 14px;
+}
+.rvok {
+  margin-bottom: 20px;
+}
+.rv div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rv b {
+  flex: 1;
+  font-size: 15px;
+}
+.rv span {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.rv button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font:
+    700 14px var(--fb),
+    system-ui,
+    sans-serif;
+}
+.rv button.ok {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+#form .rvd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+  min-height: 32px;
+  cursor: pointer;
+}
+#form .rvd input {
+  accent-color: var(--acc);
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+}

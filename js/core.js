@@ -350,11 +350,12 @@ const VIEWS = [
   ['recent', 'Recently added'],
   ['unworn', 'Never worn'],
   ['nophoto', 'Needs a photo'],
+  ['review', 'Needs review'],
 ];
 const VGRP = [
   ['Organize', ['all', 'brands', 'palettes', 'finishes', 'drawers']],
   ['Finish', ['holo', 'magnetic', 'stamping', 'jelly', 'flake', 'multichrome', 'thermal', 'glow', 'topper']],
-  ['My shelf', ['queue', 'favorites', 'used', 'recent', 'unworn', 'nophoto']],
+  ['My shelf', ['queue', 'favorites', 'used', 'recent', 'unworn', 'nophoto', 'review']],
 ];
 const FINV = new Set(['holo', 'magnetic', 'jelly', 'flake', 'multichrome', 'thermal', 'glow', 'topper']);
 // stamping polish: tagged Stamping, or from Maniology (a stamping brand)
@@ -475,6 +476,23 @@ const pcolOf = memo(k => {
 // a washed-out color read from a shop photo is shown as a livelier shade of its palette; one you picked yourself (own) is shown as it is
 const pcol = p => (p.own ? okHex(p.color) : pcolOf(okHex(p.color) + '|' + fams(p)[0]));
 const fams = p => (Array.isArray(p.families) && p.families.length ? p.families : [famOf(p.color)]);
+// reviewed: you looked at a polish's finishes (okF) or colors (okC) and confirmed or changed them, so the app leaves them alone.
+// Ones never marked either way count as reviewed when they are already yours: a color you picked, or a choice that differs from the shop's (spec)
+const specOf = memo(s => {
+  try {
+    return JSON.parse(s) || {};
+  } catch {
+    return {};
+  }
+});
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const unlike = (p, k, now) => {
+  const was = p.spec && specOf(p.spec)[k];
+  return !!was && !sameSet(was, now);
+};
+const revF = p => p.okF ?? unlike(p, 'finishes', fins(p));
+const revC = p => p.okC ?? (!!p.own || (!p.photo && unlike(p, 'families', fams(p))));
+const reviewed = p => revF(p) && revC(p);
 const SMALL = new Set(['a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'of', 'in', 'on', 'at', 'to', 'by', 'with', 'as', 'from', 'into', 'vs']);
 const cap = w => w.replace(/^([^A-Za-z0-9]*)([a-z])/, (m, a, b) => a + b.toUpperCase());
 const tc = memo(n => {
