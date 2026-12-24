@@ -115,6 +115,9 @@ function render() {
             .join('')}</optgroup>`,
       ).join(''),
     );
+  // drawers and the date lists keep their own order
+  $('sortF').hidden = fixedSort() || S.view === 'drawers';
+  if (COLL && !SCR) setHTML($('sortSel'), SORTS.map(([k, l]) => `<option value="${k}"${S.sort === k ? ' selected' : ''}>${l}</option>`).join(''));
   $('homeBack').hidden = !(COLL || SCR);
   if (SCR) drawScr();
   else if (!COLL) drawHome();
@@ -247,6 +250,13 @@ $('topBtn').onclick = () => {
 $('viewSel').onchange = e => {
   S.view = e.target.value;
   S.group = 'All';
+  keep();
+  render();
+  scrollTo({ top: 0, behavior: 'instant' });
+};
+// a new order keeps the brand, finish or palette that is picked
+$('sortSel').onchange = e => {
+  S.sort = e.target.value;
   keep();
   render();
   scrollTo({ top: 0, behavior: 'instant' });
