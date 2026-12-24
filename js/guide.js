@@ -13,7 +13,7 @@ const TOUR = [
   {
     tab: 'coll',
     t: 'Everything you own',
-    d: 'Search, or change “View by” to sort by color, brand or finish. Tap a polish to log when you wore it and see what pairs with it.',
+    d: 'Search, use “View by” to pick a brand, color or finish, and “Sort by” to change the order. Tap a polish to log when you wore it and see what pairs with it.',
   },
   {
     tab: 'add',
@@ -175,7 +175,10 @@ const ABOUT = [
         'Find a polish',
         'Type in the search box, or use “View by” to see your polishes by brand, color, finish, drawers and more. The chips underneath narrow it down.',
       ],
-      ['Change the order', 'Open the ≡ menu and choose “Sort by” for color, name, brand or newest first.'],
+      [
+        'Change the order',
+        'Use “Sort by” next to “View by” for color, name, brand or newest first. It also works inside one brand, finish or color.',
+      ],
       [
         'Swipe around',
         'Swipe left or right to move between the main pages. On a polish with one photo, swiping opens the next polish. With several photos, it flips through them.',

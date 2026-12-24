@@ -204,7 +204,8 @@ $('menu').onclick = e => {
   }
   if (b.dataset.s) S.sort = b.dataset.s;
   else S.view = v;
-  S.group = 'All';
+  // sorting the list on screen keeps the brand, finish or palette that is picked
+  if (!b.dataset.s || !COLL || SCR) S.group = 'All';
   keep();
   if (SCR) {
     SCR = null;
