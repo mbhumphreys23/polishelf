@@ -128,7 +128,8 @@ function closeTop(pop) {
   const g = $('dlg'),
     d = $('detail'),
     P = $('picker');
-  if (tourOn()) tourClose(true);
+  if (impOn()) impClose();
+  else if (tourOn()) tourClose(true);
   else if (TRY?.on()) {
     if (!pop) return false;
     TRY.pop();

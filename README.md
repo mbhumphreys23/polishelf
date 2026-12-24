@@ -5,7 +5,7 @@ A nail polish collection app you can install on your phone from GitHub Pages.
 - The app itself (this page, its icons and fonts) is saved on the phone so it opens quickly.
 - Photos load from this site only while you look at them. The app does not keep them. The last shop lists it loaded are kept, so they still open offline.
 - Your collection is saved on the phone. Use the ≡ menu to save a backup file, or to restore one on a new phone.
-- A new phone starts with no polishes. `polishes.json` is the list phones started with before version 75; the app only reads it on those phones.
+- A new phone starts with no polishes. Opening the app with `?import=vault224`, or typing the code VAULT224 in Settings, offers to add the 224 polishes in `polishes.json` to whatever is there (`js/import.js`). That link has its own manifest, `manifest-import.webmanifest`; keep it like the main one except for `start_url`.
 - `catalog/` holds each brand's shop list and photos, including shades that are no longer sold.
 
 ## Files

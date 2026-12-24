@@ -250,6 +250,7 @@ const ABOUT = [
         'Backups',
         'Your collection is saved only on this phone. Save a backup file now and then, and keep it somewhere safe. Restoring one replaces what’s in the app.',
       ],
+      ['Import a collection', 'Got a code or a QR code for a collection? It adds those polishes to yours. Anything you already have stays as it is.'],
       ['Without internet', 'The app and your list still open. Photos need a connection.'],
     ],
   ],
