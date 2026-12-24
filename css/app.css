@@ -5165,6 +5165,60 @@ body.scr #vbar {
   }
 }
 
+/* importing a collection */
+#imp {
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin: auto;
+  border: 0;
+  border-radius: 26px;
+  padding: 24px 22px 18px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+#imp::backdrop {
+  background: rgba(22, 12, 44, 0.58);
+}
+#imp h2 {
+  font-size: 25px;
+}
+#imp p {
+  margin: 8px 0 18px;
+  color: var(--soft);
+}
+#imp .impI {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+}
+#imp input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    600 17px var(--fb),
+    sans-serif;
+  text-transform: uppercase;
+}
+#imp input::placeholder {
+  text-transform: none;
+}
+#imp .impE {
+  min-height: 1.4em;
+  margin: 8px 0 10px;
+  color: var(--ink);
+}
+#imp .tbtns {
+  justify-content: flex-end;
+}
+
 /* About */
 .about {
   max-width: 640px;

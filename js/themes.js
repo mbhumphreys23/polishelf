@@ -397,7 +397,7 @@ function drawSettings() {
   ]
     .map(([k, l]) => `<button data-skin="${k}" aria-pressed="${skin() === k}">${l}</button>`)
     .join('')}</div></div>
-  <div class="sec"><h3>Your data</h3><p>Your polishes are saved on this phone. Keep a backup file somewhere safe, like Google Drive. ${lastBackup()}</p><div class="modes"><button data-bk="backup">Save a backup file</button><button data-bk="restore">Restore from a backup</button></div></div>
+  <div class="sec"><h3>Your data</h3><p>Your polishes are saved on this phone. Keep a backup file somewhere safe, like Google Drive. ${lastBackup()}</p><div class="modes"><button data-bk="backup">Save a backup file</button><button data-bk="restore">Restore from a backup</button><button data-bk="import">Import a collection</button></div></div>
   <p class="appv">Varnish Vault · Version ${APPV}</p></div>`);
 }
 const HDK = 'varnish-vault-help';
@@ -520,6 +520,7 @@ $('scr').onclick = e => {
   const bk = e.target.closest('[data-bk]');
   if (bk) {
     if (bk.dataset.bk === 'backup') backup();
+    else if (bk.dataset.bk === 'import') impType();
     else {
       $('restoreFile').value = '';
       $('restoreFile').click();

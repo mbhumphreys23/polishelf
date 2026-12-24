@@ -290,7 +290,7 @@ photosReady.then(() =>
       fixOwn().catch(e => console.log('own fix', e));
       fixSpecs().catch(e => console.log('spec fix', e));
     }
-    if (!LocalDB.failed()) tourFirst();
+    if (!LocalDB.failed() && !impFirst()) tourFirst();
     if (cur && !$('detail').hidden) {
       if (!byId[cur]) closeDetail();
       else if (NOTED !== cur) fillDetail(byId[cur]);
@@ -326,6 +326,7 @@ let newer = false,
   touched = false;
 const midway = () =>
   tourOn() ||
+  impOn() ||
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||
