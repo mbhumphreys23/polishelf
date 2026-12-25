@@ -343,6 +343,8 @@ const midway = () =>
   tourOn() ||
   impOn() ||
   dyOn() ||
+  locOn() ||
+  LOCP ||
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||

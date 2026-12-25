@@ -187,6 +187,7 @@ function pkPop() {
   bk.onfinish = () => (prev.querySelector('.pkBack') || $('pkClose')).focus({ preventScroll: true });
 }
 async function openPicker(start = 'pkBrands') {
+  locEnd(); // choosing bottles for a place stops here
   menuOpen(false);
   lastFocus = document.activeElement;
   const P = $('picker');

@@ -1,6 +1,11 @@
 // grouping
 function groups() {
-  if (!['brands', 'finishes', 'palettes'].includes(S.view)) return [];
+  if (!['brands', 'finishes', 'palettes', 'places'].includes(S.view)) return [];
+  if (S.view === 'places') {
+    // nothing to pick from until the first bottle has a place
+    const pl = places();
+    return pl.length ? [...pl.map(x => 'l:' + x), NOLOC].map(k => ({ k, l: locName(k), n: all.filter(p => locKey(p) === k).length })) : [];
+  }
   const n = {},
     add = k => (n[k] = (n[k] || 0) + 1);
   all.forEach(p => (S.view === 'brands' ? add(p.brand) : (S.view === 'finishes' ? fins(p) : fams(p)).forEach(add)));
@@ -35,9 +40,11 @@ function inGroup(p) {
       ? fins(p).includes(S.group)
       : S.view === 'palettes'
         ? fams(p).includes(S.group)
-        : true;
+        : S.view === 'places'
+          ? locKey(p) === S.group
+          : true;
 }
-const words = p => [p.name, p.brand, p.coll || '', ...fins(p).map(f => FINL[f] || f), ...fams(p).map(f => FAML[f]?.[1] || f)].join(' ');
+const words = p => [p.name, p.brand, p.coll || '', locText(p), ...fins(p).map(f => FINL[f] || f), ...fams(p).map(f => FAML[f]?.[1] || f)].join(' ');
 const colorKey = p => {
   const [H, Sa, L] = hsl(pcol(p));
   return [FAMI[fams(p)[0]] ?? 99, Sa < 0.12 ? L : H, -L];
@@ -79,7 +86,12 @@ function render() {
   const gs = groups();
   if (gs.length && S.group !== 'All' && !gs.some(g => g.k === S.group)) {
     const L = [...FAM, ...FIN].find(x => x[0] === S.group);
-    gs.push({ k: S.group, l: S.view === 'brands' || !L ? S.group : L[1], c: S.view === 'palettes' && L ? L[2] : null, n: 0 });
+    gs.push({
+      k: S.group,
+      l: S.view === 'places' ? locName(S.group) : S.view === 'brands' || !L ? S.group : L[1],
+      c: S.view === 'palettes' && L ? L[2] : null,
+      n: 0,
+    });
   }
   $('gwrap').hidden = !gs.length;
   setHTML(
@@ -99,11 +111,15 @@ function render() {
   if (S.view === 'drawers') shown = drawerSort(shown);
   $('count').textContent = !all.length
     ? ''
-    : `${(VIEWS.find(v => v[0] === S.view) || VIEWS[0])[1]}${S.group !== 'All' ? ': ' + ((groups().find(g => g.k === S.group) || {}).l || S.group) : ''}, ${fixedSort() ? (S.view === 'used' ? 'last used first' : 'newest first') : 'sorted by ' + SORTS.find(x => x[0] === S.sort)[1].toLowerCase()}.` +
+    : `${(VIEWS.find(v => v[0] === S.view) || VIEWS[0])[1]}${S.group !== 'All' ? ': ' + ((groups().find(g => g.k === S.group) || {}).l || (S.view === 'places' ? locName(S.group) : S.group)) : ''}, ${fixedSort() ? (S.view === 'used' ? 'last used first' : 'newest first') : 'sorted by ' + SORTS.find(x => x[0] === S.sort)[1].toLowerCase()}.` +
       (shown.length !== all.length ? ` Showing ${num(shown.length)} of ${num(all.length)}.` : '');
   $('hTitle').textContent = SCR ? SCRT[SCR] : COLL ? 'Collection' : 'My Vault';
   const vc = k =>
-    ['all', 'drawers'].includes(k) ? all.length : ['brands', 'palettes', 'finishes'].includes(k) ? '' : all.filter(p => inView(p, k)).length;
+    ['all', 'drawers'].includes(k)
+      ? all.length
+      : ['brands', 'palettes', 'finishes', 'places'].includes(k)
+        ? ''
+        : all.filter(p => inView(p, k)).length;
   if (COLL && !SCR)
     setHTML(
       $('viewSel'),
@@ -125,6 +141,7 @@ function render() {
   else if (!COLL) drawHome();
   tabSync();
   if (COLL && !SCR) listDraw();
+  locDraw();
   $('status').hidden = !!shown.length;
   if (!all.length) setHTML($('status'), noneYet());
   if (COLL && !SCR) requestAnimationFrame(arrows);
@@ -146,7 +163,7 @@ function render() {
                   : 'Nothing here yet.',
     );
 }
-const wideView = () => S.group !== 'All' || !['all', 'brands', 'palettes', 'finishes', 'drawers'].includes(S.view);
+const wideView = () => S.group !== 'All' || !['all', 'brands', 'palettes', 'finishes', 'drawers', 'places'].includes(S.view);
 $('status').onclick = e => {
   if (addFirst(e)) return;
   if (!e.target.closest('[data-clear]')) return;
@@ -310,7 +327,13 @@ function listDraw() {
     const c = pcol(p),
       f = FINL[fins(p)[0]] || fins(p)[0] || '',
       n = worn(p).length,
-      sub = S.view === 'used' && n ? `Used ${times(n)}, last ${fmtD(worn(p)[0])}` : f + (n ? ` · Used ${times(n)}` : '');
+      // looking for a bottle: say where it is instead of its finish
+      sub =
+        S.view === 'places' || LOCP || (S.q.trim() && p.loc)
+          ? locText(p) || 'No location yet'
+          : S.view === 'used' && n
+            ? `Used ${times(n)}, last ${fmtD(worn(p)[0])}`
+            : f + (n ? ` · Used ${times(n)}` : '');
     h += `<div class="lr" data-id="${esc(p.id)}"><button class="lt" type="button" aria-label="See the photo of ${esc(p.name)}">${art(p, 'ix' + i, 1)}</button><div class="lx"><button class="ln" type="button">${esc(p.name)}${(p.qty || 1) > 1 ? ` <em>×${p.qty | 0}</em>` : ''}</button><div class="lb">${p.fav ? '<span class="fv" aria-label="Favorite">♥</span> ' : ''}${esc(p.brand)}${sub ? ' · ' + esc(sub) : ''}</div></div><span class="ls" style="background:${c}" aria-hidden="true"></span></div>`;
   });
   setHTML(g, h);
@@ -383,6 +406,7 @@ $('grid').addEventListener(
     const row = e.target.closest('.lr');
     if (!row) return;
     e.stopPropagation();
+    if (LOCP) return locTap(row.dataset.id);
     if (e.target.closest('.lt')) {
       lbxOpen(row.dataset.id, e.target.closest('.lt'));
       return;
