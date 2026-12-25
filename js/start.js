@@ -209,7 +209,7 @@ async function fixSpecs() {
   let n = 0;
   for (const [id, p0] of Object.entries(docs)) {
     const p = p0 && { ...p0 };
-    if (!p || !p.name || p.combo || p.design || p.hand || p.mani) continue;
+    if (!p || !p.name || p.combo || p.design || p.hand || p.mani || p.plate) continue;
     const x = matchShop(p, cats);
     if (!x || x.s) continue;
     const want = {};
@@ -290,7 +290,8 @@ photosReady.then(() =>
     DOCS = docs;
     // brands A to Z, then names A to Z: the Wishlist and the gift list both keep this order
     WISH = docs.filter(p => p.wish).sort((a, b) => (a.brand || '').localeCompare(b.brand || '') || a.name.localeCompare(b.name));
-    all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand && !p.mani);
+    all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand && !p.mani && !p.plate);
+    PLATES = docs.filter(p => p.plate);
     byId = Object.fromEntries(all.map(p => [p.id, p]));
     brandOrder = [...new Set([...all].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).map(p => p.brand))];
     alertsOld = true;
@@ -298,7 +299,7 @@ photosReady.then(() =>
     // a polish or shop screen on top hides everything under it, so that part waits until it closes
     if (!$('detail').hidden || !$('picker').hidden) DIRTY = true;
     else render();
-    if (all.length || WISH.length) navRestore();
+    if (all.length || WISH.length || PLATES.length) navRestore();
     if (all.length) {
       fixPhotos();
       fixOwn().catch(e => console.log('own fix', e));
@@ -311,6 +312,7 @@ photosReady.then(() =>
     }
     NOTED = null;
     if (!$('picker').hidden) pkRefresh();
+    if (plOn()) drawPlate();
   }),
 );
 if (LocalDB.failed()) addEventListener('online', () => location.reload(), { once: true });
@@ -325,6 +327,7 @@ function newDay() {
   POTDN = 0;
   NEWS = UPD = null;
   alertsOld = true;
+  if (!plOn()) PCAT = null;
   if ($('picker').hidden) {
     CAT = null;
     catCache = {};
@@ -343,6 +346,7 @@ const midway = () =>
   tourOn() ||
   impOn() ||
   dyOn() ||
+  pfOn() ||
   locOn() ||
   LOCP ||
   TRY?.on() ||

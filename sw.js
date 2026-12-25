@@ -17,6 +17,7 @@ const SHELL = [
   'js/explore.js',
   'js/diary.js',
   'js/stats.js',
+  'js/plates.js',
   'js/themes.js',
   'js/nailphotos.js',
   'js/realnail.js',

@@ -269,7 +269,7 @@ function drawBrands() {
         ? '<p class="lead">Loading brands…</p>'
         : '<p class="lead">Couldn’t load the shop lists. Check your connection. <button data-again>Try again</button></p>') +
       rows.map(r => r[1]).join('') +
-      `<button class="bbtn other" data-other="1"><b>Another brand</b><small>Type in the details yourself.</small><span class="dots" aria-hidden="true">+</span></button>`,
+      `<button class="bbtn other" data-plates="1"><b>Stamping plates</b><small>Pick the ones you own from Maniology’s list, or add one by hand.</small><span class="dots" aria-hidden="true">+</span></button><button class="bbtn other" data-other="1"><b>Another brand</b><small>Type in the details yourself.</small><span class="dots" aria-hidden="true">+</span></button>`,
   );
 }
 $('pkBrandList').onclick = e => {
@@ -280,6 +280,7 @@ $('pkBrandList').onclick = e => {
   }
   const b = e.target.closest('.bbtn');
   if (!b) return;
+  if (b.dataset.plates) return goPlates();
   if (b.dataset.other) {
     openForm(null);
     $('fBrand').value = '';
