@@ -696,51 +696,60 @@ function xEdit(on) {
 }
 function xFlip(g, f) {
   const ts = [...g.querySelectorAll('.xtile')],
-    r0 = new Map(ts.map(t => [t, t.getBoundingClientRect()]));
+    mid = t => {
+      const r = t.getBoundingClientRect();
+      return [r.left + r.width / 2, r.top + r.height / 2];
+    },
+    m0 = new Map(ts.map(t => [t, mid(t)])),
+    slot = t => t.offsetLeft + ',' + t.offsetTop,
+    s0 = new Map(ts.map(t => [t, slot(t)]));
   f();
   if (reduce) return;
   ts.forEach(t => {
-    if (t === XE.drag?.el) return;
-    const a = r0.get(t),
-      b = t.getBoundingClientRect(),
-      dx = a.left - b.left,
-      dy = a.top - b.top;
-    if (dx || dy) t.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (t === XE.drag?.el || s0.get(t) === slot(t)) return; // a tile whose place didn't change stays put
+    t.xslide?.cancel(); // still sliding from the last move: carry on from where it is now
+    const a = m0.get(t),
+      b = mid(t);
+    t.xslide = t.animate([{ translate: `${a[0] - b[0]}px ${a[1] - b[1]}px` }, { translate: '0 0' }], {
+      duration: 260,
+      easing: 'cubic-bezier(.2,.8,.2,1)',
+    });
   });
 }
-function xPlace() {
-  const d = XE.drag;
-  if (!d) return;
-  const el = d.el;
-  el.style.translate = '0 0';
-  const r = el.getBoundingClientRect();
-  d.ox = r.left;
-  d.oy = r.top;
-  el.style.translate = `${d.x - d.gx - d.ox}px ${d.y - d.gy - d.oy}px`;
-}
+// A tile gives up its place once the dragged tile's middle is this close to the middle of that place (share of a tile's size).
+// Places are read from the grid, never from what is on screen: a tile that is still sliding would look hovered again and swap back.
+const XNEAR = 0.35;
 function xMove(x, y) {
   const d = XE.drag;
   if (!d) return;
-  d.x = x;
-  d.y = y;
   const el = d.el,
     g = xGrid();
-  el.style.translate = `${x - d.gx - d.ox}px ${y - d.gy - d.oy}px`;
-  const over = [...g.querySelectorAll('.xtile')].find(t => {
-    if (t === el) return false;
-    const r = t.getBoundingClientRect();
-    return x > r.left && x < r.right && y > r.top && y < r.bottom;
-  });
+  let dx = x - d.x0,
+    dy = y - d.y0;
+  const left = el.offsetLeft,
+    top = el.offsetTop,
+    ts = [...g.querySelectorAll('.xtile')],
+    over = ts.find(
+      t => t !== el && Math.abs(left + dx - t.offsetLeft) < t.offsetWidth * XNEAR && Math.abs(top + dy - t.offsetTop) < t.offsetHeight * XNEAR,
+    );
   if (over) {
-    const ts = [...g.children],
-      after = ts.indexOf(over) > ts.indexOf(el);
+    const after = ts.indexOf(over) > ts.indexOf(el);
     xFlip(g, () => over[after ? 'after' : 'before'](el));
-    xPlace();
+    // the tile now belongs to its new place; keep it under the finger
+    d.x0 += el.offsetLeft - left;
+    d.y0 += el.offsetTop - top;
+    dx = x - d.x0;
+    dy = y - d.y0;
+    // moving it in the page lets go of the finger, so take hold again
+    try {
+      el.setPointerCapture(d.id);
+    } catch {}
   }
+  el.style.translate = `${dx}px ${dy}px`;
 }
-function xStart(el, x, y) {
-  const r = el.getBoundingClientRect();
-  XE.drag = { el, x, y, gx: x - r.left, gy: y - r.top, ox: r.left, oy: r.top };
+function xStart(el, x, y, id) {
+  el.xslide?.cancel();
+  XE.drag = { el, id, x0: x, y0: y };
   el.classList.add('xdrag');
 }
 function xEnd() {
@@ -764,7 +773,7 @@ S_.addEventListener('pointerdown', e => {
   XE.sy = e.clientY;
   if (XE.on) {
     e.preventDefault();
-    xStart(el, e.clientX, e.clientY);
+    xStart(el, e.clientX, e.clientY, e.pointerId);
     el.setPointerCapture?.(e.pointerId);
     return;
   }
@@ -773,7 +782,7 @@ S_.addEventListener('pointerdown', e => {
     XE.timer = 0;
     xEdit(true);
     navigator.vibrate?.(15);
-    xStart(el, XE.sx, XE.sy);
+    xStart(el, XE.sx, XE.sy, e.pointerId);
     XE.moved = true;
     try {
       el.setPointerCapture(e.pointerId);
