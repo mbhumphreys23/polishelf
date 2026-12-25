@@ -24,6 +24,7 @@ function navSave() {
               key: pk.key,
               set: pk.set,
               shade: pk.shade,
+              wb: WB,
               back: $('pkShadeBack').textContent.replace(/^← /, ''),
               y: top ? top.scrollTop : 0,
             }
@@ -60,6 +61,7 @@ async function navRestore() {
     const p = n.pk;
     if (!p || !p.stack?.length) return;
     const S0 = p.stack[0];
+    WB = p.wb || '';
     if (S0 === 'pkShade') {
       if (p.key && p.shade) openShade(p.key, p.shade, p.back || 'Back');
       return;
@@ -296,8 +298,8 @@ photosReady.then(() =>
     // a polish or shop screen on top hides everything under it, so that part waits until it closes
     if (!$('detail').hidden || !$('picker').hidden) DIRTY = true;
     else render();
+    if (all.length || WISH.length) navRestore();
     if (all.length) {
-      navRestore();
       fixPhotos();
       fixOwn().catch(e => console.log('own fix', e));
       fixSpecs().catch(e => console.log('spec fix', e));
