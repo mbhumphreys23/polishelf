@@ -112,7 +112,7 @@ img {
   object-fit: contain !important;
 }
 :is(#hero, #shHero) {
-  cursor: default;
+  cursor: zoom-in;
 }
 :is(#hero, #shHero) .hcap {
   opacity: 0 !important;
@@ -508,6 +508,28 @@ body.scr #ixRail {
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 30px 60px -30px rgba(36, 22, 64, 0.55);
+}
+#lbx .lbI .hstrip {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+#lbx .lbI :is(img, svg) {
+  box-shadow: none;
+}
+#lbx .lbI .hdots {
+  top: -20px;
+}
+#lbx.zm .lbI .hstrip {
+  overflow-x: hidden;
+}
+/* the photo uses the whole width of a phone */
+@media (max-width: 592px) {
+  #lbx {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #lbx .lbI :is(img, svg) {
+    border-radius: 0;
+  }
 }
 #lbx figcaption {
   text-align: center;
@@ -1044,7 +1066,7 @@ body.scr #ixRail {
   height: 86%;
   width: auto;
 }
-:is(#hero, #shHero) .hstrip {
+:is(#hero, #shHero, #lbxI) .hstrip {
   position: absolute;
   inset: 0;
   display: flex;
@@ -1055,10 +1077,10 @@ body.scr #ixRail {
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
 }
-:is(#hero, #shHero) .hstrip::-webkit-scrollbar {
+:is(#hero, #shHero, #lbxI) .hstrip::-webkit-scrollbar {
   display: none;
 }
-:is(#hero, #shHero) .hp {
+:is(#hero, #shHero, #lbxI) .hp {
   flex: 0 0 100%;
   height: 100%;
   display: grid;
@@ -1067,11 +1089,11 @@ body.scr #ixRail {
   scroll-snap-stop: always;
   overflow: hidden;
 }
-:is(#hero, #shHero) .hsw[hidden],
-:is(#hero, #shHero) .hdots[hidden] {
+:is(#hero, #shHero, #lbxI) .hsw[hidden],
+:is(#hero, #shHero, #lbxI) .hdots[hidden] {
   display: none;
 }
-:is(#hero, #shHero) .hsw {
+:is(#hero, #shHero, #lbxI) .hsw {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -1086,17 +1108,17 @@ body.scr #ixRail {
   -webkit-backdrop-filter: blur(6px);
   border-color: transparent;
 }
-:is(#hero, #shHero) .hsw.l {
+:is(#hero, #shHero, #lbxI) .hsw.l {
   left: 12px;
 }
-:is(#hero, #shHero) .hsw.r {
+:is(#hero, #shHero, #lbxI) .hsw.r {
   right: 12px;
 }
-:is(#hero, #shHero) .hsw:hover {
+:is(#hero, #shHero, #lbxI) .hsw:hover {
   border-color: var(--acc);
   color: var(--acc);
 }
-:is(#hero, #shHero) .hdots {
+:is(#hero, #shHero, #lbxI) .hdots {
   position: absolute;
   top: 14px;
   left: 50%;
@@ -1105,14 +1127,14 @@ body.scr #ixRail {
   gap: 6px;
   z-index: 2;
 }
-:is(#hero, #shHero) .hdots i {
+:is(#hero, #shHero, #lbxI) .hdots i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--card) 70%, transparent);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
-:is(#hero, #shHero) .hdots i.on {
+:is(#hero, #shHero, #lbxI) .hdots i.on {
   background: var(--acc);
 }
 .info {

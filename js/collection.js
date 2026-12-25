@@ -391,25 +391,101 @@ $('grid').addEventListener(
   },
   true,
 );
-// tap a photo: just that polish's main photo, big
-let lbxFrom = null;
+// tap a photo: it opens big, over everything
+// It is the same gallery as on the polish's page (galSet in detail.js), so it swipes and loops the same way.
+let lbxFrom = null,
+  lbxSrc = null, // the gallery on the page it was opened from, if any
+  lbxDir = 0; // a swipe to another polish is on its way: which side it comes from
+const lbxOn = () => !$('lbx').hidden;
+const lbxCap = p => `${esc(p.name)}<small>${esc(p.brand)}</small>`;
+const eager = sl => sl.map(x => x.replace(' loading="lazy"', ''));
+// from a list: the main photo comes first, the polish's other photos are a swipe away
 function lbxOpen(id, from) {
   const p = byId[id];
-  if (p) lbxShow(art(p, 'lbx').replace(' loading="lazy"', ''), `${esc(p.name)}<small>${esc(p.brand)}</small>`, from);
+  if (!p) return;
+  const r = shopNow(p);
+  lbxShow(id, heroPics(p, r || null), lbxCap(p), from);
+  if (r === undefined)
+    shopItem(p).then(() => {
+      const now = shopNow(p);
+      if (now && lbxOn() && $('lbxI')._id === id) galSet($('lbxI'), id, eager(heroPics(p, now)));
+    });
 }
-function lbxShow(pic, caption, from) {
+// from the gallery on a polish's page or a shop shade: opens on the photo that was showing there
+function lbxHero(el) {
+  if (!el._sl || el.classList.contains('busy')) return;
+  lbxShow(el._id, el._sl, lbxCap(heroOf(el)), el, galCur(el));
+  lbxSrc = el;
+}
+const heroOf = el => {
+  if (el === $('hero')) return byId[cur];
+  const x = pkItems().find(i => i.id === pk.shade);
+  return x.own || asPolish(x, catCache[pk.key].brand);
+};
+function lbxShow(id, sl, caption, from, at = 0) {
+  const I = $('lbxI');
   lbxFrom = from;
-  $('lbxI').innerHTML = pic;
-  $('lbxC').innerHTML = caption;
+  lbxSrc = null;
+  lbxDir = 0;
   $('lbx').hidden = false;
+  galSet(I, id, eager(sl));
+  if (at) galLoop(I, at);
+  $('lbxC').innerHTML = caption;
   hPush();
   setTimeout(() => $('lbxX').focus({ preventScroll: true }), 40);
 }
+// the page behind changed its photos: more arrived from the shop, or a swipe moved on to another polish
+function lbxSync(el) {
+  if (!lbxOn() || lbxSrc !== el) return;
+  const I = $('lbxI'),
+    moved = I._id !== el._id;
+  galSet(I, el._id, eager(el._sl));
+  if (!moved) return;
+  $('lbxC').innerHTML = lbxCap(heroOf(el));
+  I.getAnimations().forEach(a => a.cancel());
+  if (lbxDir && !reduce)
+    I.animate(
+      [
+        { opacity: 0, transform: `translateX(${lbxDir * 60}%)` },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 380, easing: EASE },
+    );
+  lbxDir = 0;
+}
+// a polish with one photo: a swipe opens the next polish, as it does on its page (c = what a swipe does there)
+function lbxStep(c, d, off) {
+  lbxDir = d;
+  if (!reduce)
+    $('lbxI').animate(
+      [
+        { opacity: 1, transform: `translateX(${off}px)` },
+        { opacity: 0, transform: `translateX(${-d * 60}%)` },
+      ],
+      { duration: 170, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' },
+    );
+  c.go(d, off);
+}
 function lbxClose(fromPop) {
-  if ($('lbx').hidden) return;
+  if (!lbxOn()) return;
+  const I = $('lbxI');
+  if (lbxSrc && lbxSrc._id === I._id && lbxSrc._sl.length > 1) galLoop(lbxSrc, galCur(I)); // the page shows the photo you ended on
   $('lbx').hidden = true;
-  $('lbxI').innerHTML = '';
+  I.getAnimations().forEach(a => a.cancel());
+  I.innerHTML = '';
+  I._sl = I._id = null;
+  lbxSrc = null;
+  // still zoomed in: put the page behind back to its normal size
+  if ($('lbx').classList.contains('zm')) {
+    const v = document.querySelector('meta[name=viewport]'),
+      c = v.content;
+    v.content = c + ',maximum-scale=1';
+    setTimeout(() => (v.content = c), 300);
+  }
   if (!fromPop) hPopped();
   lbxFrom?.focus?.({ preventScroll: true });
 }
+// zoomed in with two fingers: one finger moves around the photo instead of flipping to the next one
+const lbxZoom = () => $('lbx').classList.toggle('zm', (window.visualViewport?.scale || 1) > 1.02);
+window.visualViewport?.addEventListener('resize', lbxZoom);
 $('lbx').addEventListener('click', () => lbxClose());

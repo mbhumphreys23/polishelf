@@ -51,7 +51,15 @@ const dyPicBtn = (m, k, i) =>
     : '';
 function dyPic(b) {
   const m = manis().find(x => x.key === b.dataset.dymani);
-  if (m) lbxShow(dyImg(b.dataset.dypic, 'Mani'), `${esc(dyTitle(m))}<small>${esc(dyLong(m.date))}</small>`, b);
+  if (!m) return;
+  const ks = m.photos.filter(k => psrc(k));
+  lbxShow(
+    'mani|' + m.key,
+    ks.map(k => dyImg(k, 'Mani')),
+    `${esc(dyTitle(m))}<small>${esc(dyLong(m.date))}</small>`,
+    b,
+    Math.max(0, ks.indexOf(b.dataset.dypic)),
+  );
 }
 // on a polish's page: your own photos of manis with it
 function dyStrip(p) {
