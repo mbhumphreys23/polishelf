@@ -1245,6 +1245,8 @@ body.scr #ixRail {
   cursor: default;
 }
 .buys {
+  flex: 1 0 100%; /* own line, with the palette always below */
+  margin-top: 10px;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
