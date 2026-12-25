@@ -1030,6 +1030,13 @@ body.scr #ixRail {
   border-color: color-mix(in srgb, var(--bg) 40%, transparent);
   min-height: 38px;
 }
+#toast {
+  width: max-content;
+}
+#toast button {
+  flex: none;
+  white-space: nowrap;
+}
 #toast button[hidden] {
   display: none;
 }
@@ -5544,4 +5551,624 @@ body.scr #vbar {
 }
 #scBtns[hidden] {
   display: none;
+}
+
+/* mani diary: photos, notes, the add / edit sheet */
+.dyacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 18px;
+}
+.dhero.own {
+  height: 260px;
+}
+.dhero.own img {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.dhero.own .t {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  padding: 56px 22px 18px;
+  background: linear-gradient(transparent, rgba(20, 10, 40, 0.78));
+}
+.cal button.d {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+}
+.mcard {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  transition: box-shadow 0.4s var(--ease);
+}
+.mcard.hit {
+  box-shadow: 0 0 0 3px var(--acc);
+}
+.mpics {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  border-radius: 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.mpics button,
+.wpics button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--well);
+  box-shadow: none;
+  scroll-snap-align: start;
+}
+.mpics button {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+}
+.mpics.many button {
+  width: 72%;
+  aspect-ratio: 1;
+}
+.mpics img,
+.wpics img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mch h4 {
+  margin: 0;
+  font:
+    800 18px/1.2 var(--fb),
+    system-ui,
+    sans-serif;
+}
+.mch button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.mnote {
+  margin: 8px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.mth {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--well);
+}
+.mth img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mth svg {
+  width: auto;
+  height: 40px;
+}
+.mpol {
+  margin-top: 10px;
+}
+.mpol button,
+#dyR button,
+.strow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: start;
+}
+.mpol b,
+#dyR b,
+.std b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.mpol small,
+#dyR small,
+.std small {
+  color: var(--soft);
+  font-size: 13px;
+}
+#dy {
+  width: min(520px, calc(100vw - 20px));
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: 22px 18px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 28px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+#dy::backdrop {
+  background: rgba(22, 12, 44, 0.58);
+}
+#dy h2 {
+  margin: 0 0 16px;
+  font-size: 27px;
+  outline: none;
+}
+.dyph {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dyph span {
+  position: relative;
+  aspect-ratio: 1;
+}
+.dyph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.dyph span button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: rgba(22, 12, 44, 0.72);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+#dyAdd {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px dashed color-mix(in srgb, var(--acc) 55%, var(--line));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--acc) 7%, var(--card));
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+#dyAdd:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 124px;
+}
+#dyAdd svg {
+  width: 30px;
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.dyl {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#dy input,
+#dy textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--well);
+  color: var(--ink);
+  font:
+    500 16px/1.4 var(--fb),
+    system-ui,
+    sans-serif;
+}
+#dy textarea {
+  resize: vertical;
+}
+#dy textarea:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+#dyPs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#dyPs:empty {
+  display: none;
+}
+.dychip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-left: 5px;
+  border-radius: 999px;
+  background: var(--well);
+  font-size: 15px;
+}
+.dychip .mth {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.dychip .mth svg {
+  height: 30px;
+}
+.dychip button {
+  width: 40px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--soft);
+  font-size: 18px;
+}
+#dyR {
+  max-height: 248px;
+  overflow-y: auto;
+  font-weight: 400;
+}
+#dyR p {
+  margin: 8px 4px;
+  color: var(--soft);
+}
+#dyR em {
+  margin-left: auto;
+  padding-right: 10px;
+  color: var(--acc);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+}
+#dyE {
+  margin: 14px 0 0;
+  color: var(--acc);
+  font-weight: 700;
+}
+.dyfoot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  margin: 18px -18px 0;
+  padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+.dyfoot span {
+  flex: 1;
+}
+/* a polish's page: how often it was used, and your manis with it */
+.wtop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.wtop p {
+  margin: 0;
+}
+.wct {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  min-width: 62px;
+  padding: 9px 10px 8px;
+  border-radius: 18px;
+  background: var(--well);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wct b {
+  color: var(--ink);
+  font:
+    400 28px/1 var(--fh),
+    Georgia,
+    serif;
+}
+.wpics {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wpics button {
+  width: 104px;
+  height: 104px;
+  border-radius: 16px;
+}
+.wmani {
+  margin-top: 12px;
+  font-weight: 700;
+}
+.dates button.dl {
+  width: auto;
+  color: var(--ink);
+  font-weight: 600;
+}
+.dates span:has(.dl) {
+  gap: 0;
+}
+
+/* stats */
+.stc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 14px;
+}
+.stc button {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.stc button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.sthero,
+.stbox,
+.stfacts,
+.sts,
+.stnone {
+  max-width: 640px;
+  margin-bottom: 14px;
+}
+.sthero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.sthero .stb {
+  flex: none;
+  width: 84px;
+}
+.sthero .big {
+  display: block;
+  white-space: nowrap;
+  font:
+    400 clamp(36px, 13vw, 52px)/1 var(--fh),
+    Georgia,
+    serif;
+}
+.sthero .big small {
+  font-size: 24px;
+  white-space: nowrap;
+}
+.sthero p {
+  margin-top: 8px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+.sts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+}
+.stt {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.stt b {
+  display: block;
+  font:
+    400 28px/1 var(--fh),
+    Georgia,
+    serif;
+}
+.stt span {
+  display: block;
+  margin-top: 5px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.25;
+}
+.stbox,
+.stnone {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+.stnone p {
+  margin-bottom: 12px;
+}
+.stbox h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+.stp {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.stu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 8px 0;
+}
+.stl {
+  overflow-wrap: anywhere;
+}
+.stl i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.4);
+}
+.stl small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.stn {
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.stn b {
+  color: var(--ink);
+  font-size: 16px;
+}
+.stm {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--well);
+}
+.stm i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--acc);
+}
+.stk {
+  flex: none;
+  width: 22px;
+  color: var(--soft);
+  font:
+    400 20px/1 var(--fh),
+    Georgia,
+    serif;
+  text-align: center;
+}
+.std {
+  flex: 1;
+  min-width: 0;
+}
+.stch {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+  text-align: center;
+}
+.stch b {
+  display: block;
+  height: 18px;
+  font-size: 13px;
+}
+.stch span {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 110px;
+  border-bottom: 1px solid var(--line);
+}
+.stch i {
+  width: min(100%, 22px);
+  border-radius: 4px 4px 0 0;
+  background: var(--acc);
+}
+.stch small {
+  color: var(--soft);
+  font-size: 12px;
+}
+.stdots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stdots i {
+  width: 20px;
+  height: 36px;
+  border-radius: 10px 10px 8px 8px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 60%, var(--line));
+}
+.stdots i.on {
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35);
+}
+.stfacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.stf {
+  display: block;
+  min-height: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: start;
+  font-weight: 400;
+}
+.stf small,
+.stf span {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.stf b {
+  display: block;
+  margin: 4px 0;
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }

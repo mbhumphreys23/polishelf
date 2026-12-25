@@ -57,6 +57,8 @@ function list() {
   if (so === 'color') l.sort((a, b) => cmp(colorKey(a), colorKey(b)));
   if (so === 'az') l.sort((a, b) => a.name.localeCompare(b.name));
   if (so === 'brand') l.sort((a, b) => bi(a.brand) - bi(b.brand) || a.name.localeCompare(b.name));
+  if (so === 'worn')
+    l.sort((a, b) => worn(b).length - worn(a).length || (worn(b)[0] || '').localeCompare(worn(a)[0] || '') || a.name.localeCompare(b.name));
   if (so === 'queue') l.sort((a, b) => (a.queue || 0) - (b.queue || 0));
   if (so === 'used') l.sort((a, b) => (worn(b)[0] || '').localeCompare(worn(a)[0] || ''));
   if (so === 'new') l.sort((a, b) => (b.added || 0) - (a.added || 0) || (b.order ?? 0) - (a.order ?? 0));
@@ -306,7 +308,8 @@ function listDraw() {
     }
     const c = pcol(p),
       f = FINL[fins(p)[0]] || fins(p)[0] || '',
-      sub = S.view === 'used' && worn(p)[0] ? 'Used ' + fmtD(worn(p)[0]) : f;
+      n = worn(p).length,
+      sub = S.view === 'used' && n ? `Used ${times(n)}, last ${fmtD(worn(p)[0])}` : f + (n ? ` · Used ${times(n)}` : '');
     h += `<div class="lr" data-id="${esc(p.id)}"><button class="lt" type="button" aria-label="See the photo of ${esc(p.name)}">${art(p, 'ix' + i, 1)}</button><div class="lx"><button class="ln" type="button">${esc(p.name)}${(p.qty || 1) > 1 ? ` <em>×${p.qty | 0}</em>` : ''}</button><div class="lb">${p.fav ? '<span class="fv" aria-label="Favorite">♥</span> ' : ''}${esc(p.brand)}${sub ? ' · ' + esc(sub) : ''}</div></div><span class="ls" style="background:${c}" aria-hidden="true"></span></div>`;
   });
   setHTML(g, h);
@@ -391,10 +394,12 @@ $('grid').addEventListener(
 let lbxFrom = null;
 function lbxOpen(id, from) {
   const p = byId[id];
-  if (!p) return;
+  if (p) lbxShow(art(p, 'lbx').replace(' loading="lazy"', ''), `${esc(p.name)}<small>${esc(p.brand)}</small>`, from);
+}
+function lbxShow(pic, caption, from) {
   lbxFrom = from;
-  $('lbxI').innerHTML = art(p, 'lbx').replace(' loading="lazy"', '');
-  $('lbxC').innerHTML = `${esc(p.name)}<small>${esc(p.brand)}</small>`;
+  $('lbxI').innerHTML = pic;
+  $('lbxC').innerHTML = caption;
   $('lbx').hidden = false;
   hPush();
   setTimeout(() => $('lbxX').focus({ preventScroll: true }), 40);

@@ -207,7 +207,7 @@ async function fixSpecs() {
   let n = 0;
   for (const [id, p0] of Object.entries(docs)) {
     const p = p0 && { ...p0 };
-    if (!p || !p.name || p.combo || p.design || p.hand) continue;
+    if (!p || !p.name || p.combo || p.design || p.hand || p.mani) continue;
     const x = matchShop(p, cats);
     if (!x || x.s) continue;
     const want = {};
@@ -287,7 +287,7 @@ photosReady.then(() =>
     const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p && p.name);
     DOCS = docs;
     WISH = docs.filter(p => p.wish);
-    all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand);
+    all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand && !p.mani);
     byId = Object.fromEntries(all.map(p => [p.id, p]));
     brandOrder = [...new Set([...all].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).map(p => p.brand))];
     alertsOld = true;
@@ -337,6 +337,7 @@ let newer = false,
 const midway = () =>
   tourOn() ||
   impOn() ||
+  dyOn() ||
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||

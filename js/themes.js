@@ -550,22 +550,6 @@ $('scr').onclick = e => {
     toast('Back to the original colors.');
     return;
   }
-  const mm = e.target.closest('[data-m]');
-  if (mm) {
-    let [Y, M] = DM;
-    M += +mm.dataset.m;
-    if (M < 0) {
-      M = 11;
-      Y--;
-    }
-    if (M > 11) {
-      M = 0;
-      Y++;
-    }
-    DM = [Y, M];
-    drawDiary();
-    return;
-  }
   const b = e.target.closest('.bnd');
   if (b) {
     savePos();
