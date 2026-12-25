@@ -4777,8 +4777,40 @@ body.scr #vbar {
   font-size: 17px;
   line-height: 1;
 }
-.dsw .slot {
+.dsw .cx::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.dsw .slot:not(:last-child) {
   padding-right: 44px;
+}
+/* the lab's slots are narrow on a phone: the × sits beside the label, so the name keeps the full width and can wrap */
+.lslots .dsw .cx {
+  top: 6px;
+  right: 6px;
+  transform: none;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+}
+.lslots .dsw .cx::after {
+  inset: -9px;
+}
+.lslots .dsw .slot:not(:last-child) {
+  padding-right: 12px;
+}
+.lslots .slot:not(:last-child) small {
+  line-height: 24px;
+}
+.lslots .slot:not(:last-child) b {
+  white-space: normal;
+  line-height: 1.2;
+}
+.lslots .slot em {
+  display: block;
+  line-height: 1.3;
+  margin-top: 2px;
 }
 .dzb {
   display: flex;
