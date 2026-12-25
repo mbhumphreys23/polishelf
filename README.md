@@ -19,7 +19,7 @@ A nail polish collection app you can install on your phone from GitHub Pages.
   - `collection.js`: the list. `home.js`: the home page. `explore.js`: Explore and its screens. `diary.js`: the mani diary, its photos and notes. `stats.js`: Stats. `themes.js`: settings and themes
   - `nailphotos.js`: where the nail is in each polish's swatch photo. `realnail.js`: cuts that nail out for the layering lab and Try it on, lifts toppers off their photo, and draws a nail when there is no photo
   - `nails.js`: painted nails, drawn one at a time so the screen never freezes. `studio.js`: layering lab and designs
-  - `detail.js`: one polish. `shop.js`: Add, shop shades, wishlist. `scan.js`: the barcode scanner (`js/vendor/` holds the reader for phones without one: barcode-detector 3.2.6 and zxing-wasm 3.1.9, both MIT). `form.js`: the edit form. `colorcheck.js`: Check color
+  - `detail.js`: one polish. `places.js`: where each bottle is kept (`loc` and `spot` on a polish). `shop.js`: Add, shop shades, wishlist. `scan.js`: the barcode scanner (`js/vendor/` holds the reader for phones without one: barcode-detector 3.2.6 and zxing-wasm 3.1.9, both MIT). `form.js`: the edit form. `colorcheck.js`: Check color
   - `guide.js`: the intro tour and the About screen. When a feature changes, update its words here
   - `achieve.js`: the secret achievements, what they unlock, and the app icons (each has its own `manifest-<icon>.webmanifest`; keep them like the main one except for `icons`)
   - `start.js`: starts the app and looks after updates. `tryon.js`: Try it on, loaded when first opened

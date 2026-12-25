@@ -506,6 +506,7 @@ function fillDetail(p) {
       .join(
         '',
       )}${(p.qty || 1) > 1 ? `<span>${p.qty | 0} bottles</span>` : ''}${r?.x.cv && !r.x.s ? `<span class="cv">${esc(r.x.cv)}</span>` : ''}</div>
+${locHTML(p)}
 ${reviewHTML(p)}
 <div class="acts"><button id="aFav" class="${p.fav ? 'on' : ''}" aria-pressed="${!!p.fav}">${p.fav ? '♥ Favorite' : '♡ Favorite'}</button><button id="aQueue" class="${p.queue ? 'on' : ''}" aria-pressed="${!!p.queue}">${p.queue ? '✓ Up next' : '+ Up next'}</button>${fins(p).includes('base') ? '' : '<button id="aTry">Try it on</button>'}<button id="aEdit">Edit</button><button id="aPhoto">Change photo</button></div>
 ${!hasPic(p) ? `<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand + ' ' + p.name + ' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>` : ''}
