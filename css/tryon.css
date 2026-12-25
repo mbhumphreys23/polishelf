@@ -14,7 +14,8 @@
 #tryon .ty-tf button:disabled{opacity:.45}
 #tryon .ty-tcap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:14px;padding:7px 12px;font-size:14px;font-weight:600;line-height:1.3;pointer-events:none}
 #tryon .ty-tp{flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
-#tryon .ty-tp.paint{height:min(44%,390px)}
+/* tall enough for two full rows of polishes, while the photo keeps at least 180px */
+#tryon .ty-tp.paint{height:max(min(44%,390px),calc(338px + env(safe-area-inset-bottom)));max-height:calc(100% - 180px)}
 #tryon .ty-tr{flex:none;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
 #tryon .ty-tr::-webkit-scrollbar{display:none}
 #tryon .ty-tr button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--well);font-size:14px;font-weight:700}
@@ -23,6 +24,10 @@
 #tryon :is(.ty-tr,.ty-tg) button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #tryon .ty-shp button{flex-direction:column;gap:2px;border-radius:14px;padding:7px 10px 6px;min-width:62px;font-size:12px}
 #tryon .ty-shp svg{width:24px;height:33px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#tryon #tyWho{gap:6px}#tryon #tyWho button{padding:0 11px}
+#tryon .ty-fam button[data-find]{background:var(--well);box-shadow:none;min-width:42px;width:42px;min-height:42px}#tryon .ty-fam svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#tryon .ty-q{overflow:visible}#tryon .ty-q input{animation:tyGrow .22s var(--ease,ease) both;transform-origin:left}#tryon .ty-q input::-webkit-search-cancel-button{display:none}#tryon .ty-q button{font-size:20px;padding:0}
+@keyframes tyGrow{from{transform:scaleX(.15);opacity:.4}}@media(prefers-reduced-motion:reduce){#tryon .ty-q input{animation:none}}
 #tryon .ty-fam button{min-width:34px;min-height:34px;width:34px;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 #tryon .ty-fam button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 #tryon .ty-tp input{flex:1;min-width:0;box-sizing:border-box;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
@@ -34,6 +39,7 @@
 #tryon .ty-tg small{font-size:12px;font-weight:600;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
 #tryon .ty-tg p{grid-column:1/-1;color:var(--soft);font-size:14px;margin:6px 4px}
 #tryon .ty-th0{color:var(--soft);font-size:14px;line-height:1.35;margin:0}
+#tryon #tyHint{min-height:2.7em}
 #tryon .ty-tl{flex:1;overflow-y:auto;padding:8px 18px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:640px;box-sizing:border-box;margin:0 auto}
 #tryon .ty-tl>p{color:var(--soft);font-size:15px;line-height:1.45;margin:4px 0 16px}
 #tryon .ty-tl ul{margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.6}
@@ -42,12 +48,16 @@
 #tryon .ty-hc .go{all:unset;cursor:pointer;flex:none;width:92px;height:92px;border-radius:16px;background:var(--well);overflow:hidden}
 #tryon .ty-hc .go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #tryon .ty-hc img{width:100%;height:100%;object-fit:contain;display:block}
+#tryon .ty-hc .go{display:grid;place-items:center}#tryon .ty-th{position:relative;display:block;overflow:hidden}#tryon .ty-hc .ty-th img{position:absolute;max-width:none;object-fit:fill}
 #tryon .ty-hc .ty-hd{flex:1;min-width:0;display:grid;gap:8px}
 #tryon .ty-hc input{width:100%;box-sizing:border-box;min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:700}
-#tryon .ty-hc .ty-hb{display:flex;gap:8px;flex-wrap:wrap}#tryon .ty-hc .ty-hb button{min-height:40px;padding:0 14px}
-@media(min-width:900px){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:390px;height:auto;border-top:0;border-left:1px solid var(--line)}#tryon .fit .ty-tr{flex-wrap:wrap}}
-@media(max-height:560px) and (orientation:landscape){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:46%;height:auto;overflow-y:auto;border-top:0;border-left:1px solid var(--line)}}
+#tryon .ty-hc .ty-hb{display:flex;gap:8px;flex-wrap:wrap}#tryon .ty-hc .ty-hb button{min-height:40px;padding:0 13px}#tryon .ty-hc .ty-hb{gap:6px}
+@media(min-width:900px){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:390px;height:auto;max-height:none;border-top:0;border-left:1px solid var(--line)}#tryon .fit .ty-tr{flex-wrap:wrap}}
+@media(max-height:560px) and (orientation:landscape){#tryon .ty-tw{flex-direction:row}#tryon .ty-tp,#tryon .ty-tp.paint{width:46%;height:auto;max-height:none;overflow-y:auto;border-top:0;border-left:1px solid var(--line)}}
 #tryon .ty-add{display:grid;gap:10px}
+/* a short photo area: the paint button moves beside the round buttons, the names go to the top */
+#tryon .ty-ts{container-type:size}
+@container (max-height:290px){#tryon .ty-src{right:64px!important}#tryon .ty-tcap{bottom:auto!important;top:10px;max-width:calc(100% - 80px)!important}}
 /* pick the paint from a photo */
 #tryon .ty-src{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 15px 0 11px;display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
 #tryon .ty-src:not([hidden])~.ty-tcap{max-width:calc(100% - 222px)}
@@ -65,3 +75,14 @@
 #tryon .ty-pkf button{min-height:46px;padding:0 16px}
 #tryon .ty-pkf button:not(.pri){background:var(--card);border:1px solid var(--line);color:var(--ink)}
 @media(max-height:560px) and (orientation:landscape){#tryon .ty-pk{max-width:none}#tryon .ty-pkt{display:none}}
+/* crop a hand photo */
+#tryon #tyCrB{cursor:move}
+#tryon #tyCrB img{inset:auto;max-width:none;object-fit:fill}
+#tryon .ty-crf{position:absolute;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 2000px rgba(20,8,30,.6);pointer-events:none}
+#tryon .ty-crf::before{content:"";position:absolute;inset:33.33% 0;border:solid rgba(255,255,255,.45);border-width:1px 0}
+#tryon .ty-crf::after{content:"";position:absolute;inset:0 33.33%;border:solid rgba(255,255,255,.45);border-width:0 1px}
+#tryon .ty-crf i{position:absolute;width:24px;height:24px;border:solid #ff4f9a;border-width:5px 0 0 5px;border-radius:6px 0 0;left:-5px;top:-5px}
+#tryon .ty-crf i:nth-child(2){left:auto;right:-5px;transform:rotate(90deg)}
+#tryon .ty-crf i:nth-child(3){left:auto;top:auto;right:-5px;bottom:-5px;transform:rotate(180deg)}
+#tryon .ty-crf i:nth-child(4){top:auto;bottom:-5px;transform:rotate(270deg)}
+#tryon #tyCrU{margin-left:auto}

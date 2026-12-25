@@ -1,6 +1,7 @@
 // Varnish Vault: try polishes on a photo of your own hand.
 // Loaded the first time it is opened. index.html passes in the few helpers it needs, so nothing here reaches into the rest of the app.
 // A hand is saved with the collection as {hand:true, name, photo:'idb:…', w, h, nails:[…], added}.
+// h.c = [x,y,w,h,W,H] is the part of the stored photo to use (W x H is the whole photo); w, h and the nails count from that part. h.out holds nails left outside it.
 // A nail is {x,y (middle, in photo pixels), r (turn), w, l, p (10 outline points in a -.5….5 box, tip at the top), k (how round each point is), s (shape), b (polish id), t (topper id)}.
 window.initTryOn=A=>{
 const{$,esc,IDB,PH,toast,seed,fins,art,pcol,fams,FAM,isTopper,bestToppers,polishTones,polishFlecks,rgba,lookOf,nailPix,pixReady,realCard,sheerCard,cutCard,loadImg,shrink,hPush,hPopped}=A;
@@ -37,14 +38,16 @@ const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 box.innerHTML=`<div class="ty-tt"><button id="tyBack">← Back</button><h2 id="tyT"></h2><button id="tyHands">Hands</button><button id="tyDone" class="pri">Done</button></div>
 <div class="ty-tl" id="tyList"></div>
 <div class="ty-tw" id="tyEd"><div class="ty-ts"><canvas id="tyC" tabindex="0" role="img"></canvas>
-  <div class="ty-tf"><button id="tyUndo" aria-label="Undo">${ico('<path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>')}</button><button id="tyFull" aria-label="Show the whole photo">${ico('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button><button id="tyBare" aria-label="Hold to see your bare nails">${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button><button id="tySave" aria-label="Save this picture">${ico('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}</button></div>
+  <div class="ty-tf"><button id="tyUndo" aria-label="Undo">${ico('<path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/>')}</button><button id="tyFull" aria-label="Show the whole photo">${ico('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button><button id="tyCut" aria-label="Crop the photo">${ico('<path d="M7 2v15h15M2 7h15v15"/>')}</button><button id="tyBare" aria-label="Hold to see your bare nails">${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button><button id="tySave" aria-label="Save this picture">${ico('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}</button></div>
   <button class="ty-src" id="tySrc" hidden>${ico('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>')}<span></span></button>
   <div class="ty-tcap" id="tyCap" aria-live="polite"></div></div>
   <div class="ty-tp fit" id="tyFit"><p class="ty-th0" id="tyHint"></p><div class="ty-tr" id="tyNails"></div><div class="ty-tr ty-shp" id="tyShp"></div><div class="ty-tr" id="tyTools"></div></div>
-  <div class="ty-tp paint" id="tyPaint"><div class="ty-tr" id="tyWho"></div><div class="ty-tr" style="overflow:visible"><input type="search" id="tyQ" placeholder="Search your polishes" aria-label="Search your polishes"></div><div class="ty-tr ty-fam" id="tyFam"></div><div class="ty-tg" id="tyG"></div></div></div>
+  <div class="ty-tp paint" id="tyPaint"><div class="ty-tr" id="tyWho"></div><div class="ty-tr ty-fam" id="tyFam"></div><div class="ty-tr ty-q" id="tyQR" hidden><input type="search" id="tyQ" enterkeyhint="search" placeholder="Search your polishes" aria-label="Search your polishes"><button id="tyQX" aria-label="Close search">×</button></div><div class="ty-tg" id="tyG"></div></div></div>
 <div class="ty-pk" id="tyPick" hidden><p class="ty-th0" id="tyPkH"></p><div class="ty-pkb" id="tyPkB" tabindex="0" role="application" aria-label="Photo. Arrow keys move the circle."><img id="tyPkI" alt=""><span class="cpDot" id="tyPkD" hidden></span></div>
   <div class="ty-tr ty-pkt" id="tyPkT"></div><label class="cpSize">Circle size<input type="range" id="tyPkZ" min="1.5" max="20" step=".25" value="5" disabled></label>
   <div class="ty-pkf"><canvas id="tyPkN" width="120" height="156" aria-hidden="true"></canvas><button id="tyPkR">Usual paint</button><button class="pri" id="tyPkU" disabled>Use as paint</button></div></div>
+<div class="ty-pk" id="tyCrop" hidden><p class="ty-th0">Drag the corners or edges to choose the part of the photo to keep. Drag inside to move it.</p><div class="ty-pkb" id="tyCrB" tabindex="0" role="application" aria-label="Photo. Arrow keys move the frame, Shift and arrow keys resize it."><img id="tyCrI" alt=""><div class="ty-crf" id="tyCrF"><i></i><i></i><i></i><i></i></div></div>
+  <div class="ty-pkf"><button id="tyCrR">Whole photo</button><button class="pri" id="tyCrU"></button></div></div>
 <input type="file" id="tyFile" accept="image/*" hidden><input type="file" id="tyCam" accept="image/*" capture="environment" hidden>`;
 document.body.append(box);
 const cv=$('tyC'),cx=cv.getContext('2d');
@@ -52,7 +55,7 @@ const cv=$('tyC'),cx=cv.getContext('2d');
 // ---------- state ----------
 let stack=[],hand=null,im=null,comp=null,sel=0,picked=new Set(),layer='b',adding=false,edge=false,q='',fam='all',undo=[],view={s:1,x:0,y:0},bare=false,pend=null,back=null,loadN=0;
 const top=()=>stack[stack.length-1],nails=()=>hand?.nails||[],P=id=>A.byId()[id]||null;
-const hands=()=>A.docs().filter(d=>d.hand).sort((a,b)=>(b.used||b.added||0)-(a.used||a.added||0));
+const hands=()=>A.docs().filter(d=>d.hand).map(d=>d.id===hand?.id?{...d,c:hand.c}:d).sort((a,b)=>(b.used||b.added||0)-(a.used||a.added||0));
 let saveT=0;
 function save(now){clearTimeout(saveT);saveT=0;if(!hand)return;const go=()=>{saveT=0;const{id,...d}=hand;return A.db().doc('polishes/'+id).set(JSON.parse(JSON.stringify(d))).catch(e=>toast('Could not save your hand: '+(e?.message||e)))};if(now)go();else saveT=setTimeout(go,500)}
 const flush=()=>{if(saveT)save(true)};
@@ -209,30 +212,39 @@ function compose(){if(!im||!hand)return;comp??=document.createElement('canvas');
 let raf=0;const paint=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
 const size=()=>[cv.clientWidth,cv.clientHeight];
 const scr=(x,y,v=view)=>[x*v.s+v.x,y*v.s+v.y],unscr=(x,y,v=view)=>[(x-v.x)/v.s,(y-v.y)/v.s];
-function whole(){const[W,H]=size(),s=Math.min(W/hand.w,H/hand.h),w=hand.w*s,m=(W-w)/2;return{s,x:Math.min(m,Math.max(0,W-60-w)),  // leaves room for the buttons on the right
+function whole(){const[W,H]=size(),s=Math.min((top()==='fit'?W-60:W)/hand.w,H/hand.h),w=hand.w*s,m=(W-w)/2;return{s,x:Math.min(m,Math.max(0,W-60-w)),  // leaves room for the buttons on the right
     y:(H-hand.h*s)/2}}
 function hold(v){const[W,H]=size(),f=whole().s;v.s=clamp(v.s,f*.9,Math.max(f*14,6));const m=60;v.x=clamp(v.x,m-hand.w*v.s,W-m);v.y=clamp(v.y,m-hand.h*v.s,H-m);return v}
 let anim=0;function glide(to){cancelAnimationFrame(anim);const a={...view},t0=performance.now(),D=reduce?1:320;const f=t=>{const k=clamp((t-t0)/D,0,1),e=1-Math.pow(1-k,3);view={s:lerp(a.s,to.s,e),x:lerp(a.x,to.x,e),y:lerp(a.y,to.y,e)};paint();if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
-function zoomTo(n){const[W,H]=size(),s=Math.min(H*.5/n.l,W*.42/n.w,Math.max(whole().s*9,4));glide(hold({s,x:W/2-n.x*s,y:H/2-n.y*s}))}
-const HOFF=24;
-// the four grips sit just outside the nail so a finger doesn't cover the edge it moves
-function grips(n){const o=HOFF/view.s;if(edge)return n.p.map(([u,v],i)=>({k:'p'+i,a:toPhoto(n,u*n.w,v*n.l)}));
-  return[{k:'tip',a:toPhoto(n,0,-n.l/2-o),d:n.r},{k:'cut',a:toPhoto(n,0,n.l/2+o),d:n.r},{k:'right',a:toPhoto(n,n.w/2+o,0),d:n.r+Math.PI/2},{k:'left',a:toPhoto(n,-n.w/2-o,0),d:n.r+Math.PI/2}]}
+let near=false;  // zoomed in on one nail, or looking at the whole photo
+const wide=()=>{near=false;glide(whole())};
+function zoomTo(n){near=true;const[W,H]=size(),s=Math.min(H*.5/n.l,W*.42/n.w,Math.max(whole().s*9,4));glide(hold({s,x:W/2-n.x*s,y:H/2-n.y*s}))}
+const HOFF=24,KOFF=38;
+// one grip for each edge, just outside the nail so a finger doesn't cover the edge it moves, and a round knob further out that turns the whole nail
+const SIDES=[['tip',0,-1],['cut',0,1],['right',1,0],['left',-1,0]];
+function grips(n){const o=HOFF/view.s,out=(x,y,d)=>toPhoto(n,x*(n.w/2+d),y*(n.l/2+d));
+  return[...(edge?n.p.map(([u,v],i)=>({k:'p'+i,a:toPhoto(n,u*n.w,v*n.l)})):SIDES.map(([k,x,y])=>({k,a:out(x,y,o),d:n.r+(x?Math.PI/2:0)}))),knob(n,out)]}
+// the knob goes past the tip, or past another edge when that spot is off the screen or under the round buttons; it keeps its side while it is dragged
+function knob(n,out){const o=(HOFF+KOFF)/view.s,[W,H]=size(),free=([,x,y])=>{const[a,b]=scr(...out(x,y,o));return a>18&&b>18&&a<W-18&&b<H-18&&!(a>W-72&&b<222)};
+  const q=G?.k==='turn'?G.side:SIDES.find(free)||SIDES[0];return{k:'turn',side:q,a:out(q[1],q[2],o),from:out(q[1],q[2],0)}}
 function scene(x,v,loupe){const fit=top()==='fit';x.save();x.translate(v.x,v.y);x.scale(v.s,v.s);x.imageSmoothingQuality='high';x.drawImage(fit||bare||!comp?im:comp,0,0,hand.w,hand.h);
   if(fit)nails().forEach((n,i)=>{const on=i===sel&&!adding,p=nailPath(n);if(on){x.fillStyle='rgba(255,60,140,.16)';x.fill(p)}x.lineWidth=(on?4:3)/v.s;x.strokeStyle='rgba(20,8,30,.55)';x.stroke(p);x.lineWidth=(on?2.2:1.6)/v.s;x.strokeStyle=on?'#ff4f9a':'#fff';x.stroke(p)});
   else if(!bare&&picked.size&&!loupe)picked.forEach(i=>{const n=nails()[i];if(!n)return;const p=nailPath(n);x.setLineDash([6/v.s,5/v.s]);x.lineWidth=3.5/v.s;x.strokeStyle='rgba(20,8,30,.5)';x.stroke(p);x.lineWidth=2/v.s;x.strokeStyle='#fff';x.stroke(p);x.setLineDash([])});
   x.restore();if(!fit)return;
-  if(G?.k==='new'&&G.b){const a=scr(...G.a,v),b=scr(...G.b,v);x.lineCap='round';for(const[w,c]of[[5,'rgba(20,8,30,.5)'],[2.5,'#fff']]){x.lineWidth=w;x.strokeStyle=c;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}}
-  const n=nails()[sel];if(!n||adding||G?.k==='new')return;
-  for(const g of grips(n)){const[a,b]=scr(...g.a,v),r=edge?(loupe?5:8):12;x.beginPath();x.arc(a,b,r,0,TAU);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=5;x.fill();x.shadowBlur=0;x.lineWidth=2.5;x.strokeStyle=G?.k===g.k?'#dc1f5b':'#ff4f9a';x.stroke();
-    if(!edge){x.save();x.translate(a,b);x.rotate(g.d);x.beginPath();x.moveTo(-3,-2.5);x.lineTo(0,-6);x.lineTo(3,-2.5);x.moveTo(-3,2.5);x.lineTo(0,6);x.lineTo(3,2.5);x.lineWidth=2;x.strokeStyle='#241640';x.stroke();x.restore()}}}
+  const n=nails()[sel];if(!n||adding)return;const L=grips(n),kn=L[L.length-1],f=scr(...kn.from,v),t=scr(...kn.a,v);
+  for(const[w,c]of[[4,'rgba(20,8,30,.5)'],[2,'#fff']]){x.lineWidth=w;x.strokeStyle=c;x.beginPath();x.moveTo(...f);x.lineTo(...t);x.stroke()}
+  for(const g of L){const[a,b]=scr(...g.a,v),turn=g.k==='turn',r=turn?14:edge?(loupe?5:8):12;x.beginPath();x.arc(a,b,r,0,TAU);x.fillStyle=turn?(G?.k==='turn'?'#dc1f5b':'#241640'):'#fff';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=5;x.fill();x.shadowBlur=0;x.lineWidth=turn?2:2.5;x.strokeStyle=turn?'#fff':G?.k===g.k?'#dc1f5b':'#ff4f9a';x.stroke();
+    x.lineWidth=2;x.save();x.translate(a,b);
+    if(turn){x.beginPath();x.arc(0,0,6,-.5,4.2);x.moveTo(1.6,-4.6);x.lineTo(6.2,-3);x.lineTo(7,-7.6);x.stroke()}
+    else if(!edge){x.rotate(g.d);x.beginPath();x.moveTo(-3,-2.5);x.lineTo(0,-6);x.lineTo(3,-2.5);x.moveTo(-3,2.5);x.lineTo(0,6);x.lineTo(3,2.5);x.strokeStyle='#241640';x.stroke()}
+    x.restore()}}
 function draw(){if(box.hidden||!im||!hand||!cv.clientWidth)return;const[W,H]=size(),k=Math.min(3,Math.max(1,devicePixelRatio||1)),w=Math.round(W*k),h=Math.round(H*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,W,H);scene(cx,view);
   // while a finger is down, a magnifier shows what is under it
   if(G?.touch&&G.moved&&G.at&&G.k!=='pan'){const R=58,near=G.sx<R*2+40&&G.sy<R*2+50,X=near?W-R-66:R+10,Y=R+10,z=view.s*1.8,v={s:z,x:X-G.at[0]*z,y:Y-G.at[1]*z};
     cx.save();cx.beginPath();cx.arc(X,Y,R,0,TAU);cx.fillStyle='#fff';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=14;cx.fill();cx.shadowBlur=0;cx.clip();scene(cx,v,true);cx.restore();cx.beginPath();cx.arc(X,Y,R,0,TAU);cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();
     cx.beginPath();cx.moveTo(X-6,Y);cx.lineTo(X+6,Y);cx.moveTo(X,Y-6);cx.lineTo(X,Y+6);cx.lineWidth=1.2;cx.strokeStyle='#dc1f5b';cx.stroke()}}
-new ResizeObserver(()=>{if(box.hidden||!im||!hand||!cv.clientWidth)return;cancelAnimationFrame(anim);if(top()==='fit'&&nails()[sel]&&!adding&&!G)zoomTo(nails()[sel]);else view=whole();paint()}).observe(cv);
+new ResizeObserver(()=>{if(box.hidden||!im||!hand||!cv.clientWidth)return;cancelAnimationFrame(anim);if(top()==='fit'&&near&&nails()[sel]&&!adding&&!G)zoomTo(nails()[sel]);else view=whole();paint()}).observe(cv);
 
 // ---------- fingers ----------
 let G=null,pinch=null;const pts=new Map();
@@ -243,33 +255,31 @@ cv.addEventListener('pointerdown',e=>{if(!im||e.button>0)return;cancelAnimationF
   if(pts.size===2){cancelG();const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,m:unscr((a[0]+b[0])/2,(a[1]+b[1])/2),s:view.s};paint();return}
   if(pts.size>2)return;const p=unscr(...s);G={id:e.pointerId,k:'pan',s0:s,sx:s[0],sy:s[1],p0:p,v0:{...view},touch:e.pointerType!=='mouse',moved:false,before:snap(),at:null};
   if(top()!=='fit')return;
-  if(adding){G.k='new';G.a=p;G.b=null;return}
-  const n=nails()[sel];if(n){let bd=edge?26:32,hit=null;for(const g of grips(n)){const a=scr(...g.a),d=Math.hypot(a[0]-s[0],a[1]-s[1]);if(d<bd){bd=d;hit=g}}
-    if(hit){G.k=hit.k;G.off=[hit.a[0]-p[0],hit.a[1]-p[1]];G.n0=JSON.parse(JSON.stringify(n));return}
+  const n=nails()[sel];if(n&&!adding){if(!edge&&hitNail(...p,0)===sel){G.k='move';G.n0={...n};return}
+    let bd=edge?26:32,hit=null;for(const g of grips(n)){const a=scr(...g.a),d=Math.hypot(a[0]-s[0],a[1]-s[1]);if(d<bd){bd=d;hit=g}}
+    if(hit){G.k=hit.k;G.side=hit.side;G.off=[hit.a[0]-p[0],hit.a[1]-p[1]];G.n0=JSON.parse(JSON.stringify(n));return}
     if(hitNail(...p)===sel){G.k='move';G.n0={...n}}}});
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const s=at(e);pts.set(e.pointerId,s);
   if(pinch&&pts.size>=2){const[a,b]=[...pts.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,z=whole().s,ns=clamp(pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d,z*.9,Math.max(z*14,6));view=hold({s:ns,x:mx-pinch.m[0]*ns,y:my-pinch.m[1]*ns});paint();return}
   if(!G||G.id!==e.pointerId)return;if(!G.moved&&Math.hypot(s[0]-G.s0[0],s[1]-G.s0[1])<5)return;G.moved=true;G.sx=s[0];G.sy=s[1];const p=unscr(...s);
   if(G.k==='pan'){view=hold({s:view.s,x:G.v0.x+s[0]-G.s0[0],y:G.v0.y+s[1]-G.s0[1]});paint();return}
-  if(G.k==='new'){G.b=p;G.at=p;paint();return}
   const n=nails()[sel];if(!n)return;
   if(G.k==='move'){n.x=clamp(G.n0.x+p[0]-G.p0[0],0,hand.w);n.y=clamp(G.n0.y+p[1]-G.p0[1],0,hand.h);G.at=toPhoto(n,0,-n.l/2)}
   else grip(n,G.n0,G.k,[p[0]+G.off[0],p[1]+G.off[1]]);
   paint()});
 const MIN=8;
 function grip(n,o,k,g){const h=HOFF/view.s;
-  if(k==='tip'||k==='cut'){  // the other end stays put; this end sets the length and the turn
-    const t=k==='tip',f=toPhoto(o,0,t?o.l/2:-o.l/2),dx=(g[0]-f[0])*(t?1:-1),dy=(g[1]-f[1])*(t?1:-1),l=Math.max(MIN,Math.hypot(dx,dy)-h);n.r=Math.atan2(dx,-dy);n.l=Math.min(l,hand.h);
-    const s=t?1:-1;n.x=f[0]+Math.sin(n.r)*n.l/2*s;n.y=f[1]-Math.cos(n.r)*n.l/2*s;G.at=toPhoto(n,0,t?-n.l/2:n.l/2)}
-  else if(k==='left'||k==='right'){const s=k==='right'?1:-1,u=toNail(o,...g)[0]*s-h;n.w=clamp(u+o.w/2,MIN,hand.w);const c=toPhoto(o,s*(n.w-o.w)/2,0);n.x=c[0];n.y=c[1];G.at=toPhoto(n,s*n.w/2,0)}
+  // an edge follows the finger while the edge across from it stays put
+  if(k==='tip'||k==='cut'){const s=k==='cut'?1:-1;n.l=clamp(toNail(o,...g)[1]*s-h+o.l/2,MIN,hand.h);[n.x,n.y]=toPhoto(o,0,s*(n.l-o.l)/2);G.at=toPhoto(n,0,s*n.l/2)}
+  else if(k==='left'||k==='right'){const s=k==='right'?1:-1;n.w=clamp(toNail(o,...g)[0]*s-h+o.w/2,MIN,hand.w);[n.x,n.y]=toPhoto(o,s*(n.w-o.w)/2,0);G.at=toPhoto(n,s*n.w/2,0)}
+  else if(k==='turn'){const[,x,y]=G.side,a=Math.atan2(g[1]-o.y,g[0]-o.x)-Math.atan2(y,x);n.r=Math.atan2(Math.sin(a),Math.cos(a));G.at=toPhoto(n,0,-n.l/2)}
   else{const i=+k.slice(1),[a,b]=toNail(o,...g);n.p[i]=[clamp(a/o.w,-.9,.9),clamp(b/o.l,-.9,.9)];G.at=toPhoto(n,n.p[i][0]*n.w,n.p[i][1]*n.l)}}
 function endPtr(e,lost){if(!pts.delete(e.pointerId))return;if(pinch){if(pts.size<2){pinch=null;G=null}return}
   const g=G;if(!g||g.id!==e.pointerId)return;G=null;
   if(lost){if(g.moved&&g.k!=='pan')hand.nails=JSON.parse(g.before);paint();return}
   const fit=top()==='fit';
-  if(g.k==='new'){addNail(g.a,g.moved?g.b:null,g.before);return}
-  if(!g.moved){const i=hitNail(...g.p0,14);
-    if(fit){if(g.k==='pan'&&i>=0){sel=i;drawFit();zoomTo(nails()[i])}}
+  if(!g.moved){const i=hitNail(...g.p0,fit?6:14);
+    if(fit){if(i>=0){if(g.k==='pan'||g.k==='move'||i!==sel){adding=false;sel=i;drawFit();zoomTo(nails()[i])}}else if(!missed(g)){addNail(g.p0,g.before);return}}
     else if(i>=0){picked.has(i)?picked.delete(i):picked.add(i);drawWho();markGrid()}
     else if(picked.size){picked.clear();drawWho();markGrid()}
     paint();return}
@@ -277,35 +287,41 @@ function endPtr(e,lost){if(!pts.delete(e.pointerId))return;if(pinch){if(pts.size
 cv.addEventListener('pointerup',e=>endPtr(e));cv.addEventListener('pointercancel',e=>endPtr(e,true));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{if(!im)return;e.preventDefault();const[a,b]=at(e),p=unscr(a,b),z=whole().s,s=clamp(view.s*Math.exp(-e.deltaY*.0015),z*.9,Math.max(z*14,6));view=hold({s,x:a-p[0]*s,y:b-p[1]*s});paint()},{passive:false});
-function addNail(a,b,before){const L=nails(),pv=L[L.length-1];let o;
-  if(b&&Math.hypot(b[0]-a[0],b[1]-a[1])*view.s>14){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);o={x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,r:Math.atan2(dx,-dy),l,w:l*(pv?clamp(pv.w/pv.l,.4,1.1):.78)}}
-  else{const l=pv?pv.l:Math.min(hand.w,hand.h)*.11;o={x:a[0],y:a[1],r:pv?pv.r:0,l,w:pv?pv.w:l*.86}}
-  const n=newNail(o,pv?.s||'round');if(pv){n.b=pv.b;n.t=pv.t}else if(pend&&P(pend))n[isTopper(P(pend))?'t':'b']=pend;
-  keepUndo(before);L.push(n);sel=L.length-1;save();
-  if(L.length>=5){adding=false;sel=0;zoomTo(L[0])}drawFit();paint()}
+// a tap right beside the nail being fitted was probably meant for a grip, so it doesn't place another nail. Seen small, the next nail can be that close.
+function missed(g){const n=nails()[sel];if(!n||adding)return false;const small=n.w*view.s<70;
+  if(grips(n).some(q=>{const a=scr(...q.a);return Math.hypot(a[0]-g.s0[0],a[1]-g.s0[1])<(small?15:34)}))return true;
+  const[a,b]=toNail(n,...g.p0),p=(small?10:HOFF+24)/view.s;return Math.abs(a)<n.w/2+p&&Math.abs(b)<n.l/2+p}
+// a tap puts a ready-made oval there, as big and as turned as the last nail placed
+function addNail([x,y],before){if(x<0||y<0||x>hand.w||y>hand.h)return;const L=nails(),pv=L[L.length-1],l=pv?pv.l:Math.min(hand.c?.[4]||hand.w,hand.c?.[5]||hand.h)*.13;
+  const n=newNail({x,y,r:pv?pv.r:0,l,w:pv?pv.w:l*.82},pv?.s||'oval');if(pv){n.b=pv.b;n.t=pv.t}else if(pend&&P(pend))n[isTopper(P(pend))?'t':'b']=pend;
+  keepUndo(before);L.push(n);sel=L.length-1;adding=edge=false;save();drawFit();paint()}
 
 // ---------- screens ----------
-function show(){const t=top();box.hidden=!t;if(!t)return;const ed=t==='paint'||t==='fit',pk=t==='pick';
-  $('tyPick').hidden=!pk;$('tyList').hidden=ed||pk;$('tyEd').hidden=!ed;$('tyFit').hidden=t!=='fit';$('tyPaint').hidden=t!=='paint';$('tyHands').hidden=t!=='paint';$('tyDone').hidden=t!=='fit';$('tyBack').hidden=t==='fit';
-  $('tyT').textContent=t==='fit'?'Fit your nails':t==='list'?'Your hands':pk?'Pick the paint':'Try it on';$('tyBare').hidden=$('tySave').hidden=t!=='paint';
+function show(){const t=top();box.hidden=!t;if(!t)return;const ed=t==='paint'||t==='fit',pk=t==='pick',cr=t==='crop';
+  $('tyPick').hidden=!pk;$('tyCrop').hidden=!cr;$('tyList').hidden=ed||pk||cr;$('tyEd').hidden=!ed;$('tyFit').hidden=t!=='fit';$('tyPaint').hidden=t!=='paint';$('tyHands').hidden=t!=='paint';$('tyDone').hidden=t!=='fit';$('tyBack').hidden=t==='fit';
+  $('tyT').textContent=t==='fit'?'Fit your nails':t==='list'?'Your hands':pk?'Pick the paint':cr?'Crop your photo':'Try it on';$('tyBare').hidden=$('tySave').hidden=t!=='paint';$('tyCut').hidden=t!=='fit';
   cv.setAttribute('aria-label',t==='fit'?'Your hand photo with nail templates. Arrow keys move the selected nail.':'Your hand photo with polish on the nails');
   if(pk){$('tyDone').hidden=$('tyHands').hidden=true;return}
+  if(cr){crDraw();return}
   if(!ed){drawList();return}
   $('tyUndo').disabled=!undo.length;if(t==='fit'){comp&&0;drawFit()}else{compose();drawPaint()}paint()}
 const push=s=>{stack.push(s);hPush();show()};
 // leave the current step; the phone's back button lands here too
 function pop(){if(!stack.length)return;const was=stack.pop();hPopped();G=null;pinch=null;pts.clear();
-  if(!stack.length){flush();clearTimeout(saveT);box.hidden=true;document.body.style.overflow=back?.ov||'';$('app').inert=false;hand=im=comp=null;pend=null;LAY.clear();back?.el?.focus?.({preventScroll:true});back=null;return}
-  if(was==='fit'){adding=false;pend=null;view=whole()}const gy=was==='pick'?PK.gy:0;if(was==='pick'){PK.n++;PK.p=null}show();if(gy)$('tyG').scrollTop=gy;if(was==='fit')glide(whole())}
+  if(!stack.length){flush();clearTimeout(saveT);box.hidden=true;document.body.style.overflow=back?.ov||'';$('app').inert=false;hand=im=full=comp=null;pend=null;LAY.clear();back?.el?.focus?.({preventScroll:true});back=null;return}
+  if(was==='fit'){adding=false;pend=null;view=whole()}const gy=was==='pick'?PK.gy:0;if(was==='pick'){PK.n++;PK.p=null}show();if(gy)$('tyG').scrollTop=gy;if(was==='fit')wide()}
 // a phone or tablet opens its own camera app for the second file box; a computer would only show the file window again, so it gets one button
 const CAMERA=matchMedia('(any-pointer: coarse)').matches&&/Android|iPhone|iPad|iPod|Mobile|Macintosh/.test(navigator.userAgent);
 const addBtns=(cam,pick,pri)=>`<div class="ty-add">${CAMERA?`<button class="big${pri?' pri':''}" data-cam>${cam}</button><button class="big" data-new>${pick}</button>`:`<button class="big${pri?' pri':''}" data-new>${pick}</button>`}</div>`;
+// a cropped hand shows only its own part of the photo
+const thumb=h=>{if(!h.c)return`<img src="${PH[h.photo]}" alt="">`;const[x,y,w,l,W,H]=h.c,k=92/Math.max(w,l);return`<span class="ty-th" style="width:${w*k}px;height:${l*k}px"><img src="${PH[h.photo]}" alt="" style="width:${W*k}px;height:${H*k}px;left:${-x*k}px;top:${-y*k}px"></span>`};
 function drawList(){const hs=hands(),none=!hs.length;$('tyT').textContent=none?'Try it on':'Your hands';
   $('tyList').innerHTML=none?`<p>Add a photo of your hand, fit a template to each nail, and see any polish you own on your own nails.</p><ul><li>Lay your hand flat with your fingers a little apart.</li><li>Use bright, even light, like a window.</li><li>Bare nails or one plain color work best.</li></ul>${addBtns('Take a photo of my hand','Choose a photo',true)}<p style="margin-top:14px">Your photo stays on this phone. It is only copied if you save a backup file.</p>`
-  :hs.map(h=>`<div class="ty-hc" data-h="${esc(h.id)}"><button class="go" data-go aria-label="Use ${esc(h.name)}">${PH[h.photo]?`<img src="${PH[h.photo]}" alt="">`:''}</button><div class="ty-hd"><input value="${esc(h.name)}" maxlength="40" aria-label="Name of this hand photo"><div class="ty-hb"><button data-go class="pri">Use</button><button data-del>Delete</button></div></div></div>`).join('')+addBtns('Take another photo','Choose another photo')}
+  :hs.map(h=>`<div class="ty-hc" data-h="${esc(h.id)}"><button class="go" data-go aria-label="Use ${esc(h.name)}">${PH[h.photo]?thumb(h):''}</button><div class="ty-hd"><input value="${esc(h.name)}" maxlength="40" aria-label="Name of this hand photo"><div class="ty-hb"><button data-go class="pri">Use</button><button data-crop>Crop</button><button data-del>Delete</button></div></div></div>`).join('')+addBtns('Take another photo','Choose another photo')}
 $('tyList').addEventListener('click',async e=>{const nb=e.target.closest('[data-new],[data-cam]');if(nb){const f=$('cam'in nb.dataset?'tyCam':'tyFile');f.value='';f.click();return}
   const c=e.target.closest('[data-h]');if(!c)return;const h=hands().find(x=>x.id===c.dataset.h);if(!h)return;
   if(e.target.closest('[data-go]')){if(hand?.id!==h.id)await use(h);if(!hand)return;stack=stack.length>1?stack:['list'];if(stack.length>1)pop();else{stack=['paint'];show()}return}
+  if(e.target.closest('[data-crop]')){if(hand?.id!==h.id&&!await use(h))return;if(top()==='list')openCrop();return}
   const d=e.target.closest('[data-del]');if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to delete';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='Delete'}},4000);return}
     if(hand?.id===h.id){clearTimeout(saveT);saveT=0}
     try{await A.db().doc('polishes/'+h.id).delete();await IDB.del(h.photo);URL.revokeObjectURL(PH[h.photo]);delete PH[h.photo]}catch(err){toast('Could not delete it: '+(err?.message||err));return}
@@ -317,34 +333,65 @@ $('tyFile').onchange=$('tyCam').onchange=async e=>{const f=e.target.files[0];if(
     const k=Math.min(1,1800/Math.max(src.naturalWidth,src.naturalHeight)),n=hands().length;flush();
     const h={id:'hand-'+Date.now().toString(36),hand:true,name:n?'My hand '+(n+1):'My hand',photo:id,w:Math.round(src.naturalWidth*k),h:Math.round(src.naturalHeight*k),nails:[],added:Date.now()};
     if(!await use(h))return;save(true);
-    if(stack.length>1){stack.pop();hPopped()}else stack=['paint'];startFit()}
+    if(stack.length>1){stack.pop();hPopped()}else stack=['paint'];openCrop(true)}
   catch(err){console.log('hand photo',err);toast('That photo could not be opened. Try a JPG or PNG.')}finally{btns.forEach(b=>b.disabled=false)}};
+// what the rest of this file calls the photo: the whole one, or just the cropped part
+let full=null;
+function cropIm(i){full=i;const c=hand.c;if(!c){im=i;return}im=document.createElement('canvas');im.width=c[2];im.height=c[3];const k=i.naturalWidth/c[4];im.getContext('2d').drawImage(i,c[0]*k,c[1]*k,c[2]*k,c[3]*k,0,0,c[2],c[3])}
 async function use(h){flush();const my=++loadN,u=PH[h.photo];const i=new Image();
   try{if(!u)throw 0;i.src=u;await i.decode()}catch{if(my===loadN)toast(`The photo for ${h.name} is missing from this phone. Delete it and add it again.`);return false}
-  if(my!==loadN)return false;im=i;hand=JSON.parse(JSON.stringify(h));hand.used=Date.now();hand.nails??=[];LAY.clear();comp=null;undo=[];picked.clear();sel=0;adding=false;edge=false;readExpo();view=whole();return true}
-function startFit(){adding=!nails().length;edge=false;sel=0;push('fit');view=whole();if(!adding)zoomTo(nails()[0]);paint()}
+  if(my!==loadN)return false;hand=JSON.parse(JSON.stringify(h));cropIm(i);hand.used=Date.now();hand.nails??=[];LAY.clear();comp=null;undo=[];picked.clear();sel=0;adding=false;edge=false;readExpo();view=whole();return true}
+function startFit(swap){if(swap)stack.pop();adding=!nails().length;edge=false;sel=0;near=false;if(swap){stack.push('fit');show()}else push('fit');view=whole();if(!adding)zoomTo(nails()[0]);paint()}
+
+// ---------- crop ----------
+// The stored photo is never cut, so the crop can be changed or undone at any time. Nails keep their place on the hand; ones outside wait in hand.out.
+const CR={c:null,fresh:false,g:null};
+function openCrop(fresh){const W=hand.c?.[4]||hand.w,H=hand.c?.[5]||hand.h;Object.assign(CR,{c:hand.c?hand.c.slice(0,4):[0,0,W,H],W,H,fresh:!!fresh,g:null});$('tyCrI').src=full.src;$('tyCrU').textContent=fresh?'Next':'Save crop';push('crop')}
+const crBox=()=>{const b=$('tyCrB').getBoundingClientRect(),m=14,k=Math.min((b.width-m*2)/CR.W,(b.height-m*2)/CR.H);return{k,x:(b.width-CR.W*k)/2,y:(b.height-CR.H*k)/2,l:b.left,t:b.top}};
+function crDraw(){if(top()!=='crop')return;const b=crBox(),[x,y,w,h]=CR.c,put=(e,x,y,w,h)=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});put($('tyCrI'),b.x,b.y,CR.W*b.k,CR.H*b.k);put($('tyCrF'),b.x+x*b.k,b.y+y*b.k,w*b.k,h*b.k);$('tyCrR').disabled=w>=CR.W&&h>=CR.H}
+// mx, my: which side moves (-1 left/top, 1 right/bottom, 0 neither); both 0 moves the whole frame
+function crMove([x,y,w,h],mx,my,dx,dy){const m=Math.min(CR.W,CR.H)*.15;let a=x,b=y,c=x+w,d=y+h;
+  if(!mx&&!my){a=clamp(x+dx,0,CR.W-w);b=clamp(y+dy,0,CR.H-h);c=a+w;d=b+h}
+  if(mx<0)a=clamp(x+dx,0,c-m);if(mx>0)c=clamp(c+dx,a+m,CR.W);if(my<0)b=clamp(y+dy,0,d-m);if(my>0)d=clamp(d+dy,b+m,CR.H);CR.c=[a,b,c-a,d-b];crDraw()}
+{const b=$('tyCrB');
+  b.addEventListener('pointerdown',e=>{if(CR.g||e.button>0||!CR.c)return;const q=crBox(),[x,y,w,h]=CR.c,px=e.clientX-q.l,py=e.clientY-q.t,X0=q.x+x*q.k,Y0=q.y+y*q.k,X1=X0+w*q.k,Y1=Y0+h*q.k;
+    if(px<X0-34||px>X1+34||py<Y0-34||py>Y1+34)return;
+    // the grab area reaches further outside the frame than inside, so a small frame can still be moved
+    const side=(p,a,z)=>{const r=Math.min(30,(z-a)/4);return p<a+r?-1:p>z-r?1:0};try{b.setPointerCapture(e.pointerId)}catch{}
+    CR.g={id:e.pointerId,c:[...CR.c],x:e.clientX,y:e.clientY,k:q.k,mx:side(px,X0,X1),my:side(py,Y0,Y1)}});
+  b.addEventListener('pointermove',e=>{const g=CR.g;if(g?.id===e.pointerId)crMove(g.c,g.mx,g.my,(e.clientX-g.x)/g.k,(e.clientY-g.y)/g.k)});
+  const end=e=>{if(CR.g?.id===e.pointerId)CR.g=null};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);new ResizeObserver(crDraw).observe(b)}
+$('tyCrR').onclick=()=>{CR.c=[0,0,CR.W,CR.H];crDraw()};
+$('tyCrU').onclick=()=>{if(top()!=='crop')return;const o=hand.c||[0,0],[x,y,w,h]=CR.c.map(Math.round),all=w>=CR.W&&h>=CR.H;
+  if(x!==o[0]||y!==o[1]||w!==hand.w||h!==hand.h){const L=[...nails(),...(hand.out||[])].map(n=>({...n,x:n.x+o[0]-x,y:n.y+o[1]-y})),inside=n=>n.x>=0&&n.y>=0&&n.x<=w&&n.y<=h;
+    hand.nails=L.filter(inside);hand.out=L.filter(n=>!inside(n));if(!hand.out.length)delete hand.out;hand.w=w;hand.h=h;if(all)delete hand.c;else hand.c=[x,y,w,h,CR.W,CR.H];
+    cropIm(full);LAY.clear();comp=null;undo=[];picked.clear();sel=0;readExpo();save(true)}
+  if(CR.fresh){startFit(true);return}
+  near=false;adding=!nails().length;edge=false;const was=stack[stack.length-2];pop();view=whole();if(was==='list')drawList();paint()};
+$('tyCut').onclick=()=>openCrop();
 
 // ---------- fit panel ----------
 function drawFit(){const L=nails(),n=L[sel];
-  $('tyHint').textContent=adding?(L.length?`${L.length} placed. Drag from the cuticle to the tip of the next nail.`:'Drag from the cuticle to the tip of each nail. Use two fingers to zoom.'):!n?'Tap Add nail to place a template.':edge?'Drag any dot until the outline sits on the edge of your nail.':'Drag the nail to move it. Pull the grips to stretch and turn it.';
+  $('tyHint').textContent=!L.length?'Tap the middle of each nail to put an oval on it. Use two fingers to zoom.':adding||!n?`${L.length} placed. Tap the middle of the next nail.`:edge?'Drag any dot until the outline sits on the edge of your nail. The round arrow turns it.':'Pull an arrow to move that edge. The round arrow turns the nail. Tap another nail to add it.';
   $('tyCap').hidden=true;
-  $('tyNails').innerHTML=L.map((_,i)=>`<button data-n="${i}" aria-pressed="${!adding&&i===sel}" aria-label="Nail ${i+1}">${i+1}</button>`).join('')+`<button data-add aria-pressed="${adding}">${adding&&L.length?'Done placing':'+ Add nail'}</button>`;
-  $('tyShp').hidden=$('tyTools').hidden=adding||!n;if(adding||!n)return;
-  const sx=$('tyShp').scrollLeft;$('tyShp').innerHTML=Object.keys(SH).map(k=>`<button data-s="${k}" aria-pressed="${n.s===k}">${shapeIcon(k)}${SH[k][0]}</button>`).join('');$('tyShp').scrollLeft=sx;
-  $('tyTools').innerHTML=`<button data-e aria-pressed="${edge}">Shape the edge</button>${L.length>1?'<button data-all>Same shape on all</button>':''}<button data-del>Remove nail</button>`}
+  $('tyNails').innerHTML=L.map((_,i)=>`<button data-n="${i}" aria-pressed="${!adding&&i===sel}" aria-label="Nail ${i+1}">${i+1}</button>`).join('')+`<button data-add aria-pressed="${adding}">+ Add nail</button>`;
+  // with no nail picked the rows stay, dimmed, so the photo doesn't jump between taps
+  const off=adding||!n?' disabled':'';
+  const sx=$('tyShp').scrollLeft;$('tyShp').innerHTML=Object.keys(SH).map(k=>`<button data-s="${k}" aria-pressed="${!off&&n.s===k}"${off}>${shapeIcon(k)}${SH[k][0]}</button>`).join('');$('tyShp').scrollLeft=sx;
+  $('tyTools').innerHTML=`<button data-e aria-pressed="${edge}"${off}>Shape the edge</button>${L.length>1&&!off?'<button data-all>Same shape on all</button>':''}<button data-del${off}>Remove nail</button>`}
 $('tyFit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=nails(),n=L[sel],d=b.dataset;
   if(d.n!=null){adding=false;sel=+d.n;drawFit();zoomTo(L[sel])}
-  else if('add'in d){adding=!adding;edge=false;if(adding)glide(whole());else if(n)zoomTo(n);drawFit()}
+  else if('add'in d){adding=!adding;edge=false;if(adding)wide();else if(n)zoomTo(n);drawFit()}
   else if(d.s){keepUndo();setShape(n,d.s);save();drawFit()}
   else if('e'in d){edge=!edge;drawFit()}
-  else if('all'in d){keepUndo();L.forEach(m=>{if(m!==n){m.p=n.p.map(a=>[...a]);m.k=[...n.k];m.s=n.s}});save();glide(whole())}
-  else if('del'in d){keepUndo();L.splice(sel,1);LAY.clear();sel=Math.max(0,Math.min(sel,L.length-1));adding=!L.length;save();drawFit();if(L[sel])zoomTo(L[sel]);else glide(whole())}
+  else if('all'in d){keepUndo();L.forEach(m=>{if(m!==n){m.p=n.p.map(a=>[...a]);m.k=[...n.k];m.s=n.s}});save();wide()}
+  else if('del'in d){keepUndo();L.splice(sel,1);LAY.clear();sel=Math.max(0,Math.min(sel,L.length-1));adding=!L.length;save();drawFit();if(L[sel])zoomTo(L[sel]);else wide()}
   paint()});
 
 // ---------- paint panel ----------
 const targets=()=>picked.size?[...picked].filter(i=>nails()[i]):nails().map((_,i)=>i);
-function drawWho(){const n=nails().length;$('tyWho').innerHTML=!n?'<button data-fit class="pri">Place your nails</button>':`<button data-all aria-pressed="${!picked.size}">${picked.size?'All nails':'Painting all nails'}</button>${picked.size?`<button aria-pressed="true" data-none>${picked.size} picked</button>`:''}<button data-l="b" aria-pressed="${layer==='b'}">Color</button><button data-l="t" aria-pressed="${layer==='t'}">Topper</button><button data-fit>Fit nails</button>`;caption()}
-function caption(){const L=nails(),names=[...new Set(targets().flatMap(i=>[P(L[i].b)?.name,P(L[i].t)?.name]).filter(Boolean))];const c=$('tyCap');c.hidden=false;
+function drawWho(){const n=nails().length,k=picked.size;$('tyWho').innerHTML=!n?'<button data-fit class="pri">Place your nails</button>':`<button data-all aria-pressed="true"${k?` aria-label="${k} picked. Go back to painting all nails">${k} nail${k>1?'s':''} ×`:'>All nails'}</button><button data-l="b" aria-pressed="${layer==='b'}">Color</button><button data-l="t" aria-pressed="${layer==='t'}">Topper</button><button data-fit>Fit nails</button><button data-clear>Clear all</button>`;caption()}
+function caption(){const L=nails(),names=[...new Set(targets().flatMap(i=>[P(L[i].b)?.name,P(L[i].t)?.name]).filter(Boolean))];const c=$('tyCap'),x=$('tyWho').querySelector('[data-clear]');c.hidden=false;if(x)x.disabled=!L.some(n=>n.b||n.t);
   c.textContent=!L.length?'No nails placed yet':names.length?names.slice(0,4).join(', ')+(names.length>4?` and ${names.length-4} more`:''):'Pick a polish below. Tap a nail to paint only that one.';
   const s=srcFor();$('tySrc').hidden=!s||top()!=='paint';if(s)$('tySrc').lastElementChild.textContent=(s.paint?'Change paint spot':'Pick paint from photo')}
 // the polish whose paint can be picked: the one just used, else the first one on the nails being painted
@@ -356,13 +403,20 @@ function choices(){const on=new Set(nails().map(n=>n[layer]).filter(Boolean)),s=
   return[...first,...L.filter(p=>!first.includes(p))]}
 function drawGrid(){const L=choices();$('tyG').innerHTML=`<button data-p="" aria-label="${layer==='t'?'No topper':'Bare nail'}"><span class="ty-pi">×</span><small>${layer==='t'?'No topper':'Bare'}</small></button>`+(L.map((p,i)=>`<button data-p="${esc(p.id)}" aria-label="${esc(p.name+', '+p.brand)}"><span class="ty-pi">${art(p,'ty'+i)}</span><small>${esc(p.name)}</small></button>`).join('')||`<p>${q||fam!=='all'?'No matches.':layer==='t'?'You have no toppers yet.':'No polishes yet.'}</p>`);$('tyG').scrollTop=0;markGrid()}
 function markGrid(){const L=nails(),on=new Set(targets().map(i=>L[i][layer]||''));$('tyG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',L.length>0&&on.has(b.dataset.p)))}
-function drawFam(){const has=new Set(A.all().flatMap(fams));$('tyFam').innerHTML=FAM.filter(f=>has.has(f[0])).map(([k,l,c])=>`<button data-f="${k}" style="background:${c}" aria-pressed="${fam===k}" aria-label="${esc(l)}" title="${esc(l)}"></button>`).join('')}
+function drawFam(){const has=new Set(A.all().flatMap(fams));$('tyFam').innerHTML=`<button data-find aria-label="Search your polishes">${ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>')}</button>`+FAM.filter(f=>has.has(f[0])).map(([k,l,c])=>`<button data-f="${k}" style="background:${c}" aria-pressed="${fam===k}" aria-label="${esc(l)}" title="${esc(l)}"></button>`).join('')}
 function drawPaint(){drawWho();drawFam();drawGrid()}
+// the search button opens into a search bar in place of the color dots
+function search(on){const was=q;q='';$('tyQ').value='';$('tyQR').hidden=!on;$('tyFam').hidden=on;if(on){if(fam!=='all'){fam='all';drawFam();drawGrid()}$('tyQ').focus()}else if(was)drawGrid()}
+// takes the polish off every nail; the nails stay where they are
+function clearAll(){keepUndo();nails().forEach(n=>{n.b=n.t=null});last=null;compose();save();markGrid();caption();paint()}
 function apply(id,quiet){const T=targets();if(!nails().length){if(!quiet)toast('Place your nails first.');return}keepUndo();last=id||null;T.forEach(i=>nails()[i][layer]=id||null);compose();save();markGrid();caption();paint()}
 $('tyPaint').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('fit'in d){startFit();return}
-  if('all'in d||'none'in d){picked.clear();drawWho();markGrid();paint();return}
-  if(d.l){layer=d.l;q='';$('tyQ').value='';fam='all';drawPaint();return}
+  if('clear'in d){clearAll();return}
+  if('find'in d){search(true);return}
+  if(b.id==='tyQX'){search(false);return}
+  if('all'in d){picked.clear();drawWho();markGrid();paint();return}
+  if(d.l){layer=d.l;fam='all';search(false);drawPaint();return}
   if(d.f){const x=$('tyFam').scrollLeft;fam=fam===d.f?'all':d.f;drawFam();$('tyFam').scrollLeft=x;drawGrid();return}
   if('p'in d)apply(d.p)});
 
@@ -402,20 +456,21 @@ async function setPaint(p,q){const was=p.paint||null,put=v=>A.db().doc('polishes
   toast(q?'New paint saved.':'Usual paint is back.',async()=>{await put(was);setTimeout(re,0)})}
 $('tyPkU').onclick=()=>{if(PK.p&&PK.q)setPaint(PK.p,PK.q)};$('tyPkR').onclick=()=>{if(PK.p)setPaint(PK.p,null)};
 $('tyQ').oninput=()=>{q=$('tyQ').value;drawGrid()};
+$('tyQ').onkeydown=e=>{if(e.key==='Enter')$('tyQ').blur();else if(e.key==='Escape'){e.stopPropagation();e.preventDefault();search(false);$('tyFam').querySelector('[data-find]')?.focus()}};
 $('tyUndo').onclick=()=>{if(!undo.length)return;hand.nails=JSON.parse(undo.pop());LAY.clear();sel=Math.min(sel,Math.max(0,nails().length-1));picked=new Set([...picked].filter(i=>nails()[i]));if(!nails().length&&top()==='fit')adding=true;save();$('tyUndo').disabled=!undo.length;if(top()==='fit')drawFit();else{compose();drawWho();markGrid()}paint()};
-$('tyFull').onclick=()=>glide(whole());
+$('tyFull').onclick=()=>wide();
 {const b=$('tyBare'),set=v=>{if(bare!==v){bare=v;paint()}};b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch{}set(true)});['pointerup','pointercancel','blur'].forEach(k=>b.addEventListener(k,()=>set(false)));b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(true)}});b.addEventListener('keyup',()=>set(false))}
 $('tySave').onclick=()=>{if(!nails().length||!comp)return;comp.toBlob(async b=>{if(!b){toast('Could not save the picture.');return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='varnish-vault-try-on-'+new Date().toISOString().slice(0,10)+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);toast('Picture saved to your downloads.')},'image/jpeg',.93)};
 $('tyBack').onclick=()=>pop();$('tyDone').onclick=()=>pop();$('tyHands').onclick=()=>{flush();push('list')};
-addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pop();return}
-  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.stopImmediatePropagation();if(top()==='pick'){if(document.activeElement===$('tyPkB')&&PK.im){e.preventDefault();const k=e.shiftKey?.03:.005,o=PK.q||{x:.5,y:.5};pkPut(o.x+m[0]*k,o.y+m[1]*k)}return}const n=nails()[sel];
+addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape'&&e.target!==$('tyQ')){e.preventDefault();e.stopImmediatePropagation();pop();return}
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.stopImmediatePropagation();if(top()==='crop'){if(document.activeElement===$('tyCrB')){e.preventDefault();const k=Math.min(CR.W,CR.H)*.02;crMove(CR.c,e.shiftKey?Math.abs(m[0]):0,e.shiftKey?Math.abs(m[1]):0,m[0]*k,m[1]*k)}return}if(top()==='pick'){if(document.activeElement===$('tyPkB')&&PK.im){e.preventDefault();const k=e.shiftKey?.03:.005,o=PK.q||{x:.5,y:.5};pkPut(o.x+m[0]*k,o.y+m[1]*k)}return}const n=nails()[sel];
   if(top()==='fit'&&document.activeElement===cv&&n){e.preventDefault();if(!e.repeat)keepUndo();const k=(e.shiftKey?8:1.5)/view.s;n.x=clamp(n.x+m[0]*k,0,hand.w);n.y=clamp(n.y+m[1]*k,0,hand.h);save();paint()}},true);
 
 return{on:()=>stack.length>0,pop,
   // a polish photo was just read, so its real colors are known now
   look(id){if(top()==='paint'&&nails().some(n=>n.b===id||n.t===id)){compose();paint()}},
-  async open(id){if(stack.length)return;back={el:document.activeElement,ov:document.body.style.overflow};q='';$('tyQ').value='';fam='all';layer=id&&P(id)&&isTopper(P(id))?'t':'b';pend=id||null;
+  async open(id){if(stack.length)return;back={el:document.activeElement,ov:document.body.style.overflow};fam='all';search(false);layer=id&&P(id)&&isTopper(P(id))?'t':'b';pend=id||null;
     const h=hands()[0];stack=['list'];hPush();document.body.style.overflow='hidden';$('app').inert=true;box.hidden=false;
     if(h&&await use(h)&&stack.length===1){stack=['paint'];$('tyEd').hidden=false;show();view=whole();if(id){if(nails().length){pend=null;apply(id,true);drawGrid()}else startFit()}paint()}
     else if(stack.length)show();
