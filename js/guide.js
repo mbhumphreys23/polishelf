@@ -188,6 +188,10 @@ const ABOUT = [
   [
     'A polish’s page',
     [
+      [
+        'Photos',
+        'Swipe through a polish’s photos in either direction, and they keep going around. Tap one to open it full size and keep swiping there. Use two fingers to zoom in, and tap the photo to close it.',
+      ],
       ['Log a wear', 'Tap “Used it today”, or pick an earlier date and tap “Add date”. The number beside it counts every use.'],
       [
         'Mani photos and notes',

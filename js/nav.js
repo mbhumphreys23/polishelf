@@ -383,7 +383,12 @@ const TABS = ['home', 'coll', 'add', 'explore', 'wish'];
 const pickOpen = () => !$('picker').hidden && !$('picker').dataset.closing;
 // what a swipe would move right now: what to drag, whether there is something on that side, and how to go there
 function swipeCtx() {
-  if ($('dlg').open || !$('lbx').hidden || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy) return null;
+  if (!lbxOn()) return pageCtx();
+  const c = lbxSrc && pageCtx(); // a photo opened big: the same swipe as on the page it came from
+  return c && { ...c, els: [$('lbxI')], go: (d, off) => lbxStep(c, d, off) };
+}
+function pageCtx() {
+  if ($('dlg').open || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy) return null;
   if (!$('detail').hidden) {
     if ($('detail').dataset.closing) return null;
     const l = detList(),
@@ -420,8 +425,8 @@ function swipeCtx() {
       };
 }
 function swipeOk(t) {
-  if (!t.closest('#app,#picker,#detail') || t.closest('input,select,textarea')) return false;
-  if (t.closest('#hero,#shHero')?.querySelectorAll('.hp').length > 1) return false; // a polish with several photos: this flips the photos
+  if (!t.closest('#app,#picker,#detail,#lbx') || t.closest('input,select,textarea')) return false;
+  if (t.closest('#hero,#shHero,#lbxI')?.querySelectorAll('.hp').length > 1) return false; // a polish with several photos: this flips the photos
   for (let el = t; el && el !== document.body; el = el.parentElement) {
     const c = getComputedStyle(el);
     if (c.touchAction === 'none' || c.touchAction === 'pan-y') return false;

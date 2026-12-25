@@ -95,7 +95,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 
 <section id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dName">
   <div class="dtop"><button id="dBack">← Back</button><div><button id="dPrev" aria-label="Previous polish">‹</button><button id="dNext" aria-label="Next polish">›</button></div></div>
-  <div class="dwrap"><div id="hero" aria-label="Polish photos"></div><div class="info" id="info"></div></div>
+  <div class="dwrap"><div id="hero" role="group" tabindex="0" aria-label="Polish photos. Press Enter to open them full size."></div><div class="info" id="info"></div></div>
 </section>
 
 <section id="picker" hidden role="dialog" aria-modal="true" aria-label="Add polish">
@@ -130,7 +130,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
   </div>
   <div class="pks" id="pkShade" hidden>
     <div class="pktop"><button class="pkBack" id="pkShadeBack">← Back</button></div>
-    <div class="dwrap"><div id="shHero"></div><div class="info" id="shInfo"></div></div>
+    <div class="dwrap"><div id="shHero" role="group" tabindex="0" aria-label="Polish photos. Press Enter to open them full size."></div><div class="info" id="shInfo"></div></div>
   </div>
   <button id="pkTop" aria-label="Back to top">↑</button>
 </section>

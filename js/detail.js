@@ -361,6 +361,15 @@ function galFix(s) {
   if (i <= 0) s.scrollLeft = (n - 2) * w;
   else if (i >= n - 1) s.scrollLeft = w;
 }
+// a finger lands while the photos are still gliding past either end: go to the same spot at the other end first,
+// so quick swipes never run out of photos
+function galWrap(s) {
+  const w = s.clientWidth;
+  if (!w || !s.querySelector('.hp.cl')) return;
+  const n = s.children.length - 2;
+  if (s.scrollLeft > n * w + 2) s.scrollLeft -= n * w;
+  else if (s.scrollLeft < w - 2) s.scrollLeft += n * w;
+}
 function galAdd(el, ex) {
   const s = el.querySelector('.hstrip');
   if (!s || !ex.length) return;
@@ -382,11 +391,12 @@ function galSet(el, id, sl, extra = '') {
   }
   el._sl = sl;
   el._id = id;
+  lbxSync(el);
 }
 function galStep(el, d) {
   const s = el.querySelector('.hstrip');
   if (!s || !s.clientWidth) return;
-  galFix(s);
+  galWrap(s);
   const i = Math.round(s.scrollLeft / s.clientWidth);
   s.scrollTo({ left: (i + d) * s.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
 }
@@ -397,7 +407,7 @@ const galDots = el => {
   const i = galCur(el);
   [...dd.children].forEach((q, j) => q.classList.toggle('on', j === i));
 };
-['hero', 'shHero'].forEach(id => {
+['hero', 'shHero', 'lbxI'].forEach(id => {
   const el = $(id),
     fix = e => {
       const s = e.target.closest?.('.hstrip');
@@ -416,14 +426,27 @@ const galDots = el => {
     { capture: true, passive: true },
   );
   el.addEventListener('scrollend', fix, { capture: true, passive: true });
+  el.addEventListener(
+    'touchstart',
+    e => {
+      const s = e.touches.length === 1 && e.target.closest?.('.hstrip');
+      if (s) galWrap(s);
+    },
+    { passive: true },
+  );
 });
-['hero', 'shHero'].forEach(id =>
+['hero', 'shHero', 'lbxI'].forEach(id =>
   $(id).addEventListener('click', e => {
     const a = e.target.closest('.hsw');
     if (a) {
       e.stopPropagation();
       galStep($(id), a.classList.contains('l') ? -1 : 1);
-    }
+    } else if (id !== 'lbxI' && e.target.closest('.hp')) lbxHero($(id));
+  }),
+);
+['hero', 'shHero'].forEach(id =>
+  $(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target === $(id)) lbxHero($(id));
   }),
 );
 
@@ -686,7 +709,12 @@ function shStep(d, off) {
         drawShade();
       }),
     )
-    .catch(e => toast('Could not open that shade: ' + (e?.message || e)));
+    .catch(e => {
+      $('lbxI')
+        .getAnimations()
+        .forEach(a => a.cancel());
+      toast('Could not open that shade: ' + (e?.message || e));
+    });
 }
 $('dPrev').onclick = () => step(-1);
 $('dNext').onclick = () => step(1);
@@ -788,6 +816,11 @@ $('dBack').onclick = closeDetail;
   );
 }
 addEventListener('keydown', e => {
+  if (lbxOn()) {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d && galReal($('lbxI').firstElementChild).length > 1) galStep($('lbxI'), d);
+    return;
+  }
   if ($('dlg').open || $('detail').hidden || !$('cpick').hidden || e.target.closest?.('input,textarea,select')) return;
   if (e.key === 'ArrowRight') step(1);
   if (e.key === 'ArrowLeft') step(-1);
