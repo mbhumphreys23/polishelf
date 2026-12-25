@@ -105,7 +105,7 @@ const awManis = () =>
     .reverse();
 const noTop = m => m.ps.filter(p => !isTopper(p) && !fins(p).includes('base'));
 const seasonOf = d => Math.floor((+d.slice(5, 7) % 12) / 3);
-const COUPON_MIN = 10; // a brand needs this many of your bottles before wearing them all is a feat
+const COUPON_AT = 25; // manis for the free polish
 const AWARDS = [
   {
     k: 'spectrum',
@@ -118,17 +118,11 @@ const AWARDS = [
     },
   },
   {
-    k: 'bottle',
-    n: 'No Bottle Left Behind',
-    d: 'You’ve worn every polish you own from one brand.',
+    k: 'manis',
+    n: 'Polish Pro',
+    d: `You’ve logged ${COUPON_AT} manis.`,
     coupon: true,
-    test: M => {
-      const w = new Set(M.flatMap(m => m.ps.map(p => p.id)));
-      return brandOrder.some(b => {
-        const l = all.filter(p => p.brand === b && !fins(p).includes('base'));
-        return l.length >= COUPON_MIN && l.every(p => w.has(p.id));
-      });
-    },
+    test: M => new Set(M.map(m => m.d)).size >= COUPON_AT, // one a day at most
   },
   {
     k: 'seasons',
@@ -293,14 +287,14 @@ function awUse(a) {
 let couponBusy = false;
 async function couponTell() {
   const a = awGet();
-  if (couponBusy || !a.got.bottle || (!a.tell && !a.want)) return;
+  if (couponBusy || !a.got.manis || (!a.tell && !a.want)) return;
   couponBusy = true;
   try {
     if (a.tell) {
       await noteSend(
         'idea',
         'Free polish coupon earned!',
-        'The secret achievement “No Bottle Left Behind” was found. It comes with a coupon for one free polish.',
+        `The secret achievement “Polish Pro” was found, for logging ${COUPON_AT} manis. It comes with a coupon for one free polish.`,
       );
       awSet({ ...awGet(), tell: 0 });
     }
