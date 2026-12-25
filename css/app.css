@@ -5568,7 +5568,7 @@ body.scr #vbar {
   width: 100%;
   max-width: none;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover !important;
   filter: none;
   -webkit-mask-image: none;
   mask-image: none;
@@ -5620,21 +5620,31 @@ body.scr #vbar {
   box-shadow: none;
   scroll-snap-align: start;
 }
+/* the diary shows whole photos, tall or wide; the small ones elsewhere are cropped square */
 .mpics button {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  min-height: 0;
   border-radius: 16px;
 }
-.mpics.many button {
-  width: 72%;
-  aspect-ratio: 1;
+.mpics img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
 }
-.mpics img,
+.mpics.many button {
+  width: auto;
+  max-width: 92%;
+  height: 250px;
+}
+.mpics.many img {
+  width: auto;
+  height: 100%;
+}
 .wpics img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover !important;
 }
 .mch {
   display: flex;
@@ -5745,7 +5755,7 @@ body.scr #vbar {
 .dyph img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover !important;
   border-radius: 16px;
 }
 .dyph span button {
