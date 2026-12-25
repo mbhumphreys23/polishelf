@@ -286,7 +286,8 @@ photosReady.then(() =>
   LocalDB.collection().onSnapshot(snap => {
     const docs = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p && p.name);
     DOCS = docs;
-    WISH = docs.filter(p => p.wish);
+    // brands A to Z, then names A to Z: the Wishlist and the gift list both keep this order
+    WISH = docs.filter(p => p.wish).sort((a, b) => (a.brand || '').localeCompare(b.brand || '') || a.name.localeCompare(b.name));
     all = docs.filter(p => !p.wish && !p.combo && !p.design && !p.hand && !p.mani);
     byId = Object.fromEntries(all.map(p => [p.id, p]));
     brandOrder = [...new Set([...all].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).map(p => p.brand))];
