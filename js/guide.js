@@ -228,7 +228,10 @@ const ABOUT = [
   [
     'Wishlist and shops',
     [
-      ['Wishlist', 'Tap “♡ Wishlist” on any shop shade you don’t own. “Share as a gift list” sends the whole list to someone.'],
+      [
+        'Wishlist',
+        'Tap “♡ Wishlist” on any shop shade you don’t own. Use the Brand box to see one brand at a time. “Share as a gift list” sends the whole list to someone.',
+      ],
       ['Shop updates', 'New shades, restocks, sales, retiring and sold out shades. Find it on Home or in the ≡ menu under Shop.'],
       [
         'Retired color',
