@@ -237,7 +237,7 @@ const ABOUT = [
     [
       [
         'Try it on',
-        'Add a photo of your hand, fit a shape to each nail, then paint them with any polish you own. The paint comes from the nail in its swatch photo.',
+        'Add a photo of your hand and tap each nail to put an oval on it. Pull its edges to fit and turn it with the round arrow. You can crop the photo at any time. Then paint them with any polish you own. The paint comes from the nail in its swatch photo.',
       ],
       ['Brand binders', 'See how much of each brand you own. Tap a brand to see your shades.'],
       ['Mani diary', 'A calendar of what you wore, filled in from the dates you log.'],
