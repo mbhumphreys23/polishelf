@@ -29,6 +29,7 @@ const SHELL = [
   'js/colorcheck.js',
   'js/guide.js',
   'js/import.js',
+  'js/achieve.js',
   'js/start.js',
   'js/tryon.js',
   'manifest.webmanifest',

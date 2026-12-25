@@ -189,7 +189,7 @@ const asData = b =>
   });
 // a backup holds the collection, your photos and how you set the app up
 const BKK = 'varnish-vault-backup-at',
-  PREFS = ['swatchbook-theme', 'swatchbook-xorder', 'swatchbook-skin'];
+  PREFS = ['swatchbook-theme', 'swatchbook-xorder', 'swatchbook-skin', 'varnish-vault-awards', 'varnish-vault-icon'];
 const saveFile = (blob, name) => {
   const a = document.createElement('a'),
     u = URL.createObjectURL(blob);

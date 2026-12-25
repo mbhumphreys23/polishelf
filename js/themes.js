@@ -242,10 +242,70 @@ const FUN = [
     pop: '#ffd1dc',
     bgi: "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'130'%20height%3D'130'%20viewBox%3D'0%200%20130%20130'%3E%3Cpath%20transform%3D'translate(24%2026)%20rotate(20)%20scale(1.3)'%20d%3D'M0%208C-6%204-6-4-2-8L0-5%202-8C6-4%206%204%200%208z'%20fill%3D'%23ffc8d6'%2F%3E%3Cpath%20transform%3D'translate(96%2044)%20rotate(-40)%20scale(1)'%20d%3D'M0%208C-6%204-6-4-2-8L0-5%202-8C6-4%206%204%200%208z'%20fill%3D'%23ffd9e3'%2F%3E%3Cpath%20transform%3D'translate(56%20104)%20rotate(80)%20scale(1.2)'%20d%3D'M0%208C-6%204-6-4-2-8L0-5%202-8C6-4%206%204%200%208z'%20fill%3D'%23ffbfd0'%2F%3E%3Cpath%20transform%3D'translate(118%20118)%20rotate(10)%20scale(0.8)'%20d%3D'M0%208C-6%204-6-4-2-8L0-5%202-8C6-4%206%204%200%208z'%20fill%3D'%23ffe2ea'%2F%3E%3Cpath%20transform%3D'translate(70%2020)%20rotate(-10)%20scale(0.7)'%20d%3D'M0%208C-6%204-6-4-2-8L0-5%202-8C6-4%206%204%200%208z'%20fill%3D'%23d6e8ff'%2F%3E%3C%2Fsvg%3E\")",
   },
+  {
+    k: 'seasons',
+    sec: 'seasons', // found, not given: listed only once that achievement is earned (js/achieve.js)
+    n: 'Four Seasons',
+    d: 'Blossom, sunshine, falling leaves and snow',
+    c: { bg: '#f5f1e4', ink: '#26382f', acc: '#b84f1c', card: '#fffdf7' },
+    fh: 'Gloock',
+    fb: 'Figtree',
+    w: 'Figtree:wght@400;500;600;700;800',
+    lil: '#a9cfe6',
+    pop: '#f3c14b',
+    bgi: "url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%20viewBox='0%200%20170%20170'%3E%3Cg%20transform='translate(38%2040)'%3E%3Cellipse%20rx='4.5'%20ry='8'%20cy='-8'%20transform='rotate(0)'%20fill='%23f3b3c3'/%3E%3Cellipse%20rx='4.5'%20ry='8'%20cy='-8'%20transform='rotate(72)'%20fill='%23f3b3c3'/%3E%3Cellipse%20rx='4.5'%20ry='8'%20cy='-8'%20transform='rotate(144)'%20fill='%23f3b3c3'/%3E%3Cellipse%20rx='4.5'%20ry='8'%20cy='-8'%20transform='rotate(216)'%20fill='%23f3b3c3'/%3E%3Cellipse%20rx='4.5'%20ry='8'%20cy='-8'%20transform='rotate(288)'%20fill='%23f3b3c3'/%3E%3Ccircle%20r='3.6'%20fill='%23f3c14b'/%3E%3C/g%3E%3Cg%20transform='translate(124%2044)'%3E%3Ccircle%20r='8'%20fill='%23f3c14b'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(0)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(45)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(90)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(135)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(180)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(225)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(270)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M0-12V-17'%20transform='rotate(315)'%20stroke='%23f3c14b'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20transform='translate(42%20126)%20rotate(28)'%3E%3Cpath%20d='M0%2015C-11%207-10-7%200-15%2010-7%2011%207%200%2015z'%20fill='%23d9793a'/%3E%3Cpath%20d='M0-10V20'%20stroke='%23b4531f'%20stroke-width='1.6'/%3E%3C/g%3E%3Cg%20transform='translate(126%20128)'%3E%3Cg%20stroke='%238fbcd8'%20stroke-width='2.2'%20stroke-linecap='round'%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(0)'/%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(60)'/%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(120)'/%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(180)'/%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(240)'/%3E%3Cpath%20d='M0%200V-14M0-9l-4-4M0-9l4-4'%20fill='none'%20transform='rotate(300)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+    v: 0.4,
+  },
+  {
+    k: 'graveyard',
+    sec: 'dead', // found, not given: listed only once that achievement is earned (js/achieve.js)
+    n: 'Graveyard Garden',
+    d: 'Moonlit stones with flowers growing back',
+    c: { bg: '#171c22', ink: '#e6ece4', acc: '#8fd6b0', card: '#222a32' },
+    fh: 'Creepster',
+    fb: 'Alegreya Sans',
+    w: 'Alegreya+Sans:wght@400;500;700;800',
+    lil: '#5d7186',
+    pop: '#e58fb0',
+    bgi: "url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='150'%20viewBox='0%200%20150%20150'%3E%3Cg%20transform='translate(40%2044)'%3E%3Cpath%20d='M-15%2020V-6a15%2015%200%200%201%2030%200V20z'%20fill='%2334414c'/%3E%3Cpath%20d='M0-10V6M-6-4H6'%20stroke='%23566572'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M-22%2020H22'%20stroke='%234a7a63'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20transform='translate(112%2040)%20scale(.9)'%3E%3Cpath%20d='M0%2016V0'%20stroke='%234a7a63'%20stroke-width='2.4'/%3E%3Cpath%20d='M0%2010q7-1%208-7-7%200-8%207'%20fill='%234a7a63'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(0)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(72)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(144)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(216)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(288)'%20fill='%23a8637c'/%3E%3Ccircle%20r='2.4'%20fill='%23d9b25f'/%3E%3C/g%3E%3Cg%20transform='translate(36%20116)%20scale(.9)'%3E%3Cpath%20d='M0%2016V0'%20stroke='%234a7a63'%20stroke-width='2.4'/%3E%3Cpath%20d='M0%2010q7-1%208-7-7%200-8%207'%20fill='%234a7a63'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(0)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(72)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(144)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(216)'%20fill='%23a8637c'/%3E%3Cellipse%20rx='3.2'%20ry='5'%20cy='-6'%20transform='rotate(288)'%20fill='%23a8637c'/%3E%3Ccircle%20r='2.4'%20fill='%23d9b25f'/%3E%3C/g%3E%3Cg%20transform='translate(110%20112)%20scale(.85)'%3E%3Cpath%20d='M-15%2020V-6a15%2015%200%200%201%2030%200V20z'%20fill='%2334414c'/%3E%3Cpath%20d='M0-10V6M-6-4H6'%20stroke='%23566572'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M-22%2020H22'%20stroke='%234a7a63'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E\")",
+    v: 0.35,
+  },
+  {
+    k: 'laboratory',
+    sec: 'scientist', // found, not given: listed only once that achievement is earned (js/achieve.js)
+    n: 'Secret Laboratory',
+    d: 'Bubbling flasks, slime green and violet',
+    c: { bg: '#e9f9e6', ink: '#14332b', acc: '#7a35c9', card: '#ffffff' },
+    fh: 'Londrina Solid',
+    fb: 'IBM Plex Sans',
+    w: 'IBM+Plex+Sans:wght@400;500;600;700',
+    lil: '#9be0a0',
+    pop: '#e9f55a',
+    bgi: "url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='150'%20viewBox='0%200%20150%20150'%3E%3Cg%20transform='translate(38%2042)%20rotate(-10)'%3E%3Cpath%20d='M-5-18V-5L-15%2013a4%204%200%200%200%204%206H11a4%204%200%200%200%204-6L5-5V-18z'%20fill='%23fff'%20stroke='%235e8f7d'%20stroke-width='2.4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M-10%206H10l4.500%208a3%203%200%200%201-3%204.500H-11.500a3%203%200%200%201-3-4.500z'%20fill='%23a06be0'/%3E%3Cpath%20d='M-8-18H8'%20stroke='%235e8f7d'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20transform='translate(112%20108)%20rotate(12)'%3E%3Cpath%20d='M-5-18V-5L-15%2013a4%204%200%200%200%204%206H11a4%204%200%200%200%204-6L5-5V-18z'%20fill='%23fff'%20stroke='%235e8f7d'%20stroke-width='2.4'%20stroke-linejoin='round'/%3E%3Cpath%20d='M-10%206H10l4.500%208a3%203%200%200%201-3%204.500H-11.500a3%203%200%200%201-3-4.500z'%20fill='%236cd06f'/%3E%3Cpath%20d='M-8-18H8'%20stroke='%235e8f7d'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%238bcf9a'%20stroke-width='2.2'%3E%3Ccircle%20cx='108'%20cy='34'%20r='8'/%3E%3Ccircle%20cx='124'%20cy='50'%20r='4.500'/%3E%3Ccircle%20cx='34'%20cy='112'%20r='9'/%3E%3Ccircle%20cx='52'%20cy='98'%20r='4.500'/%3E%3C/g%3E%3C/svg%3E\")",
+    v: 0.35,
+  },
+  {
+    k: 'lacquer',
+    sec: 'mono', // found, not given: listed only once that achievement is earned (js/achieve.js)
+    n: 'Black Lacquer',
+    d: 'Black, white and houndstooth, so your polish is the only color',
+    c: { bg: '#f3f3f1', ink: '#141414', acc: '#141414', card: '#ffffff' },
+    fh: 'Playfair Display',
+    fb: 'Inter',
+    w: 'Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700',
+    lil: '#cfcfcd',
+    pop: '#e4e4e2',
+    bgi: "url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M0%200h16v16H0zM16%200l8%208V0zM16%2016h8l8%208v8l-8-8h-8zM0%2016l8%208H0zM8%2024l8%208H8z'%20fill='%23d9d9d6'/%3E%3C/svg%3E\")",
+    v: 0.45,
+  },
 ];
 FUN.forEach(f => THEMES.push([f.k, f.n, f.d, f.c, f]));
 const funURL = f =>
   'https://fonts.googleapis.com/css2?family=' + (f.w.includes('&family=') ? f.w : f.fh.replace(/ /g, '+') + '&family=' + f.w) + '&display=swap';
+const fontsURL = l =>
+  'https://fonts.googleapis.com/css2?' +
+  [...new Set(l.flatMap(f => funURL(f).split('?')[1].replace('&display=swap', '').split('&')))].join('&') +
+  '&display=swap';
 const fontLink = (id, href) => {
   let l = document.getElementById(id);
   if (!l) {
@@ -334,12 +394,8 @@ function themeLoad() {
   if (SCR === 'settings') drawSettings();
 }
 function drawThemes() {
-  fontLink(
-    'thfAll',
-    'https://fonts.googleapis.com/css2?' +
-      [...new Set(FUN.flatMap(f => funURL(f).split('?')[1].replace('&display=swap', '').split('&')))].join('&') +
-      '&display=swap',
-  );
+  const fun = FUN.filter(f => !f.sec || awHas(f.sec));
+  fontLink('thfAll', fontsURL(fun));
   if (!document.getElementById('thxAll')) {
     const st = document.createElement('style');
     st.id = 'thxAll';
@@ -353,14 +409,14 @@ function drawThemes() {
     return Math.max(x, y) / Math.min(x, y);
   };
   const low = contrast(c.ink, c.bg) < 4.5 || contrast(c.ink, c.card) < 4.5;
-  scrHTML(`<div class="set"><div class="sec"><h3>Fun themes</h3><p>Each one changes the colors, the fonts and a little pattern behind everything. Your polish colors never change.</p><div class="themes fun">${FUN.map(f => `<button class="thm" data-t="${f.k}" aria-pressed="${TH.id === f.k && !TH.c}" style="color:${f.c.ink}"><span class="mini" style="background:${f.c.card}"><i style="width:40%;background:${f.c.ink}"></i><i style="width:22%;background:${f.c.acc}"></i></span><b style="font-family:'${f.fh}',var(--fh)">${esc(f.n)}</b><small style="font-family:'${f.fb}',var(--fb)">${esc(f.d)}</small></button>`).join('')}</div></div>
+  scrHTML(`<div class="set"><div class="sec"><h3>Fun themes</h3><p>Each one changes the colors, the fonts and a little pattern behind everything. Your polish colors never change.</p><div class="themes fun">${fun.map(f => `<button class="thm" data-t="${f.k}" aria-pressed="${TH.id === f.k && !TH.c}" style="color:${f.c.ink}"><span class="mini" style="background:${f.c.card}"><i style="width:40%;background:${f.c.ink}"></i><i style="width:22%;background:${f.c.acc}"></i></span><b style="font-family:'${f.fh}',var(--fh)">${esc(f.n)}</b><small style="font-family:'${f.fb}',var(--fb)">${esc(f.d)}</small></button>`).join('')}</div></div>
   <div class="sec"><h3>Simple colors</h3><p>Just the colors, with the original fonts.</p><div class="themes">${THEMES.filter(t => !t[4])
     .map(([k, l, d, t]) => {
       const x = t || { bg: '#f6f2fb', ink: '#241640', acc: '#dc1f5b', card: '#ffffff' };
       return `<button class="thm" data-t="${k}" aria-pressed="${TH.id === k && !TH.c}" style="background:${x.bg};color:${x.ink}"><span class="mini" style="background:${x.card}"><i style="width:40%;background:${x.ink}"></i><i style="width:22%;background:${x.acc}"></i></span><b>${l}</b><small>${d}</small></button>`;
     })
     .join('')}</div></div>
-  <div class="sec"><h3>Your own colors</h3><p>Change any of these to make a custom theme.</p><div class="cols">${[
+  ${iconsHTML()}<div class="sec"><h3>Your own colors</h3><p>Change any of these to make a custom theme.</p><div class="cols">${[
     ['bg', 'Background', 'Behind everything'],
     ['ink', 'Text', 'Words and icons'],
     ['acc', 'Accent', 'Buttons and highlights'],
@@ -433,26 +489,30 @@ function drawHelp() {
 // notes go to Matt's Google Form (Type, Summary, Details, App info)
 const HELPF = 'https://docs.google.com/forms/d/e/1FAIpQLSfW1HD0MLuvOD8v53WjG5CnbDlPWc9_MTPfoc5woC77Eo_10g/formResponse';
 const HELPE = { kind: 'entry.274572337', title: 'entry.302760315', text: 'entry.662814891', info: 'entry.446276258' };
+const noteSend = (kind, title, text) =>
+  fetch(HELPF, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: new URLSearchParams({
+      [HELPE.kind]: kind === 'bug' ? 'Something’s wrong' : 'Idea or request',
+      [HELPE.title]: title,
+      [HELPE.text]: text,
+      [HELPE.info]: `Version ${APPV} · theme ${TH.id} · ${navigator.userAgent}`,
+    }),
+  });
 let helpBusy = false;
 async function helpSend() {
   if (helpBusy) return;
   const d = { kind: 'bug', title: '', text: '', ...helpGet() };
   if (!d.title.trim() && !d.text.trim()) return;
-  const th = TH.id === 'custom' ? 'custom' : TH.id,
-    btn = $('hSend');
+  const btn = $('hSend');
   helpBusy = true;
   if (btn) {
     btn.disabled = true;
     btn.textContent = 'Sending…';
   }
-  const f = new URLSearchParams({
-    [HELPE.kind]: d.kind === 'bug' ? 'Something’s wrong' : 'Idea or request',
-    [HELPE.title]: d.title.trim(),
-    [HELPE.text]: d.text.trim(),
-    [HELPE.info]: `Version ${APPV} · theme ${th} · ${navigator.userAgent}`,
-  });
   try {
-    await fetch(HELPF, { method: 'POST', mode: 'no-cors', body: f });
+    await noteSend(d.kind, d.title.trim(), d.text.trim());
     helpSet({ kind: d.kind });
     toast('Thanks! Your note was sent.');
     drawHelp();

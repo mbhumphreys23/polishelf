@@ -10,6 +10,7 @@ const SCRT = {
   designs: 'Designs',
   value: 'Collection value',
   audit: 'Color audit',
+  awards: 'Achievements',
   alerts: 'Shop alerts',
   settings: 'Settings',
   themes: 'Themes',
@@ -84,6 +85,7 @@ function drawScr() {
     designs: drawDesigns,
     value: drawValue,
     audit: drawAudit,
+    awards: drawAwards,
     alerts: drawAlerts,
     settings: drawSettings,
     themes: drawThemes,
@@ -634,6 +636,10 @@ const XART = {
   audit: {
     bg: '#ffdcc7',
     svg: '<rect x="16" y="14" width="44" height="46" rx="9" fill="#dc1f5b"/><path d="M38 14h13a9 9 0 0 1 9 9v28a9 9 0 0 1-9 9H38z" fill="#3b6bd6"/><circle cx="62" cy="45" r="15" fill="#fff" fill-opacity=".35" stroke="#241640" stroke-width="6"/><path d="M73 56l11 11" stroke="#241640" stroke-width="8" stroke-linecap="round"/>',
+  },
+  awards: {
+    bg: '#4a1a5c',
+    svg: '<path d="M30 14h40v18a20 20 0 0 1-40 0z" fill="#d9b25f"/><path d="M30 19H19c0 12 5 18 13 19M70 19h11c0 12-5 18-13 19" fill="none" stroke="#d9b25f" stroke-width="5" stroke-linecap="round"/><path d="M46 50h8v9h-8z" fill="#b08d42"/><rect x="35" y="58" width="30" height="8" rx="3" fill="#ead5a7"/><path d="M36 18v13a14 14 0 0 0 5 11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/><text x="51" y="39" text-anchor="middle" font-family="Gabarito,system-ui,sans-serif" font-weight="800" font-size="22" fill="#4a1a5c">?</text><path d="M84 46l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8zM15 50l1.5 3.6 3.6 1.5-3.6 1.5-1.5 3.6-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#ffd45c"/>',
   },
 };
 function drawExplore() {
