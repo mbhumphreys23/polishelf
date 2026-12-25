@@ -18,7 +18,7 @@ const TOUR = [
   {
     tab: 'add',
     t: 'Add a polish',
-    d: 'Pick a brand, tap your shade, and the photo and color fill themselves in. Don’t own it yet? Tap ♡ and it goes on your Wishlist.',
+    d: 'Pick a brand, tap your color, and the photo and color fill themselves in. Don’t own it yet? Tap ♡ and it goes on your Wishlist.',
   },
   {
     tab: 'explore',
@@ -214,12 +214,13 @@ const ABOUT = [
   [
     'Adding polishes',
     [
-      ['From a shop list', 'Tap Add, pick a brand, find your shade and tap “+ Add to collection”. The photo, color and finish come with it.'],
-      ['A whole set', 'In a brand’s list, choose “Collections and sets” to add several shades at once.'],
+      ['From a shop list', 'Tap Add, pick a brand, find your color and tap “+ Add to collection”. The photo, color and finish come with it.'],
+      ['A whole set', 'In a brand’s list, choose “Collections and sets” to add several colors at once.'],
       [
         'Scan a barcode',
         'Tap the barcode button beside the search under Add and point the camera at the bottle or box. Holo Taco, Mooncat and Maniology share most of their barcodes; for other brands, search by name.',
       ],
+      ['Sort a brand’s list', 'Inside a brand, “Sort by” puts the colors in stock first, with the sold out ones below, or goes by name.'],
       ['Search every brand', 'The search at the top of Add looks through all the shop lists at once.'],
       ['By hand', 'Can’t find the brand? Choose “Another brand” and type in the details.'],
     ],

@@ -93,6 +93,8 @@ let hDepth = 0,
   hPend = 0,
   hFromPop = false;
 if (HIST && history.state?.pl) history.replaceState(null, '');
+// the app puts every screen back where it was itself; the browser doing it too undid "start at the top" after a sort in the menu
+if (HIST) history.scrollRestoration = 'manual';
 function hPush() {
   if (!HIST) return;
   hDepth++;
@@ -219,9 +221,10 @@ $('menu').onclick = e => {
       document.body.classList.add('coll');
     }
     render();
-    scrollTo({ top: 0, behavior: 'instant' });
   } else if (COLL) render();
   else showColl(true);
+  // a new order or view always starts at the top of the list
+  scrollTo({ top: 0, behavior: 'instant' });
   $('viewBtn').focus();
 };
 $('menu').addEventListener('keydown', e => {
