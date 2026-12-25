@@ -5633,11 +5633,11 @@ body.scr #vbar {
 }
 .mpics.many button {
   width: auto;
-  max-width: 92%;
   height: 250px;
 }
 .mpics.many img {
   width: auto;
+  max-width: none;
   height: 100%;
 }
 .wpics img {
