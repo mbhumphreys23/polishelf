@@ -291,6 +291,7 @@ photosReady.then(() =>
     byId = Object.fromEntries(all.map(p => [p.id, p]));
     brandOrder = [...new Set([...all].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).map(p => p.brand))];
     alertsOld = true;
+    awCheck();
     // a polish or shop screen on top hides everything under it, so that part waits until it closes
     if (!$('detail').hidden || !$('picker').hidden) DIRTY = true;
     else render();
@@ -335,6 +336,7 @@ function newDay() {
 let newer = false,
   touched = false;
 const midway = () =>
+  wonOn() ||
   tourOn() ||
   impOn() ||
   dyOn() ||

@@ -260,13 +260,14 @@ const ABOUT = [
       ['Designs', 'Plan a full set of nails, or start from an idea made with your own polishes.'],
       ['Collection value', 'What your bottles would cost at today’s full shop prices.'],
       ['Color audit', 'Finds polishes whose saved color doesn’t match their photo, so you can fix them.'],
+      ['Achievements', 'A few surprises are hidden in the app, and each one unlocks something. How to find them is a secret.'],
       ['Move the tiles', 'Hold a tile in Explore, then drag it where you want it.'],
     ],
   ],
   [
     'Settings and your data',
     [
-      ['Themes', 'Change the colors, fonts and background pattern, or choose your own colors.'],
+      ['Themes', 'Change the colors, fonts and background pattern, or choose your own colors. Themes and app icons you unlock show up here too.'],
       ['Hand photos', 'Choose the skin tone you’d like to see when a shop has more than one. Mooncat has both for most shades.'],
       [
         'Backups',
