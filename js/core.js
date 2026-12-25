@@ -246,8 +246,9 @@ async function restore(f) {
       });
     themeLoad();
     xApply();
-    const n = Object.values(j.polishes).filter(p => p?.name && !p.wish && !p.combo && !p.design && !p.hand && !p.mani).length;
-    toast(`Restored ${n} polishes from the backup.`, () => {
+    const n = Object.values(j.polishes).filter(p => p?.name && !p.wish && !p.combo && !p.design && !p.hand && !p.mani && !p.plate).length,
+      m = Object.values(j.polishes).filter(p => p?.plate).length;
+    toast(`Restored ${n} polishes${m ? ` and ${m} stamping plate${m > 1 ? 's' : ''}` : ''} from the backup.`, () => {
       LocalDB.replace(before);
       Object.entries(old).forEach(([k, v]) => (v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v)));
       themeLoad();

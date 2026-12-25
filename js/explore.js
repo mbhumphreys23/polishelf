@@ -3,6 +3,7 @@ const scrHTML = (h, force) => setHTML($('scr'), h, force);
 // ----- explore screens -----
 const SCRT = {
   binders: 'Brand binders',
+  plates: 'Plates', // the full name doesn't fit a phone's title bar
   diary: 'Mani diary',
   stats: 'Stats',
   map: 'Color map',
@@ -78,6 +79,7 @@ function drawScr() {
   if (!SCR) return;
   ({
     binders: drawBinders,
+    plates: drawPlates,
     diary: drawDiary,
     stats: drawStats,
     map: drawMap,
@@ -535,6 +537,10 @@ const XART = {
   binders: {
     bg: '#ffe9a8',
     svg: '<rect x="12" y="66" width="76" height="4" rx="2" fill="#241640" opacity=".22"/><rect x="17" y="18" width="17" height="48" rx="3" fill="#dc1f5b"/><rect x="20" y="26" width="11" height="7" rx="1.5" fill="#fff" opacity=".9"/><circle cx="25.5" cy="56" r="2.6" fill="#fff" opacity=".7"/><rect x="37" y="11" width="18" height="55" rx="3" fill="#b9a3f5"/><rect x="40" y="19" width="12" height="7" rx="1.5" fill="#fff" opacity=".9"/><circle cx="46" cy="56" r="2.6" fill="#fff" opacity=".7"/><rect x="58" y="22" width="16" height="44" rx="3" fill="#241640"/><rect x="61" y="29" width="10" height="7" rx="1.5" fill="#ffd45c"/><circle cx="66" cy="57" r="2.6" fill="#fff" opacity=".5"/><g transform="rotate(16 80 66)"><rect x="76" y="24" width="13" height="42" rx="3" fill="#ff8fb5"/><rect x="78.5" y="31" width="8" height="6" rx="1.5" fill="#fff" opacity=".9"/></g>',
+  },
+  plates: {
+    bg: '#c9f0e8',
+    svg: '<rect x="12" y="34" width="62" height="38" rx="6" fill="#00a88f"/><rect x="16" y="38" width="54" height="30" rx="3" fill="#fff"/><path d="M26 42l1.9 5.2 5.2 1.9-5.2 1.9L26 56.2l-1.9-5.2-5.2-1.9 5.2-1.9zM45 56c-6-4-8-7-8-9.5a4 4 0 0 1 8-1.2a4 4 0 0 1 8 1.2c0 2.5-2 5.5-8 9.5z" fill="#241640"/><circle cx="61" cy="49" r="5.5" fill="none" stroke="#241640" stroke-width="2.6"/><path d="M20 63h46" stroke="#241640" stroke-width="2.6" stroke-dasharray="4 3"/><g transform="rotate(24 76 30)"><rect x="66" y="10" width="20" height="26" rx="6" fill="#dc1f5b"/><rect x="69" y="14" width="3.2" height="14" rx="1.6" fill="#fff" opacity=".55"/><path d="M64 36h24v3a12 9 0 0 1-24 0z" fill="#ffb3cd"/></g>',
   },
   diary: {
     bg: '#ffd3e2',

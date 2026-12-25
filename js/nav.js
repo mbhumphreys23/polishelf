@@ -15,6 +15,7 @@ const MGRP = [
 const EXPLORE = [
   ['tryon', 'Try it on'],
   ['binders', 'Brand binders'],
+  ['plates', 'Stamping plates'],
   ['diary', 'Mani diary'],
   ['stats', 'Stats'],
   ['map', 'Color map'],
@@ -48,7 +49,8 @@ function drawMenu() {
           ([k, l]) =>
             `<button role="menuitemradio" aria-checked="${COLL && !SCR && S.view === k}" data-v="${k}">${l}<small>${k === 'favorites' ? all.filter(p => p.fav).length : k === 'nophoto' ? all.filter(p => !hasPic(p)).length : k === 'all' ? all.length : ''}</small></button>`,
         )
-        .join('');
+        .join('') +
+      `<button role="menuitemradio" aria-checked="${SCR === 'plates'}" data-x="plates">Stamping plates<small>${PLATES.length || ''}</small></button>`;
   if (MSUB === 'sort')
     $('menu').innerHTML =
       back +
@@ -136,6 +138,7 @@ function closeTop(pop) {
   if (wonOn()) wonClose();
   else if (impOn()) impClose();
   else if (dyOn()) dyClose();
+  else if (pfOn()) pfClose();
   else if (tourOn()) tourClose(true);
   else if (TRY?.on()) {
     if (!pop) return false;
@@ -147,6 +150,7 @@ function closeTop(pop) {
   else if (g.open) {
     if (!g.dataset.closing) closeDlg();
   } else if (!$('menu').hidden) menuOpen(false);
+  else if (plOn()) plClose();
   else if (!d.hidden && !d.dataset.closing && d.classList.contains('overpk')) closeDetail();
   else if (!P.hidden && !P.dataset.closing) pkPop();
   else if (!d.hidden && !d.dataset.closing) closeDetail();
@@ -306,6 +310,7 @@ $('tabbar').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
   const t = b.dataset.t;
+  plClose();
   if (t === 'home') {
     goHome();
     return;
@@ -389,6 +394,7 @@ function swipeCtx() {
 }
 function pageCtx() {
   if ($('dlg').open || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy) return null;
+  if (plOn()) return pfOn() ? null : { k: 'l' + PL.at, els: [$('plate').querySelector('.dwrap')], has: plHas, go: plStep };
   if (!$('detail').hidden) {
     if ($('detail').dataset.closing) return null;
     const l = detList(),
@@ -425,7 +431,7 @@ function pageCtx() {
       };
 }
 function swipeOk(t) {
-  if (!t.closest('#app,#picker,#detail,#lbx') || t.closest('input,select,textarea')) return false;
+  if (!t.closest('#app,#picker,#detail,#plate,#lbx') || t.closest('input,select,textarea')) return false;
   if (t.closest('#hero,#shHero,#lbxI')?.querySelectorAll('.hp').length > 1) return false; // a polish with several photos: this flips the photos
   for (let el = t; el && el !== document.body; el = el.parentElement) {
     const c = getComputedStyle(el);

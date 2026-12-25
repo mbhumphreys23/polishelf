@@ -226,6 +226,7 @@ const ABOUT = [
       ],
       ['Sort a brand’s list', 'Inside a brand, “Sort by” puts the colors in stock first, with the sold out ones below, or goes by name.'],
       ['Search every brand', 'The search at the top of Add looks through all the shop lists at once.'],
+      ['Stamping plates', 'At the bottom of the brand list under Add. Tap + on each plate you own.'],
       ['By hand', 'Can’t find the brand? Choose “Another brand” and type in the details.'],
     ],
   ],
@@ -252,6 +253,10 @@ const ABOUT = [
         'Add a photo of your hand and tap each nail to put an oval on it. Pull its edges to fit and turn it with the round arrow. You can crop the photo at any time. Then paint them with any polish you own. The paint comes from the nail in its swatch photo.',
       ],
       ['Brand binders', 'See how much of each brand you own. Tap a brand to see your shades.'],
+      [
+        'Stamping plates',
+        'Keep track of the plates you own. Every Maniology plate is listed: search by name, by the number on the plate, or by theme, and tap + if you have it. Open one to see its designs and add notes or your own photo. Plates from other brands can be added by hand.',
+      ],
       [
         'Mani diary',
         'A calendar of your manis. Tap “+ Add a mani” or any day to add photos, notes and the polishes you used. Each polish’s count goes up by itself.',

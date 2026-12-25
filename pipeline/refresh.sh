@@ -13,6 +13,7 @@ python3 fetch.py; REPO="$REPO" python3 crackedpages.py; REPO="$REPO" python3 bui
 python3 extras.py 2>/dev/null; python3 xdedupe.py 2>/dev/null; REPO="$REPO" python3 manicat.py; REPO="$REPO" python3 mooncat.py; REPO="$REPO" python3 ilnpcat.py; REPO="$REPO" python3 cirquecat.py; REPO="$REPO" python3 crackedcat.py; python3 addurl.py
 python3 sitecat.py "$REPO"
 REPO="$REPO" python3 barcodes.py
+python3 plates.py "$REPO" raw/maniology.json || echo "stamping plates not updated"
 rm -rf "$REPO/pipeline/state/catalog"; cp -r out/catalog "$REPO/pipeline/state/catalog"
 python3 pack.py
 python3 publist.py "$REPO/pipeline/state/pubhash.json" out/pub/catalog "$W/changed.txt"

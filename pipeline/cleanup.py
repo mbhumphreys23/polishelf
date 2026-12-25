@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 repo = sys.argv[1]; used = set()
 for f in os.listdir(repo + '/catalog'):
-    if f.endswith('.json') and f not in ('index.json', 'barcodes.json'):
+    if f.endswith('.json') and f not in ('index.json', 'barcodes.json', 'plates.json'):
         for it in json.load(open(f'{repo}/catalog/{f}'))['items']:
             for k in ('img', 'img2'):
                 if it.get(k): used.add(os.path.basename(it[k]))
