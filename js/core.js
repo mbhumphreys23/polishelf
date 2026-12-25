@@ -246,7 +246,7 @@ async function restore(f) {
       });
     themeLoad();
     xApply();
-    const n = Object.values(j.polishes).filter(p => p?.name && !p.wish && !p.combo && !p.design && !p.hand).length;
+    const n = Object.values(j.polishes).filter(p => p?.name && !p.wish && !p.combo && !p.design && !p.hand && !p.mani).length;
     toast(`Restored ${n} polishes from the backup.`, () => {
       LocalDB.replace(before);
       Object.entries(old).forEach(([k, v]) => (v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v)));
@@ -513,6 +513,8 @@ const worn = p =>
         .sort()
         .reverse()
     : [];
+// how often a polish was used, in words: once, twice, 3 times
+const times = n => (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times');
 const today = () => ymd(Date.now());
 const fmtD = s => {
   const [y, m, d] = s.split('-').map(Number);

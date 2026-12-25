@@ -252,10 +252,7 @@ $('home').addEventListener(
     if (w) {
       e.stopImmediatePropagation();
       const p = byId[w.dataset.wear];
-      if (p)
-        upd(p.id, { worn: [...new Set([...worn(p), today()])].sort(), ...(p.queue ? { queue: null } : {}) })?.then(() =>
-          toast(`Wearing ${p.name} today.`),
-        );
+      if (p) upd(p.id, { worn: [...new Set([...worn(p), today()])].sort(), ...(p.queue ? { queue: null } : {}) })?.then(() => dyWore(p.id));
       return;
     }
     const q = e.target.closest('[data-q]');

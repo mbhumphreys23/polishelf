@@ -4,6 +4,7 @@ const scrHTML = (h, force) => setHTML($('scr'), h, force);
 const SCRT = {
   binders: 'Brand binders',
   diary: 'Mani diary',
+  stats: 'Stats',
   map: 'Color map',
   lab: 'Layering lab',
   designs: 'Designs',
@@ -77,6 +78,7 @@ function drawScr() {
   ({
     binders: drawBinders,
     diary: drawDiary,
+    stats: drawStats,
     map: drawMap,
     lab: drawLab,
     designs: drawDesigns,
@@ -114,85 +116,6 @@ function drawBinders() {
         })
         .join(''),
   );
-}
-let DM = null;
-function drawDiary() {
-  const t = new Date();
-  DM ??= [t.getFullYear(), t.getMonth()];
-  const [Y, M] = DM,
-    td = today();
-  const marks = {};
-  all.forEach(p =>
-    worn(p).forEach(d => {
-      (marks[d] ??= []).push(p);
-    }),
-  );
-  const days = Object.keys(marks).sort();
-  const ws = all.filter(p => worn(p).length).sort((a, b) => lastWorn(b).localeCompare(lastWorn(a)));
-  const on = ws[0] && daysSince(lastWorn(ws[0])) <= 10 ? ws[0] : null;
-  let h = '';
-  if (on) {
-    const c = pcol(on),
-      n = daysSince(lastWorn(on));
-    h += `<button class="dhero${lt(c) ? ' lt' : ''}${hasPic(on) ? ' ph' : ''}" data-id="${esc(on.id)}" style="background:linear-gradient(135deg,${c},${mix(c, '#ffffff', 0.35)})"><span class="t"><span class="k">${n === 0 ? 'Painted today' : n === 1 ? 'Painted yesterday' : 'Painted ' + n + ' days ago'}</span><h3>${esc(on.name)}</h3></span>${art(on, 'dn')}</button>`;
-  } else h += `<p class="lead">Open a polish and tap “Used it today”. Each mani shows up on this calendar in its own color.</p>`;
-  const pad = n => String(n).padStart(2, '0'),
-    key = d => `${Y}-${pad(M + 1)}-${pad(d)}`;
-  const first = new Date(Y, M, 1).getDay(),
-    dim = new Date(Y, M + 1, 0).getDate();
-  // a mani runs from the day it was marked until the next one, up to a week
-  const who = d => {
-    const k = key(d);
-    if (k > td) return null;
-    let best = null;
-    for (let i = days.length - 1; i >= 0; i--) {
-      if (days[i] <= k) {
-        best = days[i];
-        break;
-      }
-    }
-    if (!best) return null;
-    const gap = daysSince(best) - daysSince(k);
-    return gap <= 6 ? { p: marks[best][0], start: best === k } : null;
-  };
-  const mon = new Date(Y, M, 1).toLocaleDateString(undefined, { month: 'long', year: Y === t.getFullYear() ? undefined : 'numeric' });
-  const inMonth = days.filter(d => d.startsWith(`${Y}-${pad(M + 1)}`));
-  h += `<div class="mnav"><h3>${esc(mon)}</h3><div><button data-m="-1" aria-label="Previous month">‹</button><button data-m="1" aria-label="Next month"${Y === t.getFullYear() && M === t.getMonth() ? ' disabled' : ''}>›</button></div></div>`;
-  h +=
-    '<div class="cal">' +
-    ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<div class="dw" aria-hidden="true">${x}</div>`).join('') +
-    '<div></div>'.repeat(first);
-  for (let d = 1; d <= dim; d++) {
-    const w = who(d),
-      k = key(d),
-      col = (first + d - 1) % 7;
-    let band = '',
-      st = '';
-    if (w) {
-      const c = pcol(w.p),
-        prev = d > 1 ? who(d - 1) : null,
-        next = d < dim ? who(d + 1) : null,
-        s = w.start || !prev || prev.p !== w.p || col === 0,
-        e = !next || next.start || next.p !== w.p || col === 6 || k === td;
-      band = `<i class="band${s ? ' s' : ''}${e ? ' e' : ''}${w.start ? '' : ' soft'}" style="background:${c}"></i>`;
-      st = w.start || !lt(c) ? `color:${lt(c) ? 'var(--ink)' : '#fff'}` : '';
-    }
-    h += `<div class="d${k === td ? ' today' : ''}${k > td ? ' fut' : ''}" style="${st}">${band}<span>${d}</span></div>`;
-  }
-  h += '</div>';
-  h +=
-    `<div class="mlist"><div class="rh" style="padding:0 0 4px"><h3>${inMonth.length ? `${inMonth.length} mani${inMonth.length > 1 ? 's' : ''} this month` : 'No manis marked this month'}</h3></div>` +
-    [...inMonth]
-      .reverse()
-      .flatMap(d =>
-        marks[d].map(
-          (p, i) =>
-            `<button class="mrow" data-id="${esc(p.id)}"><span class="sw${hasPic(p) ? ' ph' : ''}">${art(p, 'dl' + d + i, 1)}</span><span><b>${esc(p.name)}</b><small>${esc(p.brand)}, ${esc(fmtD(d))}</small></span></button>`,
-        ),
-      )
-      .join('') +
-    '</div>';
-  scrHTML(h);
 }
 const HUES = [
   ['reds', 0],
@@ -631,6 +554,23 @@ const XART = {
       ]
         .map(([x, y, c]) => '<rect x="' + (x - 4.5) + '" y="' + (y - 5.5) + '" width="9" height="11" rx="4.5" fill="' + c + '"/>')
         .join(''),
+  },
+  stats: {
+    bg: '#d3e6ff',
+    svg:
+      '<rect x="12" y="66" width="76" height="4" rx="2" fill="#241640" opacity=".22"/>' +
+      [
+        [17, 46, '#b9a3f5'],
+        [34, 33, '#ffd45c'],
+        [51, 40, '#5cc6c0'],
+        [68, 16, '#dc1f5b'],
+      ]
+        .map(
+          ([x, y, c]) =>
+            `<path d="M${x} 66V${y + 7}a7 7 0 0 1 14 0V66z" fill="${c}"/><rect x="${x + 3}" y="${y + 5}" width="2.6" height="10" rx="1.3" fill="#fff" opacity=".55"/>`,
+        )
+        .join('') +
+      '<path d="M26 12l2.4 6.6 6.6 2.4-6.6 2.4L26 30l-2.4-6.6L17 21l6.6-2.4z" fill="#241640"/>',
   },
   map: {
     bg: '#241640',

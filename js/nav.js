@@ -4,6 +4,7 @@ const SORTS = [
   ['az', 'Name'],
   ['brand', 'Brand'],
   ['new', 'Newest first'],
+  ['worn', 'Most worn'],
 ];
 const fixedSort = () => S.view === 'recent' || S.view === 'used' || S.view === 'queue';
 const MGRP = [
@@ -15,6 +16,7 @@ const EXPLORE = [
   ['tryon', 'Try it on'],
   ['binders', 'Brand binders'],
   ['diary', 'Mani diary'],
+  ['stats', 'Stats'],
   ['map', 'Color map'],
   ['lab', 'Layering lab'],
   ['designs', 'Designs'],
@@ -129,6 +131,7 @@ function closeTop(pop) {
     d = $('detail'),
     P = $('picker');
   if (impOn()) impClose();
+  else if (dyOn()) dyClose();
   else if (tourOn()) tourClose(true);
   else if (TRY?.on()) {
     if (!pop) return false;

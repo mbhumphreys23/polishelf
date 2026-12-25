@@ -182,9 +182,11 @@ let cur = null,
   heroBusy = null,
   heroMsg = '';
 let toastTm;
-const toast = (t, undo) => {
+// the button says Undo unless it does something else (label)
+const toast = (t, undo, label) => {
   $('toastT').textContent = t;
   $('toastU').hidden = !undo;
+  $('toastU').textContent = label || 'Undo';
   $('toastU').onclick = async () => {
     hideToast();
     try {
@@ -486,11 +488,14 @@ ${reviewHTML(p)}
 ${!hasPic(p) ? `<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand + ' ' + p.name + ' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>` : ''}
 ${(() => {
   const w = worn(p);
-  return `<div class="worn"><h4>${w.length ? `Last used ${esc(ago(w[0]))}` : 'Not used yet'}</h4><p>${w.length ? `Used ${w.length} time${w.length > 1 ? 's' : ''}, most recently ${esc(fmtD(w[0]))}.` : 'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today()) ? ' disabled' : ''}>${w.includes(today()) ? 'Used today ✓' : 'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${
+  return `<div class="worn"><div class="wtop"><span class="wct"><b>${num(w.length)}</b>${w.length === 1 ? 'use' : 'uses'}</span><div><h4>${w.length ? `Last used ${esc(ago(w[0]))}` : 'Not used yet'}</h4><p>${w.length ? `Most recently ${esc(fmtD(w[0]))}.` : 'Mark it when you wear it to keep count.'}</p></div></div><div class="wrow"><button class="pri" id="aWorn"${w.includes(today()) ? ' disabled' : ''}>${w.includes(today()) ? 'Used today ✓' : 'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${dyStrip(p)}<button class="wmani" id="aMani">+ Add mani photos and notes</button>${
     w.length
       ? `<div class="dates">${w
           .slice(0, 12)
-          .map(d => `<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`)
+          .map(
+            d =>
+              `<span><button class="dl" data-mdate="${d}" aria-label="Open the mani from ${esc(fmtD(d))}">${esc(fmtD(d))}</button><button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`,
+          )
           .join('')}${w.length > 12 ? `<span style="padding-right:12px">+${w.length - 12} more</span>` : ''}</div>`
       : ''
   }</div>`;
@@ -526,13 +531,21 @@ $('info').addEventListener('click', e => {
     const nw = [...new Set(w)].sort();
     return upd(p.id, { worn: nw, ...(p.queue && nw.includes(today()) ? { queue: null } : {}) });
   };
-  if (e.target.closest('#aWorn')) setW([...worn(p), today()]);
+  if (e.target.closest('#aWorn')) setW([...worn(p), today()])?.then(() => dyWore(p.id));
+  if (e.target.closest('#aMani')) {
+    const v = $('wDate').value;
+    dyOpen(dyFor(/^\d{4}-\d\d-\d\d$/.test(v) && v <= today() ? v : today(), p.id));
+  }
+  const md = e.target.closest('[data-mdate]');
+  if (md) dyOpen(dyFor(md.dataset.mdate, p.id));
+  const mp = e.target.closest('[data-dypic]');
+  if (mp) dyPic(mp);
   if (e.target.closest('#aWornD')) {
     const v = $('wDate').value;
     if (/^\d{4}-\d\d-\d\d$/.test(v) && v <= today()) setW([...worn(p), v]);
   }
   const rm = e.target.closest('.dates button[data-d]');
-  if (rm) setW(worn(p).filter(d => d !== rm.dataset.d));
+  if (rm) dyDrop(p.id, rm.dataset.d);
   if (e.target.closest('#aPhoto')) {
     $('heroFile').value = '';
     $('heroFile').click();

@@ -177,7 +177,7 @@ const ABOUT = [
       ],
       [
         'Change the order',
-        'Use “Sort by” next to “View by” for color, name, brand or newest first. It also works inside one brand, finish or color.',
+        'Use “Sort by” next to “View by” for color, name, brand, newest first or most worn. It also works inside one brand, finish or color.',
       ],
       [
         'Swipe around',
@@ -188,7 +188,11 @@ const ABOUT = [
   [
     'A polish’s page',
     [
-      ['Log a wear', 'Tap “Used it today”, or pick an earlier date and tap “Add date”. Your diary and picks use these dates.'],
+      ['Log a wear', 'Tap “Used it today”, or pick an earlier date and tap “Add date”. The number beside it counts every use.'],
+      [
+        'Mani photos and notes',
+        'Tap “+ Add mani photos and notes” to save pictures and a few words about a mani. Tap a date to open the mani from that day.',
+      ],
       ['Favorite and Up next', '♡ keeps a polish in Favorites. “+ Up next” lines it up for a future mani, and it leaves the list once you wear it.'],
       [
         'Check color',
@@ -240,7 +244,14 @@ const ABOUT = [
         'Add a photo of your hand and tap each nail to put an oval on it. Pull its edges to fit and turn it with the round arrow. You can crop the photo at any time. Then paint them with any polish you own. The paint comes from the nail in its swatch photo.',
       ],
       ['Brand binders', 'See how much of each brand you own. Tap a brand to see your shades.'],
-      ['Mani diary', 'A calendar of what you wore, filled in from the dates you log.'],
+      [
+        'Mani diary',
+        'A calendar of your manis. Tap “+ Add a mani” or any day to add photos, notes and the polishes you used. Each polish’s count goes up by itself.',
+      ],
+      [
+        'Stats',
+        'How much of your collection you have used, by brand, collection, color or finish, plus your most worn polishes and other fun facts.',
+      ],
       ['Color map', 'Your polishes on a color wheel. Drag around it to find gaps, with shades in stock that would fill them.'],
       [
         'Layering lab',
