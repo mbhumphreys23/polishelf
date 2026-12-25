@@ -4,3 +4,4 @@ catalog
 pipeline
 *.json
 *.md
+js/vendor

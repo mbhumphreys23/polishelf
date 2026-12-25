@@ -167,6 +167,11 @@ function pkPop() {
     pid = pkStack[pkStack.length - 1],
     prev = $(pid);
   hPopped();
+  if (pid === 'pkList' && PKBACK) {
+    pk = PKBACK;
+    PKBACK = null;
+    $('pkSetBack').textContent = $('pkShadeBack').textContent = '← ' + $('pkBrand').textContent;
+  }
   if (PKOLD.delete(pid)) PKDRAW[pid]();
   origin(top);
   top.getAnimations().forEach(a => a.cancel());
@@ -201,7 +206,11 @@ async function openPicker(start = 'pkBrands') {
   P.getAnimations().forEach(a => a.cancel());
   delete P.dataset.closing;
   P.hidden = false;
-  if (start === 'pkBrands') drawBrands();
+  if (start === 'pkBrands') {
+    $('pkAllQ').value = '';
+    drawAll();
+    drawBrands();
+  }
   appBack();
   tabSync();
   document.body.style.overflow = 'hidden';
@@ -282,6 +291,7 @@ async function openBrand(k) {
   const c = (CAT || []).find(x => x.key === k);
   if (!c) return;
   pk = { key: k, chip: 'all', q: '', set: null };
+  PKBACK = null;
   $('pkQ').value = '';
   $('pkBrand').textContent = c.brand;
   $('pkSetBack').textContent = '← ' + c.brand;
@@ -365,6 +375,92 @@ $('pkChips').onclick = e => {
     drawList();
   }
 };
+// open a shade or set from anywhere in Add (search across brands, a scanned barcode)
+let PKBACK = null; // the brand list underneath, put back when the shade closes
+function pkOpen(k, id) {
+  const d = catCache[k],
+    x = d.byId[id],
+    under = pkStack[pkStack.length - 1];
+  PKBACK = under === 'pkList' ? pk : null;
+  pk = { key: k, chip: 'all', q: '', set: null };
+  if (x.s) {
+    pk.set = id;
+    $('pkSetBack').textContent = '← Back';
+    drawSet();
+    pkGo('pkSet');
+  } else {
+    pk.shade = id;
+    $('pkShadeBack').textContent = '← Back';
+    drawShade();
+    pkGo('pkShade');
+  }
+}
+// search every brand's shades at once
+const ALLMAX = 60;
+let allT,
+  allTurn = 0;
+async function drawAll() {
+  const q = $('pkAllQ').value.trim(),
+    turn = ++allTurn,
+    say = t => {
+      $('pkAllN').hidden = !t;
+      $('pkAllN').textContent = t;
+    };
+  $('pkBrandList').hidden = !!q;
+  if (!q) {
+    $('pkAll').hidden = true;
+    return say('');
+  }
+  if ($('pkAll').hidden) say('Searching…');
+  const cats = await allCats();
+  if (turn !== allTurn) return;
+  const hit = finder(q),
+    l = [];
+  for (const d of cats) {
+    const own = all.filter(p => p.brand === d.brand),
+      byCat = {},
+      byName = {};
+    own.forEach(p => {
+      if (p.cat) byCat[p.cat] = p;
+      byName[nk(p.name)] ??= p;
+    });
+    d.items.forEach(x => {
+      if (hit?.([x.n, d.brand, ...(x.co || []), x.cn || ''].join(' '))) l.push({ d, x, own: x.s ? null : byCat[x.id] || byName[nk(x.n)] || null });
+    });
+  }
+  // names that start with the search first, then single shades before sets
+  const w = nk(q),
+    rank = ({ x }) => (nk(x.n).startsWith(w) ? 0 : nk(x.n).includes(w) ? 1 : 2) + (x.s ? 0.5 : 0);
+  l.sort((a, b) => rank(a) - rank(b) || a.x.n.localeCompare(b.x.n));
+  setHTML(
+    $('pkAll'),
+    l
+      .slice(0, ALLMAX)
+      .map(({ d, x, own }, i) => {
+        const p = own || asPolish(x, d.brand);
+        return `<button class="card"${x.s ? ' data-s="1"' : ''} data-k="${esc(d.key)}" data-i="${esc(x.id)}" style="--sw:${pcol(p)}"><div class="th">${own ? art(own, 'al' + i, 1) : cpic(x, d.brand, 'al' + i)}${own ? '<span class="bdg own">On your shelf</span>' : x.s ? '<span class="bdg set">Set</span>' : ''}${x.a ? '' : `<span class="bdg gone">${goneTxt(x, d)}</span>`}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(own ? own.name : tc(x.n))}</span></div><div class="cb">${esc(d.brand)}</div></div></button>`;
+      })
+      .join(''),
+  );
+  $('pkAll').hidden = !l.length;
+  say(
+    !cats.length
+      ? 'Couldn’t load the shop lists. Check your connection.'
+      : !l.length
+        ? 'No shades match that. Clear the search and pick “Another brand” to add it by hand.'
+        : l.length > ALLMAX
+          ? `Showing ${ALLMAX} of ${num(l.length)} matches. Type more to narrow it down.`
+          : `${num(l.length)} match${l.length > 1 ? 'es' : ''}`,
+  );
+}
+$('pkAllQ').oninput = () => {
+  clearTimeout(allT);
+  allT = setTimeout(drawAll, 150);
+};
+$('pkAll').onclick = e => {
+  const c = e.target.closest('.card');
+  if (c) pkOpen(c.dataset.k, c.dataset.i);
+};
 let pkT;
 $('pkQ').oninput = e => {
   clearTimeout(pkT);
@@ -445,26 +541,24 @@ async function addShade(m, brand, coll, i = 0) {
         .replace(/^-|-$/g, '') +
       '-' +
       now.toString(36);
-  await db
-    .doc('polishes/' + id)
-    .set({
-      name: p.name,
-      brand: p.brand,
-      color: p.color,
-      finishes: p.finishes,
-      finish: p.finishes[0],
-      families: p.families,
-      worn: [],
-      qty: 1,
-      photo: null,
-      img: p.img,
-      img2: p.img2,
-      coll: coll || p.coll,
-      cat: p.cat,
-      fav: false,
-      order,
-      added: now,
-    });
+  await db.doc('polishes/' + id).set({
+    name: p.name,
+    brand: p.brand,
+    color: p.color,
+    finishes: p.finishes,
+    finish: p.finishes[0],
+    families: p.families,
+    worn: [],
+    qty: 1,
+    photo: null,
+    img: p.img,
+    img2: p.img2,
+    coll: coll || p.coll,
+    cat: p.cat,
+    fav: false,
+    order,
+    added: now,
+  });
   return id;
 }
 $('shInfo').addEventListener('click', async e => {
@@ -490,20 +584,18 @@ $('shInfo').addEventListener('click', async e => {
         toast(`Took ${tc(x.n)} off your wishlist.`);
       } else {
         const p = asPolish(x, d.brand);
-        await db
-          .doc('polishes/' + id)
-          .set({
-            wish: true,
-            name: p.name,
-            brand: p.brand,
-            bk: pk.key,
-            cat: x.id,
-            color: p.color,
-            finishes: p.finishes,
-            families: p.families,
-            url: x.url || null,
-            added: Date.now(),
-          });
+        await db.doc('polishes/' + id).set({
+          wish: true,
+          name: p.name,
+          brand: p.brand,
+          bk: pk.key,
+          cat: x.id,
+          color: p.color,
+          finishes: p.finishes,
+          families: p.families,
+          url: x.url || null,
+          added: Date.now(),
+        });
         toast(`Added ${tc(x.n)} to your wishlist.`);
       }
     } catch (err) {
@@ -593,7 +685,10 @@ $('setInfo').addEventListener('click', async e => {
   }
 });
 const PKDRAW = {
-  pkBrands: drawBrands,
+  pkBrands: () => {
+    drawBrands();
+    if ($('pkAllQ').value.trim()) drawAll();
+  },
   pkList: () => drawList(),
   pkSet: () => {
     if (!$('setAdd')?.textContent.startsWith('Adding')) drawSet();

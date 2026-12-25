@@ -19,8 +19,8 @@ A nail polish collection app you can install on your phone from GitHub Pages.
   - `collection.js`: the list. `home.js`: the home page. `explore.js`: Explore and its screens. `themes.js`: settings and themes
   - `nailphotos.js`: where the nail is in each polish's swatch photo. `realnail.js`: cuts that nail out for the layering lab and Try it on, lifts toppers off their photo, and draws a nail when there is no photo
   - `nails.js`: painted nails, drawn one at a time so the screen never freezes. `studio.js`: layering lab and designs
-  - `detail.js`: one polish. `shop.js`: Add, shop shades, wishlist. `form.js`: the edit form. `colorcheck.js`: Check color
+  - `detail.js`: one polish. `shop.js`: Add, shop shades, wishlist. `scan.js`: the barcode scanner (`js/vendor/` holds the reader for phones without one: barcode-detector 3.2.6 and zxing-wasm 3.1.9, both MIT). `form.js`: the edit form. `colorcheck.js`: Check color
   - `guide.js`: the intro tour and the About screen. When a feature changes, update its words here
   - `start.js`: starts the app and looks after updates. `tryon.js`: Try it on, loaded when first opened
 - `img/t/` holds small copies of `img/` for lists. `pipeline/thumbs.py` makes them, and the nightly refresh runs it.
-- `pipeline/refresh.sh` updates the shop lists.
+- `pipeline/refresh.sh` updates the shop lists. `catalog/barcodes.json` is the scanner's list, made by `pipeline/barcodes.py`; ILNP, Cirque Colors, Atomic Polish and Cracked Polish don't publish barcodes.

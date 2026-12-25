@@ -1687,13 +1687,13 @@ body.scr #ixRail {
 }
 .pkhead {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
   margin: 4px 0 6px;
 }
-#pkQ {
-  flex: 1 1 260px;
+.pkq {
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 44px;
   border-radius: 999px;
   border: 1px solid transparent;
@@ -1703,7 +1703,7 @@ body.scr #ixRail {
     0 1px 0 var(--line),
     0 6px 16px -12px var(--sh);
 }
-#pkQ:focus {
+.pkq:focus {
   border-color: var(--acc);
 }
 .pkchips {
@@ -5400,4 +5400,116 @@ body.scr #vbar {
   height: 18px;
   min-height: 0;
   margin: 0;
+}
+/* v80: search every brand, and the barcode scanner */
+#pkBrands .pkhead {
+  margin-bottom: 16px;
+}
+#pkBrandList[hidden],
+#pkAll[hidden] {
+  display: none;
+}
+#pkAllN {
+  color: var(--soft);
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+.scanb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--acc);
+  border-color: transparent;
+  color: light-dark(#fff, #2a0d1f);
+}
+.scanb svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+#scan {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  background: #120a1f;
+  color: #fff;
+  overflow: hidden;
+}
+#scan[hidden] {
+  display: none;
+}
+#scV {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scTop {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) var(--gut, 18px) 14px;
+}
+.scTop button {
+  background: #fff;
+  color: #241640;
+  border-color: transparent;
+}
+.scTop button[aria-pressed='true'] {
+  background: #ffd45c;
+}
+.scFrame {
+  position: relative;
+  align-self: center;
+  width: min(78vw, 340px);
+  aspect-ratio: 1.7;
+  border: 3px solid #fff;
+  border-radius: 24px;
+  box-shadow: 0 0 0 200vmax rgb(18 10 31 / 0.5);
+}
+#scan.stuck .scFrame {
+  visibility: hidden;
+}
+.scBox {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100% - 28px, 480px);
+  margin-bottom: calc(18px + env(safe-area-inset-bottom));
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+}
+.scBox h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.scBox p {
+  margin: 6px 0 0;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+#scBtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+#scBtns[hidden] {
+  display: none;
 }

@@ -212,6 +212,11 @@ const ABOUT = [
     [
       ['From a shop list', 'Tap Add, pick a brand, find your shade and tap “+ Add to collection”. The photo, color and finish come with it.'],
       ['A whole set', 'In a brand’s list, choose “Collections and sets” to add several shades at once.'],
+      [
+        'Scan a barcode',
+        'Tap the barcode button beside the search under Add and point the camera at the bottle or box. Holo Taco, Mooncat and Maniology share most of their barcodes; for other brands, search by name.',
+      ],
+      ['Search every brand', 'The search at the top of Add looks through all the shop lists at once.'],
       ['By hand', 'Can’t find the brand? Choose “Another brand” and type in the details.'],
     ],
   ],
