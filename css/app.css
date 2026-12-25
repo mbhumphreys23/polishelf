@@ -6523,6 +6523,224 @@ body.scr #vbar {
   }
 }
 
+/* where a bottle is kept: the line on a polish's page, the sheet, and setting many at once in the collection */
+.locb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+}
+.locb svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.locb span {
+  flex: 1;
+}
+.locb b,
+.locb small {
+  display: block;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.locb b {
+  font-size: 16px;
+}
+.locb small {
+  color: var(--soft);
+  font-size: 14px;
+}
+.locb em {
+  flex: none;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--soft);
+}
+#loc {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  border: 0;
+  border-radius: 26px;
+  padding: 22px 20px 16px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+#loc::backdrop {
+  background: rgba(22, 12, 44, 0.5);
+}
+#loc form {
+  display: grid;
+  gap: 14px;
+}
+#loc h2 {
+  font-size: 26px;
+  outline: none;
+}
+#loc p {
+  margin: 0;
+}
+.locfor {
+  color: var(--soft);
+  margin-top: -8px !important;
+}
+.locps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.locps button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  background: var(--well);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.locps button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+#loc label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+#loc input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--well);
+  color: var(--ink);
+  font-weight: 500;
+}
+#locE {
+  color: var(--acc);
+  font-weight: 600;
+}
+.locfoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.locfoot span {
+  flex: 1;
+}
+.locfoot button,
+#locBar button,
+#locPick button {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  background: var(--well);
+  color: var(--ink);
+  font-weight: 700;
+}
+.locfoot .pri,
+#locBar .pri,
+#locPick .pri {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+#locBar button:disabled,
+#locPick button:disabled {
+  opacity: 0.45;
+}
+#locBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0 56px 0 var(--gut); /* clear of the A to Z rail */
+}
+#locBar[hidden],
+#locPick[hidden] {
+  display: none;
+}
+#locBar p {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+#locPick {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+#locPick b {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+}
+.picking #tabbar {
+  display: none;
+}
+.picking .lr .lt {
+  cursor: pointer;
+}
+.picking .lr .ls {
+  background: none !important;
+  box-shadow: inset 0 0 0 2px var(--soft);
+  display: grid;
+  place-items: center;
+}
+.picking .lr.sel {
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+}
+.picking .lr.sel .ls {
+  background: var(--acc) !important;
+  box-shadow: none;
+}
+.picking .lr.sel .ls::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--accInk);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+@media (min-width: 760px) {
+  #locPick {
+    inset: auto auto 16px 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px -18px rgba(36, 22, 64, 0.35);
+    padding: 12px 16px;
+  }
+}
+
 /* stamping plates */
 .plbar {
   display: grid;

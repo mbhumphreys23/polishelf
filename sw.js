@@ -24,6 +24,7 @@ const SHELL = [
   'js/nails.js',
   'js/studio.js',
   'js/detail.js',
+  'js/places.js',
   'js/shop.js',
   'js/scan.js',
   'js/form.js',

@@ -180,6 +180,10 @@ const ABOUT = [
         'Use “Sort by” next to “View by” for color, name, brand, newest first or most worn. It also works inside one brand, finish or color.',
       ],
       [
+        'Find the bottle',
+        'Choose “Location” under “View by” to see what is in each drawer, rack or shelf. Tap “Set locations” to tick many bottles and place them together. Searching for a polish or a location shows where the bottle is.',
+      ],
+      [
         'Swipe around',
         'Swipe left or right to move between the main pages. On a polish with one photo, swiping opens the next polish. With several photos, it flips through them.',
       ],
@@ -192,6 +196,7 @@ const ABOUT = [
         'Photos',
         'Swipe through a polish’s photos in either direction, and they keep going around. Tap one to open it full size and keep swiping there. Use two fingers to zoom in, and tap the photo to close it.',
       ],
+      ['Location', 'Tap “Where is it kept?” to save the drawer, rack or shelf, and the exact spot if you like.'],
       ['Log a wear', 'Tap “Used it today”, or pick an earlier date and tap “Add date”. The number beside it counts every use.'],
       [
         'Mani photos and notes',

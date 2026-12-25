@@ -139,6 +139,7 @@ function closeTop(pop) {
   else if (impOn()) impClose();
   else if (dyOn()) dyClose();
   else if (pfOn()) pfClose();
+  else if (locOn()) locClose();
   else if (tourOn()) tourClose(true);
   else if (TRY?.on()) {
     if (!pop) return false;
@@ -154,6 +155,7 @@ function closeTop(pop) {
   else if (!d.hidden && !d.dataset.closing && d.classList.contains('overpk')) closeDetail();
   else if (!P.hidden && !P.dataset.closing) pkPop();
   else if (!d.hidden && !d.dataset.closing) closeDetail();
+  else if (LOCP) locEnd();
   else return false;
   return true;
 }
@@ -393,7 +395,7 @@ function swipeCtx() {
   return c && { ...c, els: [$('lbxI')], go: (d, off) => lbxStep(c, d, off) };
 }
 function pageCtx() {
-  if ($('dlg').open || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy) return null;
+  if ($('dlg').open || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy || LOCP) return null;
   if (plOn()) return pfOn() ? null : { k: 'l' + PL.at, els: [$('plate').querySelector('.dwrap')], has: plHas, go: plStep };
   if (!$('detail').hidden) {
     if ($('detail').dataset.closing) return null;

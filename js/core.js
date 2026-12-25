@@ -336,6 +336,7 @@ const VIEWS = [
   ['palettes', 'Color'],
   ['finishes', 'Finish'],
   ['drawers', 'Drawers'],
+  ['places', 'Location'],
   ['holo', 'Holographic'],
   ['magnetic', 'Magnetic'],
   ['stamping', 'Stamping'],
@@ -354,7 +355,7 @@ const VIEWS = [
   ['review', 'Needs review'],
 ];
 const VGRP = [
-  ['Organize', ['all', 'brands', 'palettes', 'finishes', 'drawers']],
+  ['Organize', ['all', 'brands', 'palettes', 'finishes', 'drawers', 'places']],
   ['Finish', ['holo', 'magnetic', 'stamping', 'jelly', 'flake', 'multichrome', 'thermal', 'glow', 'topper']],
   ['My shelf', ['queue', 'favorites', 'used', 'recent', 'unworn', 'nophoto', 'review']],
 ];

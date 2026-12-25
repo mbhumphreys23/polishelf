@@ -347,6 +347,8 @@ const midway = () =>
   impOn() ||
   dyOn() ||
   pfOn() ||
+  locOn() ||
+  LOCP ||
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||
