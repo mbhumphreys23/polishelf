@@ -742,7 +742,6 @@ async function drawWish() {
     try {
       d = k ? await loadCat(k) : null;
     } catch {}
-    ws.sort((a, b) => (b.added || 0) - (a.added || 0));
     h += `<h2>${esc(ws[0].brand)}<small>${ws.length}</small></h2><div class="newgrid">${ws
       .map((w, i) => {
         const x = d?.byId[w.cat],
