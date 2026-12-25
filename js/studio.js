@@ -33,7 +33,7 @@ function drawLab() {
   const b = LAB.base && byId[LAB.base],
     t = LAB.top && byId[LAB.top];
   const slot = (k, p, l) =>
-    `<button class="slot${LAB.pick === k ? ' on' : ''}" data-slot="${k}">${p ? `<span class="sb ph">${art(p, 'ls' + k, 1)}</span><span><small>${l}</small><b>${esc(p.name)}</b><em>${esc(p.brand)}</em></span>` : `<span class="sb empty">+</span><span><small>${l}</small><b>Pick a polish</b></span>`}</button>`;
+    `<span class="dsw"><button class="slot${LAB.pick === k ? ' on' : ''}" data-slot="${k}">${p ? `<span class="sb ph">${art(p, 'ls' + k, 1)}</span><span><small>${l}</small><b>${esc(p.name)}</b><em>${esc(p.brand)}</em></span>` : `<span class="sb empty">+</span><span><small>${l}</small><b>Pick a polish</b></span>`}</button>${p ? `<button class="cx" data-lclr="${k}" aria-label="Clear ${l.toLowerCase()}, ${esc(p.name)}">×</button>` : ''}</span>`;
   const pick = LAB.pick ? pickBox('labQ', 'Search ' + (LAB.pick === 'top' ? 'toppers' : 'bases'), LAB.q, labHits(b, t)) : '';
   const cs = COMBOS();
   scrHTML(`<p class="lead">Pick a base and a topper to preview them together, then save the ones you love.</p>
@@ -62,6 +62,14 @@ $('scr').addEventListener(
   'click',
   async e => {
     if (SCR === 'lab') {
+      const x = e.target.closest('[data-lclr]');
+      if (x) {
+        // empties just this slot; the other polish and an open picker stay as they are
+        LAB[x.dataset.lclr] = null;
+        drawLab();
+        $('scr').querySelector(`[data-slot="${x.dataset.lclr}"]`)?.focus({ preventScroll: true });
+        return;
+      }
       const s = e.target.closest('[data-slot]');
       if (s) {
         LAB.pick = LAB.pick === s.dataset.slot ? null : s.dataset.slot;
