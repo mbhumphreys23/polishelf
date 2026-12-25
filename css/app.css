@@ -6202,6 +6202,9 @@ body.scr #vbar {
   font-size: 15px;
   flex: none;
 }
+#wishBrandF {
+  margin-bottom: 26px;
+}
 #pkGrid .pkgh {
   grid-column: 1 / -1;
 }

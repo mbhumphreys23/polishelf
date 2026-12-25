@@ -732,10 +732,16 @@ $('giftBtn').onclick = () => giftList();
 $('pkNewClose').onclick = closePicker;
 $('pkWishClose').onclick = closePicker;
 // wishlist: shop shades you want, kept with the collection as {wish:true} entries (never shown on the shelf)
+let WB = ''; // the brand picked on the wishlist, '' = all brands
 async function drawWish() {
   const turn = (drawWish.n = (drawWish.n || 0) + 1),
     by = {};
-  WISH.forEach(w => (by[w.bk || ''] ??= []).push(w));
+  const bc = {};
+  WISH.forEach(w => (bc[w.brand] = (bc[w.brand] || 0) + 1));
+  const brands = Object.keys(bc);
+  if (!bc[WB]) WB = ''; // the last wish of that brand is gone
+  const only = WB;
+  WISH.filter(w => !only || w.brand === only).forEach(w => (by[w.bk || ''] ??= []).push(w));
   let h = '';
   for (const [k, ws] of Object.entries(by)) {
     let d = null;
@@ -752,11 +758,24 @@ async function drawWish() {
   }
   if (turn !== drawWish.n) return; // a newer redraw is on its way
   setHTML($('wishList'), h);
+  setHTML(
+    $('wishBrand'),
+    [['', `All brands (${WISH.length})`], ...brands.map(b => [b, `${b} (${bc[b]})`])]
+      .map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`)
+      .join(''),
+  );
+  $('wishBrand').value = only;
+  $('wishBrandF').hidden = brands.length < 2;
   $('giftBtn').hidden = !WISH.length;
   $('wishLead').textContent = WISH.length
     ? `${WISH.length} shade${WISH.length > 1 ? 's' : ''} you'd like to own. Tap one to buy it or add it to your shelf.`
     : 'Nothing here yet. Open a shade under + Add polish or Shop updates and tap ♡ Wishlist.';
 }
+$('wishBrand').onchange = async e => {
+  WB = e.target.value;
+  await drawWish();
+  $('pkWish').scrollTop = 0;
+};
 $('wishList').onclick = async e => {
   const c = e.target.closest('.card');
   if (!c || !c.dataset.k) return;
