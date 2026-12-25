@@ -6298,6 +6298,25 @@ body.scr #vbar {
     Georgia,
     serif;
 }
+.awB {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.awBt {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+.awBt i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--acc);
+}
 .aw.wide {
   grid-column: 1 / -1;
 }

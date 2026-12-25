@@ -105,7 +105,13 @@ const awManis = () =>
     .reverse();
 const noTop = m => m.ps.filter(p => !isTopper(p) && !fins(p).includes('base'));
 const seasonOf = d => Math.floor((+d.slice(5, 7) % 12) / 3);
+// manis on different days that all share a color family
+const oneColor = l => {
+  const r = l.map(noTop);
+  return new Set(l.map(m => m.d)).size === l.length && r.every(x => x.length) && FAM.some(([f]) => r.every(x => x.every(p => fams(p).includes(f))));
+};
 const COUPON_AT = 25; // manis for the free polish
+// prog: [how far, out of], for the bar on the tile; one without a test of its own is found when the bar is full
 const AWARDS = [
   {
     k: 'spectrum',
@@ -113,9 +119,9 @@ const AWARDS = [
     hint: 'Why pick a favorite color when there’s a whole rainbow?',
     d: 'You’ve worn every color family.',
     icon: 'prism',
-    test: M => {
+    prog: M => {
       const f = new Set(M.flatMap(m => m.ps.flatMap(fams)));
-      return FAM.every(x => f.has(x[0]));
+      return [FAM.filter(x => f.has(x[0])).length, FAM.length];
     },
   },
   {
@@ -124,7 +130,7 @@ const AWARDS = [
     hint: 'Just keep painting. This one is counting.',
     d: `You’ve logged ${COUPON_AT} manis.`,
     coupon: true,
-    test: M => new Set(M.map(m => m.d)).size >= COUPON_AT, // one a day at most
+    prog: M => [new Set(M.map(m => m.d)).size, COUPON_AT], // one a day at most
   },
   {
     k: 'seasons',
@@ -132,7 +138,7 @@ const AWARDS = [
     hint: 'Snow, blossoms, sunshine, falling leaves. Paint through them all.',
     d: 'You’ve logged a mani in winter, spring, summer and fall.',
     theme: 'seasons',
-    test: M => new Set(M.map(m => seasonOf(m.d))).size === 4,
+    prog: M => [new Set(M.map(m => seasonOf(m.d))).size, 4],
   },
   {
     k: 'dead',
@@ -162,7 +168,7 @@ const AWARDS = [
     hint: 'Can’t choose just one? Then don’t.',
     d: 'You wore a different polish on every nail.',
     icon: 'confetti',
-    test: M => M.some(m => new Set(m.ps.map(p => p.id)).size >= 10),
+    prog: M => [Math.max(0, ...M.map(m => new Set(m.ps.map(p => p.id)).size)), 10],
   },
   {
     k: 'mono',
@@ -170,12 +176,8 @@ const AWARDS = [
     hint: 'Find a color you love and stay loyal for a while.',
     d: 'You wore four manis in a row from one color family.',
     theme: 'lacquer',
-    test: M =>
-      M.some((_, i) => {
-        const four = M.slice(i, i + 4),
-          r = four.map(noTop);
-        return new Set(four.map(m => m.d)).size === 4 && r.every(l => l.length) && FAM.some(([f]) => r.every(l => l.every(p => fams(p).includes(f))));
-      }),
+    test: M => M.some((_, i) => i + 4 <= M.length && oneColor(M.slice(i, i + 4))),
+    prog: M => [[4, 3, 2, 1].find(n => n <= M.length && oneColor(M.slice(-n))) || 0, 4], // the run you are on now
   },
   {
     k: 'opposites',
@@ -194,6 +196,11 @@ const AWARDS = [
 ];
 
 // ----- finding one -----
+const awDone = (x, M) => {
+  if (x.test) return x.test(M);
+  const [n, of] = x.prog(M);
+  return n >= of;
+};
 let awTm = 0,
   awQueue = [];
 // waits a little after each change, so a mani that is undone right away doesn't count
@@ -207,7 +214,7 @@ function awCheck() {
       now = M.length
         ? left.filter(x => {
             try {
-              return x.test(M);
+              return awDone(x, M);
             } catch (e) {
               console.log('achievement', x.k, e);
               return false;
@@ -331,18 +338,25 @@ const awArt = (a, uid) => {
   const f = thOf(a)[4];
   return `<span class="awA" style="${funBg(f).replace(/"/g, '&quot;')}"><i style="background:${f.c.card};color:${f.c.ink};font-family:'${f.fh}',var(--fh)">Aa</i></span>`;
 };
+const barHTML = (x, M) => {
+  if (!x.prog) return '';
+  const [n, of] = x.prog(M),
+    v = Math.min(n, of);
+  return `<span class="awB"><span class="awBt"><i style="width:${(v / of) * 100}%"></i></span><small>${v} of ${of}</small></span>`;
+};
 const awHints = new Set(); // hints turned over, until the app closes
 function drawAwards() {
   const a = awGet(),
     got = AWARDS.filter(x => a.got[x.k]).sort((x, y) => !!y.coupon - !!x.coupon || a.got[y.k].localeCompare(a.got[x.k])),
     n = AWARDS.length,
+    M = awManis(),
     on = x => (x.theme ? TH.id === x.theme && !TH.c : x.icon ? iconNow() === x.icon : false);
   if (got.some(x => x.theme)) fontLink('thfSec', fontsURL(FUN.filter(f => f.sec && awHas(f.sec))));
   scrHTML(
     `<p class="lead">${
       got.length === n
         ? `You found all ${n} secret achievements. Take a bow.`
-        : `${n} secret achievements are hidden in here, and each one unlocks something. Tap one for a hint. They all love a mani diary photo.`
+        : `${n} achievements to find, and each one unlocks something. Tap one for a hint. They all love a mani diary photo.`
     }</p><div class="awP" role="img" aria-label="${got.length} of ${n} found">${AWARDS.map((_, i) => `<i${i < got.length ? ' class="on"' : ''}></i>`).join('')}<b>${got.length} of ${n}</b></div><div class="awG">${got
       .map(
         x =>
@@ -351,7 +365,7 @@ function drawAwards() {
       .join('')}${AWARDS.filter(x => !a.got[x.k])
       .map(
         x =>
-          `<button class="aw no" data-hint="${x.k}" aria-expanded="${awHints.has(x.k)}"><span class="awA" aria-hidden="true">?</span><b>Secret</b><small>${awHints.has(x.k) ? x.hint : 'Tap for a hint'}</small></button>`,
+          `<button class="aw no" data-hint="${x.k}" aria-expanded="${awHints.has(x.k)}"><span class="awA" aria-hidden="true">?</span><b>${x.n}</b>${awHints.has(x.k) ? `<small>${x.hint}</small>` : ''}${barHTML(x, M)}</button>`,
       )
       .join('')}</div>`,
   );
