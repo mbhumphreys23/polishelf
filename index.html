@@ -101,15 +101,16 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 <section id="picker" hidden role="dialog" aria-modal="true" aria-label="Add polish">
   <div class="pks" id="pkBrands">
     <div class="pktop"><button id="pkClose">← Back</button></div>
-    <div class="pkin"><h1 id="pkH">Which brand?</h1><p class="lead">Pick one to see every shade from its shop, or search them all.</p>
-      <div class="pkhead"><input class="pkq" id="pkAllQ" type="search" placeholder="Search every brand" aria-label="Search every brand's shades"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
+    <div class="pkin"><h1 id="pkH">Which brand?</h1><p class="lead">Pick one to see every color from its shop, or search them all.</p>
+      <div class="pkhead"><input class="pkq" id="pkAllQ" type="search" placeholder="Search every brand" aria-label="Search every brand's colors"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
       <p id="pkAllN" role="status" hidden></p><div class="newgrid" id="pkAll" hidden></div><div class="brands" id="pkBrandList"></div></div>
   </div>
   <div class="pks" id="pkList" hidden>
     <div class="pktop"><button class="pkBack">← Brands</button></div>
     <div class="pkin"><h1 id="pkBrand"></h1><p class="lead" id="pkLead"></p>
-      <div class="pkhead"><input class="pkq" id="pkQ" type="search" placeholder="Search this brand" aria-label="Search this brand's shades"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
+      <div class="pkhead"><input class="pkq" id="pkQ" type="search" placeholder="Search this brand" aria-label="Search this brand's colors"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
       <div class="pkchips" id="pkChips" role="group" aria-label="Show"></div>
+      <div class="pksort" id="pkSortF" hidden><label for="pkSort">Sort by</label><span class="vsel"><select id="pkSort"><option value="az">Name</option><option value="stock">In stock first</option></select><svg viewBox="0 0 14 9" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></span></div>
       <div id="pkGrid"></div><p id="pkEmpty" hidden></p></div>
   </div>
   <div class="pks" id="pkSet" hidden>

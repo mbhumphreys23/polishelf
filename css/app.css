@@ -1780,6 +1780,7 @@ body.scr #ixRail {
   margin: 12px 0 34px;
 }
 #wishList h2,
+#pkGrid h2,
 #newList h2 {
   font-size: clamp(26px, 3vw, 34px);
   margin: 8px 0 0;
@@ -1788,6 +1789,7 @@ body.scr #ixRail {
   gap: 10px;
 }
 #wishList h2 small,
+#pkGrid h2 small,
 #newList h2 small {
   font:
     600 15px var(--fb),
@@ -6181,6 +6183,25 @@ body.scr #vbar {
   font-size: 18px;
   line-height: 1.2;
   overflow-wrap: break-word;
+}
+
+/* Add: the order inside a brand's shop list */
+.pksort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pksort[hidden] {
+  display: none;
+}
+.pksort label {
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
+#pkGrid .pkgh {
+  grid-column: 1 / -1;
 }
 
 /* achievements */

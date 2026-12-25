@@ -252,6 +252,14 @@ function drawBrands() {
     const n = all.filter(p => p.brand === b).length;
     return n ? ` <em>${n} on your shelf</em>` : '';
   };
+  // brands A to Z, the ones added by hand mixed in; "Another brand" stays last
+  const rows = [
+    ...L.map(c => [
+      c.brand,
+      `<button class="bbtn" data-k="${esc(c.key)}"><b>${esc(c.brand)}</b><small>${num(c.shades)} colors${c.sets ? ` and ${num(c.sets)} sets` : ''}.${mine(c.brand)}</small><span class="dots" aria-hidden="true">${(c.dots || []).map(d => `<i style="background:${okHex(d)}"></i>`).join('')}</span></button>`,
+    ]),
+    ...extra.map(b => [b, `<button class="bbtn" data-b="${esc(b)}"><b>${esc(b)}</b><small>Add a color by hand.${mine(b)}</small></button>`]),
+  ].sort((a, b) => a[0].localeCompare(b[0]));
   setHTML(
     $('pkBrandList'),
     (CAT
@@ -259,11 +267,7 @@ function drawBrands() {
       : idxP
         ? '<p class="lead">Loading brands…</p>'
         : '<p class="lead">Couldn’t load the shop lists. Check your connection. <button data-again>Try again</button></p>') +
-      L.map(
-        c =>
-          `<button class="bbtn" data-k="${esc(c.key)}"><b>${esc(c.brand)}</b><small>${num(c.shades)} shades${c.sets ? ` and ${num(c.sets)} sets` : ''}.${mine(c.brand)}</small><span class="dots" aria-hidden="true">${(c.dots || []).map(d => `<i style="background:${okHex(d)}"></i>`).join('')}</span></button>`,
-      ).join('') +
-      extra.map(b => `<button class="bbtn" data-b="${esc(b)}"><b>${esc(b)}</b><small>Add a shade by hand.${mine(b)}</small></button>`).join('') +
+      rows.map(r => r[1]).join('') +
       `<button class="bbtn other" data-other="1"><b>Another brand</b><small>Type in the details yourself.</small><span class="dots" aria-hidden="true">+</span></button>`,
   );
 }
@@ -298,6 +302,7 @@ async function openBrand(k) {
   $('pkLead').textContent = 'Loading the shop list…';
   $('pkGrid').innerHTML = '';
   $('pkChips').innerHTML = '';
+  $('pkSortF').hidden = true;
   $('pkEmpty').hidden = true;
   pkGo('pkList');
   try {
@@ -310,8 +315,8 @@ async function openBrand(k) {
 // what to call a shade that can't be bought: sold out while the shop still lists it, no longer sold once it leaves the shop's list
 const goneTxt = (x, d) => (x.last && d?.updated && x.last < d.updated ? 'No longer sold' : 'Sold out');
 const CHIPS = [
-  ['all', 'Shades'],
-  ['new', 'Not on my shelf'],
+  ['all', 'All colors'],
+  ['new', 'Colors not on my shelf'],
   ['sets', 'Collections and sets'],
   ['gone', 'Sold out'],
 ];
@@ -327,21 +332,31 @@ function drawList() {
   const sold = singles.filter(x => x.a && !x.mine).length,
     owned = singles.filter(x => x.own).length;
   $('pkLead').textContent =
-    `${num(sold)} shades for sale now${sets.length ? ` and ${num(sets.length)} collections and sets` : ''}. You have ${num(owned)}. Sold out shades stay on this list.`;
+    `${num(sold)} colors for sale now${sets.length ? ` and ${num(sets.length)} collections and sets` : ''}. You have ${num(owned)}. Sold out colors stay on this list.`;
   setHTML(
     $('pkChips'),
     CHIPS.filter(([k]) => cnt[k])
       .map(([k, l]) => `<button aria-pressed="${pk.chip === k}" data-c="${k}">${l}<b>${num(cnt[k])}</b></button>`)
       .join(''),
   );
+  // sold out shades are all alike in stock, so that list has nothing to sort
+  $('pkSortF').hidden = pk.chip === 'gone';
+  $('pkSort').value = S.psort === 'stock' ? 'stock' : 'az';
+  const stock = S.psort === 'stock' && pk.chip !== 'gone';
   const hit = finder(pk.q);
+  const rank = x => (x.mine ? 2 : x.a ? 0 : 1);
   const l = items
     .filter(
       x =>
         test[pk.chip](x) &&
         (!hit || hit([x.n, ...(x.co || []), x.cn || '', ...(x.f || []).map(f => FINL[f] || f), ...shopFams(x).map(f => FAML[f][1])].join(' '))),
     )
-    .sort((a, b) => a.n.localeCompare(b.n));
+    .sort((a, b) => (stock && rank(a) - rank(b)) || a.n.localeCompare(b.n));
+  const RANKS = ['In stock', 'Sold out', 'On your shelf, not in the shop’s list'],
+    head = i =>
+      stock && (!i || rank(l[i]) !== rank(l[i - 1]))
+        ? `<h2 class="pkgh">${RANKS[rank(l[i])]}<small>${num(l.filter(x => rank(x) === rank(l[i])).length)}</small></h2>`
+        : '';
   setHTML(
     $('pkGrid'),
     l
@@ -354,26 +369,34 @@ function drawList() {
             ? `<span class="bdg">On your shelf${(x.own.qty || 1) > 1 ? ' ×' + (x.own.qty | 0) : ''}</span>`
             : '';
         const sub = x.s
-          ? `${x.mem.length} shades${x.left && x.left < x.mem.length ? `, ${x.left} new to you` : ''}`
+          ? `${x.mem.length} colors${x.left && x.left < x.mem.length ? `, ${x.left} new to you` : ''}`
           : x.co?.length
             ? x.co.join(', ')
             : (x.f || [])
                 .map(f => FINL[f] || f)
                 .slice(0, 2)
                 .join(', ');
-        return `<button class="card" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}${x.s ? ', set' : ''}${x.own ? ', on your shelf' : ''}"><div class="th">${pic}${bd}${x.a ? '' : `<span class="bdg gone">${goneTxt(x, d)}</span>`}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(x.own ? x.own.name : tc(x.n))}</span></div><div class="cb">${esc(sub)}</div></div></button>`;
+        return `${head(i)}<button class="card" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}${x.s ? ', set' : ''}${x.own ? ', on your shelf' : ''}"><div class="th">${pic}${bd}${x.a ? '' : `<span class="bdg gone">${goneTxt(x, d)}</span>`}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(x.own ? x.own.name : tc(x.n))}</span></div><div class="cb">${esc(sub)}</div></div></button>`;
       })
       .join(''),
   );
   $('pkEmpty').hidden = !!l.length;
-  $('pkEmpty').textContent = pk.q ? 'No shades match that. Try another word, or add it by hand from Another brand.' : 'Nothing here yet.';
+  $('pkEmpty').textContent = pk.q ? 'No colors match that. Try another word, or add it by hand from Another brand.' : 'Nothing here yet.';
 }
 $('pkChips').onclick = e => {
   const b = e.target.closest('button');
   if (b) {
     pk.chip = b.dataset.c;
     drawList();
+    $('pkList').scrollTop = 0;
   }
+};
+// the order is kept for every brand's shop list, and for the next visit
+$('pkSort').onchange = e => {
+  S.psort = e.target.value;
+  keep();
+  drawList();
+  $('pkList').scrollTop = 0;
 };
 // open a shade or set from anywhere in Add (search across brands, a scanned barcode)
 let PKBACK = null; // the brand list underneath, put back when the shade closes
@@ -447,7 +470,7 @@ async function drawAll() {
     !cats.length
       ? 'Couldn’t load the shop lists. Check your connection.'
       : !l.length
-        ? 'No shades match that. Clear the search and pick “Another brand” to add it by hand.'
+        ? 'No colors match that. Clear the search and pick “Another brand” to add it by hand.'
         : l.length > ALLMAX
           ? `Showing ${ALLMAX} of ${num(l.length)} matches. Type more to narrow it down.`
           : `${num(l.length)} match${l.length > 1 ? 'es' : ''}`,
@@ -633,7 +656,7 @@ function drawSet() {
   setHTML($('setHero'), x.img ? cpic(x, d.brand, 'sh') : '');
   setHTML(
     $('setInfo'),
-    `<div class="br">${esc(d.brand)}</div><h2 id="setName">${esc(tc(x.n))}</h2>${x.a ? '' : `<p class="sd">${goneTxt(x, d)} as a set.</p>`}${x.d ? `<p class="sd">${esc(x.d)}${x.d.length >= 140 ? '…' : ''}</p>` : ''}<p class="sn">${setColl(x) ? `Each shade is added on its own and noted as part of the ${esc(setColl(x))} collection.` : 'Each shade is added on its own.'}</p>
+    `<div class="br">${esc(d.brand)}</div><h2 id="setName">${esc(tc(x.n))}</h2>${x.a ? '' : `<p class="sd">${goneTxt(x, d)} as a set.</p>`}${x.d ? `<p class="sd">${esc(x.d)}${x.d.length >= 140 ? '…' : ''}</p>` : ''}<p class="sn">${setColl(x) ? `Each color is added on its own and noted as part of the ${esc(setColl(x))} collection.` : 'Each color is added on its own.'}</p>
 <div class="mem">${x.mem
       .map(
         (m, i) =>
@@ -660,7 +683,7 @@ function updSet() {
   b.textContent = n
     ? `Add ${n} polish${n > 1 ? 'es' : ''} to my shelf`
     : $('setInfo').querySelector('.mem input:not(:disabled)')
-      ? 'Pick at least one shade'
+      ? 'Pick at least one color'
       : 'All of these are on your shelf';
 }
 $('setInfo').addEventListener('change', updSet);

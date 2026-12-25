@@ -63,7 +63,10 @@ function openForm(p, photo, draft) {
     : src && (okImg(src.img) || src.img2)
       ? 'Showing the brand photo; add your own to replace it.'
       : '';
-  $('brandList').innerHTML = brandOrder.map(b => `<option value="${esc(b)}">`).join('');
+  $('brandList').innerHTML = [...brandOrder]
+    .sort((a, b) => a.localeCompare(b))
+    .map(b => `<option value="${esc(b)}">`)
+    .join('');
   showBuy($('fBuy'), src, () => true);
   preview();
   openDlg();

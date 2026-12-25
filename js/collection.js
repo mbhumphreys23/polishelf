@@ -164,6 +164,7 @@ $('groups').onclick = e => {
     S.group = b.dataset.g;
     keep();
     render();
+    scrollTo({ top: 0, behavior: 'instant' });
   }
 };
 let qt;
