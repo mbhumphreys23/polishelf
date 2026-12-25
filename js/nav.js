@@ -546,3 +546,73 @@ function swipeGo(from, d, off = 0) {
   );
   document.addEventListener('touchcancel', () => drop(true), { passive: true });
 }
+// swipe down from the top of the Wishlist to refresh it. The phone's own swipe down only works on pages that scroll the
+// window (Home, Collection, Explore); the Wishlist scrolls inside its own pane, so it does the same thing here.
+{
+  const PULL = 64; // how far the circle has to come down
+  let pt = null,
+    going = false;
+  const el = $('ptr');
+  const show = (y, ease) => {
+    el.style.transition = ease ? '' : 'none';
+    el.style.translate = `0 ${y}px`;
+    el.style.opacity = Math.min(1, y / 40);
+    el.style.setProperty('--turn', y * 3 + 'deg');
+    el.classList.toggle('ready', y >= PULL);
+  };
+  const hide = () => {
+    pt = null;
+    if (!going) show(0, true);
+  };
+  document.addEventListener(
+    'touchstart',
+    e => {
+      if (pt?.on) hide();
+      pt = null;
+      if (going || e.touches.length > 1 || !e.target.closest('#pkWish')) return;
+      if ($('pkWish').scrollTop > 0 || swipeCtx()?.k !== 't4' || (window.visualViewport?.scale || 1) > 1.02) return;
+      pt = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, d: 0 };
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    'touchmove',
+    e => {
+      if (!pt) return;
+      const dx = e.touches[0].clientX - pt.x,
+        dy = e.touches[0].clientY - pt.y;
+      if (!pt.on) {
+        if (Math.hypot(dx, dy) < 8) return;
+        // sideways goes to the page swipe above, up is a normal scroll
+        if (dy <= 0 || Math.abs(dx) >= dy * 1.3 || !e.cancelable) {
+          pt = null;
+          return;
+        }
+        pt.on = true;
+        el.hidden = false;
+      }
+      if (e.cancelable) e.preventDefault();
+      pt.d = Math.max(0, Math.min(96, dy * 0.5));
+      show(pt.d);
+    },
+    { passive: false },
+  );
+  document.addEventListener(
+    'touchend',
+    () => {
+      if (!pt?.on) {
+        pt = null;
+        return;
+      }
+      if (pt.d < PULL) return hide();
+      pt = null;
+      going = true;
+      show(PULL, true);
+      el.classList.add('spin');
+      navSave(); // the refreshed page opens on the Wishlist again, with the same brand picked
+      setTimeout(() => location.reload(), 350);
+    },
+    { passive: true },
+  );
+  document.addEventListener('touchcancel', hide, { passive: true });
+}

@@ -121,9 +121,12 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
     <div class="pktop"><button id="pkNewClose">← Back</button></div>
     <div class="pkin"><h1>Shop updates</h1><p class="lead" id="newLead">Checking the shop lists…</p><div class="pkchips" id="newBrands" role="group" aria-label="Brand"></div><div class="pkchips" id="newChips" role="group" aria-label="Show"></div><div id="newList"></div></div>
   </div>
+  <div id="ptr" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95"/><path d="M19 3.5V8h-4.5"/></svg></div>
   <div class="pks" id="pkWish" hidden>
     <div class="pktop"><button id="pkWishClose">← Back</button></div>
-    <div class="pkin"><h1>Wishlist</h1><p class="lead" id="wishLead"></p><p class="wgift"><button id="giftBtn">Share as a gift list</button></p><div id="wishList"></div></div>
+    <div class="pkin"><h1>Wishlist</h1><p class="lead" id="wishLead"></p><p class="wgift"><button id="giftBtn">Share as a gift list</button></p>
+      <div class="pksort" id="wishBrandF" hidden><label for="wishBrand">Brand</label><span class="vsel"><select id="wishBrand"></select><svg viewBox="0 0 14 9" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></span></div>
+      <div id="wishList"></div></div>
   </div>
   <div class="pks" id="pkShade" hidden>
     <div class="pktop"><button class="pkBack" id="pkShadeBack">← Back</button></div>
