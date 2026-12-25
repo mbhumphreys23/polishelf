@@ -340,6 +340,7 @@ const midway = () =>
   TRY?.on() ||
   $('dlg').open ||
   !$('cpick').hidden ||
+  scanOn() ||
   DZ.ed ||
   LAB.pick ||
   SCR === 'help' ||

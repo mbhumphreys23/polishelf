@@ -136,6 +136,7 @@ function closeTop(pop) {
   } // it looks after the Escape key itself
   else if (!$('lbx').hidden) lbxClose(pop);
   else if (!$('cpick').hidden) cpClose(pop);
+  else if (scanOn()) scanClose(pop);
   else if (g.open) {
     if (!g.dataset.closing) closeDlg();
   } else if (!$('menu').hidden) menuOpen(false);
@@ -374,7 +375,7 @@ const TABS = ['home', 'coll', 'add', 'explore', 'wish'];
 const pickOpen = () => !$('picker').hidden && !$('picker').dataset.closing;
 // what a swipe would move right now: what to drag, whether there is something on that side, and how to go there
 function swipeCtx() {
-  if ($('dlg').open || !$('lbx').hidden || !$('cpick').hidden || !$('menu').hidden || XE.on || sideBusy) return null;
+  if ($('dlg').open || !$('lbx').hidden || !$('cpick').hidden || scanOn() || !$('menu').hidden || XE.on || sideBusy) return null;
   if (!$('detail').hidden) {
     if ($('detail').dataset.closing) return null;
     const l = detList(),

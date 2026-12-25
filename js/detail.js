@@ -642,15 +642,19 @@ const shKey = (k, i) => k + '|' + i;
 function shNavSet() {
   const under = pkStack[pkStack.length - 2],
     me = shKey(pk.key, pk.shade);
-  if (under === 'pkList') {
+  if (under === 'pkList' && PKBACK && PKBACK.key !== pk.key)
+    SHNAV = []; // a scanned shade of another brand
+  else if (under === 'pkList') {
     const sets = new Set(
       pkItems()
         .filter(x => x.s)
         .map(x => x.id),
     );
     SHNAV = [...$('pkGrid').querySelectorAll('.card')].filter(c => !sets.has(c.dataset.i)).map(c => shKey(pk.key, c.dataset.i));
-  } else if (under === 'pkWish' || under === 'pkNew')
-    SHNAV = [...$(under).querySelectorAll('.card[data-k][data-i]')].filter(c => c.dataset.k && c.dataset.i).map(c => shKey(c.dataset.k, c.dataset.i));
+  } else if (under === 'pkWish' || under === 'pkNew' || (under === 'pkBrands' && !$('pkAll').hidden))
+    SHNAV = [...$(under).querySelectorAll('.card[data-k][data-i]')]
+      .filter(c => c.dataset.k && c.dataset.i && !c.dataset.s)
+      .map(c => shKey(c.dataset.k, c.dataset.i));
   else SHNAV = rowOf('[data-k][data-i]', e => shKey(e.dataset.k, e.dataset.i), me);
   SHNAV = [...new Set(SHNAV)];
   if (!SHNAV.includes(me)) SHNAV = [];

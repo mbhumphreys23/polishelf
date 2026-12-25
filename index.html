@@ -35,6 +35,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 <script src="js/studio.js" defer></script>
 <script src="js/detail.js" defer></script>
 <script src="js/shop.js" defer></script>
+<script src="js/scan.js" defer></script>
 <script src="js/form.js" defer></script>
 <script src="js/colorcheck.js" defer></script>
 <script src="js/guide.js" defer></script>
@@ -78,6 +79,13 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
   <label class="cpSize">Circle size<input type="range" id="cpSize" min="2" max="26" step="0.5" value="8" disabled></label>
   <div class="cpBar"><span class="cpSw"><i id="cpWas" title="Current color"></i><i id="cpNew" title="Picked color"></i></span><div class="cpTx"><b id="cpHex">Tap the photo</b><small id="cpNow"></small></div><button class="pri" id="cpUse" type="button" disabled>Use this color</button></div>
 </div>
+<div id="scan" hidden role="dialog" aria-modal="true" aria-labelledby="scT">
+  <video id="scV" playsinline muted></video>
+  <div class="scTop"><button id="scX" type="button">Cancel</button><button id="scL" type="button" aria-pressed="false" hidden>Light</button></div>
+  <div class="scFrame" aria-hidden="true"></div>
+  <div class="scBox"><h3 id="scT" aria-live="polite"></h3><p id="scP" aria-live="polite"></p><div id="scBtns" hidden><button class="pri" id="scName" type="button">Search by name</button><button id="scPhoto" type="button">Use a photo</button><button id="scAgain" type="button">Scan again</button></div></div>
+  <input type="file" id="scFile" accept="image/*" capture="environment" hidden>
+</div>
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU" hidden>Undo</button><button id="toastX" aria-label="Dismiss">×</button></div>
 
 <section id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dName">
@@ -88,12 +96,14 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 <section id="picker" hidden role="dialog" aria-modal="true" aria-label="Add polish">
   <div class="pks" id="pkBrands">
     <div class="pktop"><button id="pkClose">← Back</button></div>
-    <div class="pkin"><h1 id="pkH">Which brand?</h1><p class="lead">Pick one to see every shade from its shop.</p><div class="brands" id="pkBrandList"></div></div>
+    <div class="pkin"><h1 id="pkH">Which brand?</h1><p class="lead">Pick one to see every shade from its shop, or search them all.</p>
+      <div class="pkhead"><input class="pkq" id="pkAllQ" type="search" placeholder="Search every brand" aria-label="Search every brand's shades"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
+      <p id="pkAllN" role="status" hidden></p><div class="newgrid" id="pkAll" hidden></div><div class="brands" id="pkBrandList"></div></div>
   </div>
   <div class="pks" id="pkList" hidden>
     <div class="pktop"><button class="pkBack">← Brands</button></div>
     <div class="pkin"><h1 id="pkBrand"></h1><p class="lead" id="pkLead"></p>
-      <div class="pkhead"><input id="pkQ" type="search" placeholder="Search this brand" aria-label="Search this brand's shades"></div>
+      <div class="pkhead"><input class="pkq" id="pkQ" type="search" placeholder="Search this brand" aria-label="Search this brand's shades"><button class="scanb" type="button" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></button></div>
       <div class="pkchips" id="pkChips" role="group" aria-label="Show"></div>
       <div id="pkGrid"></div><p id="pkEmpty" hidden></p></div>
   </div>
