@@ -9,6 +9,8 @@
 <script>
 // opened from the import link: a copy installed from here has to open with that link too (js/import.js)
 if(/[?&]import=/.test(location.search))document.querySelector('link[rel=manifest]').href='manifest-import.webmanifest';
+// an app icon unlocked in the app (js/achieve.js)
+try{const k=localStorage.getItem('varnish-vault-icon');if(/^(prism|confetti|duo)$/.test(k))document.querySelector('link[rel=manifest]').href='manifest-'+k+'.webmanifest'}catch{}
 </script>
 <meta name="theme-color" content="#f6f2fb">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -42,6 +44,7 @@ if(b.font){const l=document.createElement('link');l.id='thf';l.rel='stylesheet';
 <script src="js/colorcheck.js" defer></script>
 <script src="js/guide.js" defer></script>
 <script src="js/import.js" defer></script>
+<script src="js/achieve.js" defer></script>
 <script src="js/start.js" defer></script>
 </head>
 <body>

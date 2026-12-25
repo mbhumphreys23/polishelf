@@ -22,6 +22,7 @@ const EXPLORE = [
   ['designs', 'Designs'],
   ['value', 'Collection value'],
   ['audit', 'Color audit'],
+  ['awards', 'Achievements'],
 ];
 let MSUB = null;
 const ARR = '<svg viewBox="0 0 9 14" aria-hidden="true"><path d="M2 2l5 5-5 5"/></svg>';
@@ -132,7 +133,8 @@ function closeTop(pop) {
   const g = $('dlg'),
     d = $('detail'),
     P = $('picker');
-  if (impOn()) impClose();
+  if (wonOn()) wonClose();
+  else if (impOn()) impClose();
   else if (dyOn()) dyClose();
   else if (tourOn()) tourClose(true);
   else if (TRY?.on()) {

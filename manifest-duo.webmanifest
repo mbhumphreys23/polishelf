@@ -1,0 +1,18 @@
+{
+  "name": "Varnish Vault",
+  "short_name": "Varnish Vault",
+  "description": "Your nail polish collection, with photos, palettes and the brands' shop lists.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f2fb",
+  "theme_color": "#f6f2fb",
+  "categories": ["lifestyle", "beauty"],
+  "icons": [
+    { "src": "icons/duo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/duo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/duo-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
