@@ -6275,8 +6275,21 @@ body.scr #vbar {
   background: #4a1a5c;
 }
 .aw.no {
+  height: auto;
+  min-height: 0;
+  color: var(--ink);
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+  border: 0;
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.aw.no[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+.aw.no[aria-expanded='true'] small {
+  color: var(--ink);
 }
 .aw.no .awA {
   color: var(--soft);

@@ -110,6 +110,7 @@ const AWARDS = [
   {
     k: 'spectrum',
     n: 'Full Spectrum',
+    hint: 'Why pick a favorite color when there’s a whole rainbow?',
     d: 'You’ve worn every color family.',
     icon: 'prism',
     test: M => {
@@ -120,6 +121,7 @@ const AWARDS = [
   {
     k: 'manis',
     n: 'Polish Pro',
+    hint: 'Just keep painting. This one is counting.',
     d: `You’ve logged ${COUPON_AT} manis.`,
     coupon: true,
     test: M => new Set(M.map(m => m.d)).size >= COUPON_AT, // one a day at most
@@ -127,6 +129,7 @@ const AWARDS = [
   {
     k: 'seasons',
     n: 'Four Seasons',
+    hint: 'Snow, blossoms, sunshine, falling leaves. Paint through them all.',
     d: 'You’ve logged a mani in winter, spring, summer and fall.',
     theme: 'seasons',
     test: M => new Set(M.map(m => seasonOf(m.d))).size === 4,
@@ -134,6 +137,7 @@ const AWARDS = [
   {
     k: 'dead',
     n: 'Back from the Dead',
+    hint: 'Someone at the back of the drawer misses you.',
     d: 'You wore a polish that had been sitting unused for over a year.',
     theme: 'graveyard',
     test: M =>
@@ -147,6 +151,7 @@ const AWARDS = [
   {
     k: 'scientist',
     n: 'Mad Scientist',
+    hint: 'What happens in the lab shouldn’t stay in the lab.',
     d: 'You wore a combo you made in the layering lab.',
     theme: 'laboratory',
     test: M => COMBOS().some(c => M.some(m => ymd(c.added || 0) <= m.d && [c.base, c.top].every(i => m.ps.some(p => p.id === i)))),
@@ -154,6 +159,7 @@ const AWARDS = [
   {
     k: 'ten',
     n: 'Ten for Ten',
+    hint: 'Can’t choose just one? Then don’t.',
     d: 'You wore a different polish on every nail.',
     icon: 'confetti',
     test: M => M.some(m => new Set(m.ps.map(p => p.id)).size >= 10),
@@ -161,6 +167,7 @@ const AWARDS = [
   {
     k: 'mono',
     n: 'Monochrome Month',
+    hint: 'Find a color you love and stay loyal for a while.',
     d: 'You wore four manis in a row from one color family.',
     theme: 'lacquer',
     test: M =>
@@ -173,6 +180,7 @@ const AWARDS = [
   {
     k: 'opposites',
     n: 'Opposites Attract',
+    hint: 'Two colors that should clash, but can’t stay apart.',
     d: 'You paired two colors from opposite sides of the color wheel.',
     icon: 'duo',
     test: M =>
@@ -323,6 +331,7 @@ const awArt = (a, uid) => {
   const f = thOf(a)[4];
   return `<span class="awA" style="${funBg(f).replace(/"/g, '&quot;')}"><i style="background:${f.c.card};color:${f.c.ink};font-family:'${f.fh}',var(--fh)">Aa</i></span>`;
 };
+const awHints = new Set(); // hints turned over, until the app closes
 function drawAwards() {
   const a = awGet(),
     got = AWARDS.filter(x => a.got[x.k]).sort((x, y) => !!y.coupon - !!x.coupon || a.got[y.k].localeCompare(a.got[x.k])),
@@ -333,20 +342,30 @@ function drawAwards() {
     `<p class="lead">${
       got.length === n
         ? `You found all ${n} secret achievements. Take a bow.`
-        : `${n} secret achievements are hidden in here, and each one unlocks something. How do you find them? That’s the secret. One hint: they love a mani diary photo.`
+        : `${n} secret achievements are hidden in here, and each one unlocks something. Tap one for a hint. They all love a mani diary photo.`
     }</p><div class="awP" role="img" aria-label="${got.length} of ${n} found">${AWARDS.map((_, i) => `<i${i < got.length ? ' class="on"' : ''}></i>`).join('')}<b>${got.length} of ${n}</b></div><div class="awG">${got
       .map(
         x =>
           `<div class="aw${x.coupon ? ' wide' : ''}">${awArt(x, 's')}<b>${x.n}</b><small>${x.d}</small><small>${esc(fmtD(a.got[x.k]))}</small>${x.coupon ? couponHTML(a) : `<button data-awu="${x.k}"${on(x) ? ' disabled' : ''}>${on(x) ? 'In use' : USE(x)}</button>`}</div>`,
       )
-      .join(
-        '',
-      )}${Array.from({ length: n - got.length }, () => '<div class="aw no"><span class="awA" aria-hidden="true">?</span><b>Secret</b><small>Not found yet</small></div>').join('')}</div>`,
+      .join('')}${AWARDS.filter(x => !a.got[x.k])
+      .map(
+        x =>
+          `<button class="aw no" data-hint="${x.k}" aria-expanded="${awHints.has(x.k)}"><span class="awA" aria-hidden="true">?</span><b>Secret</b><small>${awHints.has(x.k) ? x.hint : 'Tap for a hint'}</small></button>`,
+      )
+      .join('')}</div>`,
   );
 }
 $('scr').addEventListener('click', e => {
   const b = SCR === 'awards' && e.target.closest('[data-awu]');
   if (b) awUse(AWARDS.find(x => x.k === b.dataset.awu));
+  const h = SCR === 'awards' && e.target.closest('[data-hint]');
+  if (h) {
+    const k = h.dataset.hint;
+    awHints.delete(k) || awHints.add(k);
+    drawAwards();
+    $('scr').querySelector(`[data-hint="${k}"]`)?.focus({ preventScroll: true });
+  }
   const i = SCR === 'themes' && e.target.closest('[data-icon]');
   if (i) {
     iconSet(i.dataset.icon);

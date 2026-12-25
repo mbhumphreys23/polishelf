@@ -261,7 +261,7 @@ const ABOUT = [
       ['Designs', 'Plan a full set of nails, or start from an idea made with your own polishes.'],
       ['Collection value', 'What your bottles would cost at today’s full shop prices.'],
       ['Color audit', 'Finds polishes whose saved color doesn’t match their photo, so you can fix them.'],
-      ['Achievements', 'A few surprises are hidden in the app, and each one unlocks something. How to find them is a secret.'],
+      ['Achievements', 'A few surprises are hidden in the app, and each one unlocks something. Tap a secret one for a hint.'],
       ['Move the tiles', 'Hold a tile in Explore, then drag it where you want it.'],
     ],
   ],
